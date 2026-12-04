@@ -47,18 +47,23 @@ export const MAX_ANSWER_CHARS = 5_000;
 
 // ---- AI output contracts: model output is untrusted until it passes these ----
 
+/** Models often send `null` for a field that doesn't apply ("options": null on a short answer): treat it as missing. */
+const absent = <T extends z.ZodTypeAny>(schema: T) => z.preprocess((v) => (v === null ? undefined : v), schema);
+
 export const generatedQuestionSchema = z.object({
   questionText: z.string().min(1).max(4_000),
-  options: z.array(z.string().max(1_000)).max(6).optional(),
-  correctAnswer: z.string().min(1).max(4_000),
-  solution: z.string().max(8_000).default(""),
-  difficulty: z.string().optional(),
-  chapterName: z.string().max(200).optional(),
-  hasSubParts: z.boolean().optional(),
-  subParts: z
-    .array(z.object({ questionText: z.string().max(2_000), correctAnswer: z.string().max(2_000), marks: z.number() }))
-    .max(8)
-    .optional(),
+  options: absent(z.array(z.string().max(1_000)).max(6).optional()),
+  correctAnswer: z.coerce.string().min(1).max(4_000),
+  solution: absent(z.string().max(8_000).default("")),
+  difficulty: absent(z.string().optional()),
+  chapterName: absent(z.string().max(200).optional()),
+  hasSubParts: absent(z.boolean().optional()),
+  subParts: absent(
+    z
+      .array(z.object({ questionText: z.string().max(2_000), correctAnswer: z.coerce.string().max(2_000), marks: z.coerce.number() }))
+      .max(8)
+      .optional(),
+  ),
 });
 
 export const generatedQuestionsSchema = z.union([
@@ -68,14 +73,14 @@ export const generatedQuestionsSchema = z.union([
 
 export const writtenEvaluationSchema = z.object({
   marksAwarded: z.coerce.number(),
-  isCorrect: z.boolean().optional(),
-  feedback: z.string().max(4_000).default(""),
-  modelAnswer: z.string().max(8_000).default(""),
+  isCorrect: absent(z.boolean().optional()),
+  feedback: absent(z.string().max(4_000).default("")),
+  modelAnswer: absent(z.string().max(8_000).default("")),
 });
 
 export const reportSchema = z.object({
-  strengths: z.array(z.string().max(300)).max(8).default([]),
-  weaknesses: z.array(z.string().max(300)).max(8).default([]),
-  recommendations: z.array(z.string().max(400)).max(10).default([]),
-  estimatedGrade: z.string().max(80).default(""),
+  strengths: absent(z.array(z.string().max(300)).max(8).default([])),
+  weaknesses: absent(z.array(z.string().max(300)).max(8).default([])),
+  recommendations: absent(z.array(z.string().max(400)).max(10).default([])),
+  estimatedGrade: absent(z.string().max(80).default("")),
 });

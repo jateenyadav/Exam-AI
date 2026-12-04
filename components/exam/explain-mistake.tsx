@@ -11,7 +11,12 @@ type Turn = { role: "user" | "assistant"; content: string };
  * "Explain my mistake": streams an AI tutor's explanation for one graded question, then allows a
  * few follow-up questions. The text appears as it is written (streamed from /api/explain).
  */
-export function ExplainMistake({ sessionId, questionId, attempted = true }: { sessionId: string; questionId: string; attempted?: boolean }) {
+export type ExplainPayload = {
+  question: { questionText: string; options: string[] | null; correctAnswer: string; solution: string; marks: number; type: string; chapterName: string };
+  answer: { answerText: string | null; hasImage: boolean; marksAwarded: number | null; aiFeedback: string | null };
+};
+
+export function ExplainMistake({ sessionId, questionId, attempted = true, devicePayload }: { sessionId: string; questionId: string; attempted?: boolean; devicePayload?: ExplainPayload }) {
   const [open, setOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [streaming, setStreaming] = useState("");
@@ -29,10 +34,11 @@ export function ExplainMistake({ sessionId, questionId, attempted = true }: { se
     if (message) setTurns(nextTurns);
     abortRef.current = new AbortController();
     try {
-      const res = await fetch("/api/explain", {
+      // Papers kept on this device send the question along (there is no server copy to look up).
+      const res = await fetch(devicePayload ? "/api/guest/explain" : "/api/explain", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId, questionId, history, message }),
+        body: JSON.stringify(devicePayload ? { ...devicePayload, history, message } : { sessionId, questionId, history, message }),
         signal: abortRef.current.signal,
       });
       if (!res.ok || !res.body) {
@@ -62,7 +68,7 @@ export function ExplainMistake({ sessionId, questionId, attempted = true }: { se
       <Button
         variant="outline"
         size="sm"
-        className="mt-2 h-10 rounded-full border-tone-violet-border text-tone-violet-fg hover:bg-tone-violet-soft hover:text-tone-violet-fg no-print"
+        className="mt-2 h-10 border-tone-pink-border text-tone-pink-fg hover:bg-tone-pink-soft hover:text-tone-pink-fg no-print"
         onClick={() => {
           setOpen(true);
           if (turns.length === 0) void ask();
@@ -77,9 +83,9 @@ export function ExplainMistake({ sessionId, questionId, attempted = true }: { se
   const followUps = turns.filter((t) => t.role === "user").length;
 
   return (
-    <div className="mt-3 rounded-2xl border border-tone-violet-border bg-tone-violet-soft/60 p-4 no-print" aria-live="polite">
+    <div className="mt-3 rounded-[1.4rem] border-2 border-tone-pink-border bg-tone-pink-soft/70 p-4 no-print" aria-live="polite">
       <div className="mb-2 flex items-center justify-between">
-        <p className="flex items-center gap-1.5 text-xs font-semibold text-tone-violet-fg">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-tone-pink-fg">
           <Sparkles className="h-3.5 w-3.5" aria-hidden /> AI tutor
         </p>
         <button
@@ -116,7 +122,7 @@ export function ExplainMistake({ sessionId, questionId, attempted = true }: { se
           }}
         >
           <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Ask a follow-up, e.g. why not option C?" maxLength={1000} className="h-10 bg-card" aria-label="Ask the tutor a follow-up question" />
-          <Button type="submit" size="sm" className="h-10 rounded-full px-4">Ask</Button>
+          <Button type="submit" size="sm" className="h-10 px-4">Ask</Button>
         </form>
       )}
     </div>

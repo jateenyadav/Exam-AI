@@ -51,3 +51,15 @@ export async function loadPhotos(sessionId: string): Promise<Record<string, stri
 
 /** Remove every stored photo (after submit, or when a new exam starts). */
 export const clearPhotos = () => tx("readwrite", (s) => { s.clear(); }).catch(() => undefined);
+
+/** Remove stored photos except those of the given exams (answers still waiting to be marked). */
+export async function clearPhotosExcept(keepSessionIds: string[]) {
+  if (!keepSessionIds.length) return clearPhotos();
+  try {
+    const keys = (await tx<IDBValidKey[]>("readonly", (s) => s.getAllKeys())) ?? [];
+    const drop = keys.filter((k) => !keepSessionIds.some((id) => String(k).startsWith(`${id}:`)));
+    await tx("readwrite", (s) => { for (const k of drop) s.delete(k); });
+  } catch {
+    /* best effort */
+  }
+}

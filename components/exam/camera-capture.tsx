@@ -115,7 +115,7 @@ export function CameraCapture({ existingImage, onCapture }: CameraCaptureProps) 
       )}
       {capturedImage ? (
         <div className="space-y-3">
-          <div className="relative rounded-lg overflow-hidden border bg-muted">
+          <div className="relative rounded-2xl overflow-hidden border bg-muted">
             <img
               src={capturedImage}
               alt="Captured answer"
@@ -145,7 +145,7 @@ export function CameraCapture({ existingImage, onCapture }: CameraCaptureProps) 
         </div>
       ) : isCameraOpen ? (
         <div className="space-y-3">
-          <div className="relative rounded-lg overflow-hidden border bg-black">
+          <div className="relative rounded-2xl overflow-hidden border bg-black">
             <video
               ref={videoRef}
               autoPlay
@@ -168,7 +168,7 @@ export function CameraCapture({ existingImage, onCapture }: CameraCaptureProps) 
           <Button
             variant="outline"
             onClick={startCamera}
-            className="flex-1 h-20 flex-col gap-1"
+            className="h-20 flex-1 flex-col gap-1 rounded-2xl"
           >
             <Camera className="!size-6 text-primary" aria-hidden />
             <span className="text-sm">Open Camera</span>
@@ -177,7 +177,7 @@ export function CameraCapture({ existingImage, onCapture }: CameraCaptureProps) 
             <button
               type="button"
               onClick={openFilePicker}
-              className="flex h-20 w-full cursor-pointer items-center justify-center rounded-lg border-2 border-dashed hover:border-primary/50 hover:bg-muted/50 transition-colors flex-col gap-1"
+              className="flex h-20 w-full cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed hover:border-primary/50 hover:bg-muted/50 transition-colors flex-col gap-1"
             >
               <ImageUp className="h-6 w-6 text-muted-foreground" aria-hidden />
               <span className="text-sm text-muted-foreground">Upload Image</span>

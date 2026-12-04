@@ -1,0 +1,2034 @@
+[
+  {
+    "kind": "mcq",
+    "questionText": "If A = {x : x is a prime number and x < 12}, then n(A) is:",
+    "options": [
+      "A) 4",
+      "B) 6",
+      "C) 11",
+      "D) 5"
+    ],
+    "correctAnswer": "D",
+    "solution": "Prime numbers less than 12 are 2, 3, 5, 7, 11. So A has 5 elements and n(A) = 5.",
+    "difficulty": "easy",
+    "chapterName": "Sets",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The number of proper subsets of the set {a, b, c, d} is:",
+    "options": [
+      "A) 15",
+      "B) 16",
+      "C) 14",
+      "D) 8"
+    ],
+    "correctAnswer": "A",
+    "solution": "A set with n elements has 2ⁿ subsets. Here n = 4, so there are 2⁴ = 16 subsets. Every subset except the set itself is proper: 16 − 1 = 15.",
+    "difficulty": "easy",
+    "chapterName": "Sets",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In a class of 60 students, 35 like tea, 30 like coffee and 12 like both. How many students like neither tea nor coffee?",
+    "options": [
+      "A) 5",
+      "B) 7",
+      "C) 12",
+      "D) 17"
+    ],
+    "correctAnswer": "B",
+    "solution": "n(T ∪ C) = n(T) + n(C) − n(T ∩ C) = 35 + 30 − 12 = 53. Students who like neither = 60 − 53 = 7.",
+    "difficulty": "medium",
+    "chapterName": "Sets",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If A = {1, 2} and B = {3, 4, 5}, the number of relations from A to B is:",
+    "options": [
+      "A) 64",
+      "B) 6",
+      "C) 32",
+      "D) 12"
+    ],
+    "correctAnswer": "A",
+    "solution": "A relation from A to B is any subset of A × B. n(A × B) = 2 × 3 = 6, so the number of subsets is 2⁶ = 64.",
+    "difficulty": "medium",
+    "chapterName": "Relations and Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The domain of the real function f(x) = 1/√(x − 3) is:",
+    "options": [
+      "A) [3, ∞)",
+      "B) (−∞, 3)",
+      "C) (3, ∞)",
+      "D) ℝ − {3}"
+    ],
+    "correctAnswer": "C",
+    "solution": "√(x − 3) is real only when x − 3 ≥ 0, and it is in the denominator so it must not be 0. Hence x − 3 > 0, i.e. x > 3. Domain = (3, ∞).",
+    "difficulty": "easy",
+    "chapterName": "Relations and Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The range of the function f(x) = x/|x|, x ≠ 0, is:",
+    "options": [
+      "A) {−1, 0, 1}",
+      "B) {−1, 1}",
+      "C) [−1, 1]",
+      "D) ℝ − {0}"
+    ],
+    "correctAnswer": "B",
+    "solution": "For x > 0, |x| = x so f(x) = 1. For x < 0, |x| = −x so f(x) = −1. x = 0 is not in the domain, so 0 is never an output. Range = {−1, 1}.",
+    "difficulty": "medium",
+    "chapterName": "Relations and Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The radian measure of 135° is:",
+    "options": [
+      "A) 2π/3",
+      "B) 3π/4",
+      "C) 5π/6",
+      "D) 3π/5"
+    ],
+    "correctAnswer": "B",
+    "solution": "Radian measure = degree × π/180 = 135π/180 = 3π/4.",
+    "difficulty": "easy",
+    "chapterName": "Trigonometric Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of sin 75° is:",
+    "options": [
+      "A) (√6 − √2)/4",
+      "B) (√3 + 1)/4",
+      "C) (2 + √3)/4",
+      "D) (√6 + √2)/4"
+    ],
+    "correctAnswer": "D",
+    "solution": "sin 75° = sin(45° + 30°) = sin 45° cos 30° + cos 45° sin 30° = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2). Multiply top and bottom by √2: (√6 + √2)/4 ≈ 0.966.",
+    "difficulty": "medium",
+    "chapterName": "Trigonometric Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of cos 20° · cos 40° · cos 80° is:",
+    "options": [
+      "A) 1/4",
+      "B) 1/8",
+      "C) 1/16",
+      "D) √3/8"
+    ],
+    "correctAnswer": "B",
+    "solution": "Let P = cos 20° cos 40° cos 80°. Multiply by 2 sin 20°: 2 sin 20° cos 20° = sin 40°, so 2 sin 20° · P = sin 40° cos 40° cos 80°. Repeating: 8 sin 20° · P = 4 sin 40° cos 40° cos 80° = 2 sin 80° cos 80° = sin 160° = sin 20°. Hence P = 1/8.",
+    "difficulty": "hard",
+    "chapterName": "Trigonometric Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of i³⁵ is:",
+    "options": [
+      "A) −i",
+      "B) i",
+      "C) 1",
+      "D) −1"
+    ],
+    "correctAnswer": "A",
+    "solution": "Powers of i repeat every 4. 35 = 4 × 8 + 3, so i³⁵ = i³ = i² · i = −i.",
+    "difficulty": "easy",
+    "chapterName": "Complex Numbers and Quadratic Equations",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The roots of the equation x² + 2x + 5 = 0 are:",
+    "options": [
+      "A) −1 ± 2i",
+      "B) 1 ± 2i",
+      "C) −2 ± i",
+      "D) −1 ± 4i"
+    ],
+    "correctAnswer": "A",
+    "solution": "Discriminant D = 2² − 4(1)(5) = 4 − 20 = −16. x = (−2 ± √(−16))/2 = (−2 ± 4i)/2 = −1 ± 2i. Check: (−1 + 2i)² + 2(−1 + 2i) + 5 = (1 − 4i − 4) − 2 + 4i + 5 = 0.",
+    "difficulty": "medium",
+    "chapterName": "Complex Numbers and Quadratic Equations",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If (x + iy)(2 − 3i) = 4 + i, where x and y are real, then x + iy equals:",
+    "options": [
+      "A) (5 − 14i)/13",
+      "B) (11 + 10i)/13",
+      "C) (5 + 14i)/5",
+      "D) (5 + 14i)/13"
+    ],
+    "correctAnswer": "D",
+    "solution": "x + iy = (4 + i)/(2 − 3i) = (4 + i)(2 + 3i)/[(2 − 3i)(2 + 3i)] = (8 + 12i + 2i + 3i²)/(4 + 9) = (5 + 14i)/13. Check: (5 + 14i)(2 − 3i) = 10 − 15i + 28i + 42 = 52 + 13i, and (52 + 13i)/13 = 4 + i.",
+    "difficulty": "medium",
+    "chapterName": "Complex Numbers and Quadratic Equations",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The solution set of 3x − 7 > 5x − 1, x ∈ ℝ, is:",
+    "options": [
+      "A) (−∞, −3)",
+      "B) (−3, ∞)",
+      "C) (−∞, 3)",
+      "D) (3, ∞)"
+    ],
+    "correctAnswer": "A",
+    "solution": "3x − 7 > 5x − 1 ⇒ −2x > 6 ⇒ x < −3 (dividing by a negative number reverses the sign). Solution set = (−∞, −3).",
+    "difficulty": "easy",
+    "chapterName": "Linear Inequalities",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The solution set of −8 ≤ 5x − 3 < 7 is:",
+    "options": [
+      "A) (−1, 2]",
+      "B) (−1, 2)",
+      "C) [−1, 2]",
+      "D) [−1, 2)"
+    ],
+    "correctAnswer": "D",
+    "solution": "Add 3 to all parts: −5 ≤ 5x < 10. Divide by 5: −1 ≤ x < 2. So x = −1 is included and x = 2 is not: [−1, 2).",
+    "difficulty": "medium",
+    "chapterName": "Linear Inequalities",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The number of distinct arrangements of all the letters of the word BANANA is:",
+    "options": [
+      "A) 720",
+      "B) 120",
+      "C) 60",
+      "D) 360"
+    ],
+    "correctAnswer": "C",
+    "solution": "BANANA has 6 letters: A three times, N two times, B once. Number of arrangements = 6!/(3! · 2!) = 720/12 = 60.",
+    "difficulty": "medium",
+    "chapterName": "Permutations and Combinations",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "A committee of 3 men and 2 women is to be chosen from 6 men and 5 women. The number of ways of doing this is:",
+    "options": [
+      "A) 462",
+      "B) 150",
+      "C) 2400",
+      "D) 200"
+    ],
+    "correctAnswer": "D",
+    "solution": "Choose men: C(6, 3) = 20. Choose women: C(5, 2) = 10. Total = 20 × 10 = 200.",
+    "difficulty": "medium",
+    "chapterName": "Permutations and Combinations",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In how many ways can 5 boys and 3 girls sit in a row so that no two girls sit next to each other?",
+    "options": [
+      "A) 14400",
+      "B) 2880",
+      "C) 40320",
+      "D) 4320"
+    ],
+    "correctAnswer": "A",
+    "solution": "First seat the 5 boys: 5! = 120 ways. This creates 6 gaps (including both ends). Place the 3 girls in 3 different gaps, in order: ⁶P₃ = 6 × 5 × 4 = 120 ways. Total = 120 × 120 = 14400.",
+    "difficulty": "hard",
+    "chapterName": "Permutations and Combinations",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The coefficient of x³ in the expansion of (1 − 2x)⁵ is:",
+    "options": [
+      "A) 80",
+      "B) −40",
+      "C) −80",
+      "D) 40"
+    ],
+    "correctAnswer": "C",
+    "solution": "General term T(r+1) = C(5, r)(−2x)ʳ. For x³ put r = 3: C(5, 3)(−2)³ = 10 × (−8) = −80.",
+    "difficulty": "easy",
+    "chapterName": "Binomial Theorem",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The term independent of x in the expansion of (x² + 1/x)⁶ is:",
+    "options": [
+      "A) 15",
+      "B) 20",
+      "C) 6",
+      "D) 30"
+    ],
+    "correctAnswer": "A",
+    "solution": "T(r+1) = C(6, r)(x²)⁶⁻ʳ(1/x)ʳ = C(6, r) x¹²⁻³ʳ. Independent of x ⇒ 12 − 3r = 0 ⇒ r = 4. Term = C(6, 4) = 15.",
+    "difficulty": "medium",
+    "chapterName": "Binomial Theorem",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The sum of the coefficients in the expansion of (2x − 1)⁷ is:",
+    "options": [
+      "A) 0",
+      "B) 128",
+      "C) 1",
+      "D) −1"
+    ],
+    "correctAnswer": "C",
+    "solution": "The sum of coefficients of a polynomial is its value at x = 1: (2·1 − 1)⁷ = 1⁷ = 1.",
+    "difficulty": "easy",
+    "chapterName": "Binomial Theorem",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The 6th term of the G.P. 2, 6, 18, ... is:",
+    "options": [
+      "A) 162",
+      "B) 1458",
+      "C) 243",
+      "D) 486"
+    ],
+    "correctAnswer": "D",
+    "solution": "a = 2, r = 6/2 = 3. aₙ = arⁿ⁻¹ ⇒ a₆ = 2 × 3⁵ = 2 × 243 = 486.",
+    "difficulty": "easy",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The arithmetic mean and the geometric mean of two positive numbers are 10 and 8 respectively. The numbers are:",
+    "options": [
+      "A) 12 and 8",
+      "B) 18 and 2",
+      "C) 16 and 4",
+      "D) 15 and 5"
+    ],
+    "correctAnswer": "C",
+    "solution": "(a + b)/2 = 10 ⇒ a + b = 20. √(ab) = 8 ⇒ ab = 64. So a and b are roots of t² − 20t + 64 = 0 ⇒ (t − 16)(t − 4) = 0 ⇒ 16 and 4. Check: (16 + 4)/2 = 10, √64 = 8.",
+    "difficulty": "medium",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The sum of the first n terms of the series 1 + 3 + 7 + 15 + 31 + ... is:",
+    "options": [
+      "A) 2ⁿ⁺¹ − n",
+      "B) 2ⁿ⁺¹ − n − 2",
+      "C) 2ⁿ − n − 1",
+      "D) 2ⁿ⁺¹ − n − 1"
+    ],
+    "correctAnswer": "B",
+    "solution": "The k-th term is 2ᵏ − 1. Sum = (2 + 2² + ... + 2ⁿ) − n = 2(2ⁿ − 1)/(2 − 1) − n = 2ⁿ⁺¹ − 2 − n. Check n = 3: 1 + 3 + 7 = 11 and 2⁴ − 3 − 2 = 11.",
+    "difficulty": "hard",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The perpendicular distance of the point (2, −1) from the line 3x + 4y − 12 = 0 is:",
+    "options": [
+      "A) 10",
+      "B) 14/5",
+      "C) 2",
+      "D) 1"
+    ],
+    "correctAnswer": "C",
+    "solution": "d = |3(2) + 4(−1) − 12|/√(3² + 4²) = |6 − 4 − 12|/5 = 10/5 = 2.",
+    "difficulty": "easy",
+    "chapterName": "Straight Lines",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The acute angle between the lines y = √3x + 1 and √3y = x + 2 is:",
+    "options": [
+      "A) π/4",
+      "B) π/6",
+      "C) π/3",
+      "D) π/2"
+    ],
+    "correctAnswer": "B",
+    "solution": "Slopes: m₁ = √3 and m₂ = 1/√3. tan θ = |(m₁ − m₂)/(1 + m₁m₂)| = |(√3 − 1/√3)/(1 + 1)| = (2/√3)/2 = 1/√3. So θ = π/6 (the lines make 60° and 30° with the x-axis).",
+    "difficulty": "medium",
+    "chapterName": "Straight Lines",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The foot of the perpendicular from the point (1, 2) to the line x + y − 5 = 0 is:",
+    "options": [
+      "A) (2, 3)",
+      "B) (3, 2)",
+      "C) (1, 4)",
+      "D) (5/2, 5/2)"
+    ],
+    "correctAnswer": "A",
+    "solution": "The perpendicular has direction (1, 1) (normal of the line), so a point on it is (1 + t, 2 + t). Put in the line: 1 + t + 2 + t − 5 = 0 ⇒ t = 1. Foot = (2, 3). Check: 2 + 3 − 5 = 0, and (2, 3) − (1, 2) = (1, 1) is along the normal.",
+    "difficulty": "hard",
+    "chapterName": "Straight Lines",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The centre and radius of the circle x² + y² − 4x + 6y − 12 = 0 are:",
+    "options": [
+      "A) centre (−2, 3), radius 5",
+      "B) centre (2, −3), radius √12",
+      "C) centre (−2, 3), radius 25",
+      "D) centre (2, −3), radius 5"
+    ],
+    "correctAnswer": "D",
+    "solution": "Complete squares: (x − 2)² − 4 + (y + 3)² − 9 − 12 = 0 ⇒ (x − 2)² + (y + 3)² = 25. Centre (2, −3), radius 5.",
+    "difficulty": "medium",
+    "chapterName": "Conic Sections",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The focus of the parabola y² = 12x is:",
+    "options": [
+      "A) (0, 3)",
+      "B) (12, 0)",
+      "C) (3, 0)",
+      "D) (−3, 0)"
+    ],
+    "correctAnswer": "C",
+    "solution": "Compare with y² = 4ax: 4a = 12 ⇒ a = 3. Focus = (a, 0) = (3, 0).",
+    "difficulty": "easy",
+    "chapterName": "Conic Sections",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The length of the latus rectum of the hyperbola x²/9 − y²/16 = 1 is:",
+    "options": [
+      "A) 9/2",
+      "B) 16/3",
+      "C) 8",
+      "D) 32/3"
+    ],
+    "correctAnswer": "D",
+    "solution": "a² = 9, b² = 16, so a = 3. Length of latus rectum = 2b²/a = 2 × 16/3 = 32/3.",
+    "difficulty": "hard",
+    "chapterName": "Conic Sections",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The distance between the points (1, −2, 3) and (4, 2, 3) is:",
+    "options": [
+      "A) 7",
+      "B) 25",
+      "C) √41",
+      "D) 5"
+    ],
+    "correctAnswer": "D",
+    "solution": "d = √[(4 − 1)² + (2 + 2)² + (3 − 3)²] = √(9 + 16 + 0) = √25 = 5.",
+    "difficulty": "easy",
+    "chapterName": "Introduction to Three Dimensional Geometry",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The point (−3, 2, −5) lies in which octant?",
+    "options": [
+      "A) Octant VI",
+      "B) Octant II",
+      "C) Octant III",
+      "D) Octant VII"
+    ],
+    "correctAnswer": "A",
+    "solution": "Signs of (x, y, z) are (−, +, −). Standard numbering: I (+,+,+), II (−,+,+), III (−,−,+), IV (+,−,+), V (+,+,−), VI (−,+,−), VII (−,−,−), VIII (+,−,−). So the point is in octant VI.",
+    "difficulty": "medium",
+    "chapterName": "Introduction to Three Dimensional Geometry",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "lim (x→0) sin 5x / (3x) equals:",
+    "options": [
+      "A) 3/5",
+      "B) 1",
+      "C) 15",
+      "D) 5/3"
+    ],
+    "correctAnswer": "D",
+    "solution": "sin 5x/(3x) = (5/3) · (sin 5x)/(5x). As x → 0, (sin 5x)/(5x) → 1, so the limit is 5/3.",
+    "difficulty": "easy",
+    "chapterName": "Limits and Derivatives",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The derivative of x² sin x with respect to x is:",
+    "options": [
+      "A) 2x cos x",
+      "B) 2x sin x − x² cos x",
+      "C) 2x sin x + x² cos x",
+      "D) x² cos x"
+    ],
+    "correctAnswer": "C",
+    "solution": "Product rule: (uv)′ = u′v + uv′ with u = x², v = sin x. Derivative = 2x · sin x + x² · cos x.",
+    "difficulty": "medium",
+    "chapterName": "Limits and Derivatives",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "lim (x→1) (x¹⁰ − 1)/(x − 1) equals:",
+    "options": [
+      "A) 1",
+      "B) 10",
+      "C) 0",
+      "D) 9"
+    ],
+    "correctAnswer": "B",
+    "solution": "Use lim (x→a) (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 10, a = 1: 10 × 1⁹ = 10. (Also, x¹⁰ − 1 = (x − 1)(x⁹ + x⁸ + ... + 1), and the second factor has 10 terms each → 1.)",
+    "difficulty": "medium",
+    "chapterName": "Limits and Derivatives",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The mean deviation about the mean for the data 2, 4, 6, 8, 10 is:",
+    "options": [
+      "A) 2",
+      "B) 3",
+      "C) 2.8",
+      "D) 2.4"
+    ],
+    "correctAnswer": "D",
+    "solution": "Mean = 30/5 = 6. |xᵢ − 6| = 4, 2, 0, 2, 4; sum = 12. Mean deviation = 12/5 = 2.4.",
+    "difficulty": "medium",
+    "chapterName": "Statistics",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The variance of the data 1, 2, 3, 4, 5 is:",
+    "options": [
+      "A) 2",
+      "B) √2",
+      "C) 3",
+      "D) 10"
+    ],
+    "correctAnswer": "A",
+    "solution": "Mean = 15/5 = 3. Squared deviations: 4, 1, 0, 1, 4; sum = 10. Variance = 10/5 = 2.",
+    "difficulty": "easy",
+    "chapterName": "Statistics",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If every observation of a data set is multiplied by 3, the variance of the new data is:",
+    "options": [
+      "A) 3 times the original variance",
+      "B) the same as the original variance",
+      "C) 9 times the original variance",
+      "D) one-third of the original variance"
+    ],
+    "correctAnswer": "C",
+    "solution": "If yᵢ = 3xᵢ then the mean becomes 3x̄ and each deviation is multiplied by 3, so each squared deviation is multiplied by 9. Variance(y) = 9 × Variance(x).",
+    "difficulty": "medium",
+    "chapterName": "Statistics",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Two fair coins are tossed together. The probability of getting at least one head is:",
+    "options": [
+      "A) 1/2",
+      "B) 3/4",
+      "C) 1/4",
+      "D) 2/3"
+    ],
+    "correctAnswer": "B",
+    "solution": "Sample space {HH, HT, TH, TT}. Only TT has no head. P(at least one head) = 1 − 1/4 = 3/4.",
+    "difficulty": "easy",
+    "chapterName": "Probability",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "A card is drawn at random from a well-shuffled pack of 52 cards. The probability that it is a king or a heart is:",
+    "options": [
+      "A) 17/52",
+      "B) 1/52",
+      "C) 4/13",
+      "D) 1/4"
+    ],
+    "correctAnswer": "C",
+    "solution": "P(K ∪ H) = P(K) + P(H) − P(K ∩ H) = 4/52 + 13/52 − 1/52 = 16/52 = 4/13 (the king of hearts is counted once).",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 11
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Two fair dice are thrown. The probability that the sum of the numbers shown is 8 is:",
+    "options": [
+      "A) 1/6",
+      "B) 1/9",
+      "C) 7/36",
+      "D) 5/36"
+    ],
+    "correctAnswer": "D",
+    "solution": "Favourable outcomes: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 out of 36. Probability = 5/36.",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Let U = {1, 2, 3, 4, 5, 6, 7, 8, 9}, A = {1, 2, 3, 4} and B = {2, 4, 6, 8}. Find (A ∪ B)′ and A′ ∩ B′, and verify De Morgan's law (A ∪ B)′ = A′ ∩ B′.",
+    "correctAnswer": "A ∪ B = {1, 2, 3, 4, 6, 8}, so (A ∪ B)′ = {5, 7, 9}. A′ = {5, 6, 7, 8, 9}, B′ = {1, 3, 5, 7, 9}, so A′ ∩ B′ = {5, 7, 9}. Both are equal, so the law is verified.",
+    "solution": "Step 1: A ∪ B = {1, 2, 3, 4, 6, 8}. Step 2: Complement in U: (A ∪ B)′ = {5, 7, 9}. Step 3: A′ = U − A = {5, 6, 7, 8, 9}; B′ = U − B = {1, 3, 5, 7, 9}. Step 4: A′ ∩ B′ = common elements = {5, 7, 9}. Step 5: (A ∪ B)′ = A′ ∩ B′ = {5, 7, 9}. Verified.",
+    "difficulty": "easy",
+    "chapterName": "Sets",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Let f(x) = x² and g(x) = 2x + 1 be two real functions. Find (f + g)(x), (f − g)(x), (fg)(x) and (f/g)(x), stating where f/g is defined.",
+    "correctAnswer": "(f + g)(x) = x² + 2x + 1; (f − g)(x) = x² − 2x − 1; (fg)(x) = 2x³ + x²; (f/g)(x) = x²/(2x + 1), defined for all real x except x = −1/2.",
+    "solution": "Step 1: (f + g)(x) = x² + (2x + 1) = x² + 2x + 1. Step 2: (f − g)(x) = x² − (2x + 1) = x² − 2x − 1. Step 3: (fg)(x) = x²(2x + 1) = 2x³ + x². Step 4: (f/g)(x) = x²/(2x + 1); the denominator is 0 when x = −1/2, so the domain of f/g is ℝ − {−1/2}.",
+    "difficulty": "easy",
+    "chapterName": "Relations and Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "If sin x = 3/5 and x lies in the first quadrant, find sin 2x, cos 2x and sin 3x.",
+    "correctAnswer": "cos x = 4/5. sin 2x = 24/25, cos 2x = 7/25, sin 3x = 117/125.",
+    "solution": "Step 1: In the first quadrant cos x > 0, so cos x = √(1 − 9/25) = 4/5. Step 2: sin 2x = 2 sin x cos x = 2(3/5)(4/5) = 24/25. Step 3: cos 2x = 1 − 2 sin²x = 1 − 18/25 = 7/25. Step 4: sin 3x = 3 sin x − 4 sin³x = 9/5 − 4(27/125) = 225/125 − 108/125 = 117/125. Check: sin 3x = sin 2x cos x + cos 2x sin x = 96/125 + 21/125 = 117/125.",
+    "difficulty": "medium",
+    "chapterName": "Trigonometric Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Express z = (1 + 2i)/(1 − 3i) in the form a + ib. Also find |z| and the conjugate of z.",
+    "correctAnswer": "z = −1/2 + (1/2)i; |z| = 1/√2; conjugate z̄ = −1/2 − (1/2)i.",
+    "solution": "Step 1: Multiply numerator and denominator by the conjugate (1 + 3i): z = (1 + 2i)(1 + 3i)/[(1 − 3i)(1 + 3i)]. Step 2: Numerator = 1 + 3i + 2i + 6i² = −5 + 5i. Denominator = 1 + 9 = 10. Step 3: z = (−5 + 5i)/10 = −1/2 + i/2. Step 4: |z| = √(1/4 + 1/4) = √(1/2) = 1/√2 (check: |1 + 2i|/|1 − 3i| = √5/√10 = 1/√2). Step 5: z̄ = −1/2 − i/2.",
+    "difficulty": "medium",
+    "chapterName": "Complex Numbers and Quadratic Equations",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Solve the system of inequalities for real x: 3(x − 1) ≤ 2(x + 3) and (2x − 1)/3 > (x + 2)/5. Write the solution as an interval.",
+    "correctAnswer": "First inequality: x ≤ 9. Second: x > 11/7. Solution: 11/7 < x ≤ 9, i.e. (11/7, 9].",
+    "solution": "Step 1: 3x − 3 ≤ 2x + 6 ⇒ x ≤ 9. Step 2: Multiply the second by 15 (positive): 5(2x − 1) > 3(x + 2) ⇒ 10x − 5 > 3x + 6 ⇒ 7x > 11 ⇒ x > 11/7. Step 3: Both must hold: 11/7 < x ≤ 9. Solution set = (11/7, 9]. Check x = 2: 3 ≤ 15 true and 1 > 0.8 true.",
+    "difficulty": "hard",
+    "chapterName": "Linear Inequalities",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "In how many ways can the letters of the word PENCIL be arranged so that (i) the two vowels are always together, (ii) the two vowels are never together?",
+    "correctAnswer": "(i) 5! × 2! = 240. (ii) 6! − 240 = 720 − 240 = 480.",
+    "solution": "Step 1: PENCIL has 6 distinct letters; vowels E, I. Step 2: (i) Tie E and I into one block. Then we arrange 5 units: 5! = 120 ways, and the block can be EI or IE: 2! = 2. Total = 240. Step 3: (ii) Total arrangements = 6! = 720. Never together = 720 − 240 = 480.",
+    "difficulty": "medium",
+    "chapterName": "Permutations and Combinations",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Using the binomial theorem, evaluate (99)⁴.",
+    "correctAnswer": "(99)⁴ = (100 − 1)⁴ = 100000000 − 4000000 + 60000 − 400 + 1 = 96059601.",
+    "solution": "Step 1: Write 99 = 100 − 1. Step 2: (100 − 1)⁴ = C(4,0)100⁴ − C(4,1)100³ + C(4,2)100² − C(4,3)100 + C(4,4). Step 3: = 100000000 − 4000000 + 60000 − 400 + 1. Step 4: = 96059601. Check: 99² = 9801 and 9801² = 96059601.",
+    "difficulty": "easy",
+    "chapterName": "Binomial Theorem",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the sum to n terms of the series 5 + 55 + 555 + ...",
+    "correctAnswer": "Sₙ = (50/81)(10ⁿ − 1) − 5n/9. (Key step: write each term as (5/9)(10ᵏ − 1).)",
+    "solution": "Step 1: Sₙ = 5(1 + 11 + 111 + ...) = (5/9)(9 + 99 + 999 + ...). Step 2: = (5/9)[(10 − 1) + (10² − 1) + ... + (10ⁿ − 1)] = (5/9)[(10 + 10² + ... + 10ⁿ) − n]. Step 3: The G.P. sum is 10(10ⁿ − 1)/9. Step 4: Sₙ = (5/9)[10(10ⁿ − 1)/9 − n] = (50/81)(10ⁿ − 1) − 5n/9. Check n = 2: (50/81)(99) − 10/9 = 4950/81 − 90/81 = 60 = 5 + 55.",
+    "difficulty": "hard",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the equation of the line passing through (2, 3) and perpendicular to the line 3x − 4y + 5 = 0.",
+    "correctAnswer": "Slope of given line = 3/4, so required slope = −4/3. Equation: 4x + 3y − 17 = 0.",
+    "solution": "Step 1: 3x − 4y + 5 = 0 ⇒ y = (3/4)x + 5/4, slope 3/4. Step 2: Perpendicular slope m = −1/(3/4) = −4/3. Step 3: y − 3 = −(4/3)(x − 2) ⇒ 3y − 9 = −4x + 8 ⇒ 4x + 3y − 17 = 0. Check: 4(2) + 3(3) − 17 = 0.",
+    "difficulty": "easy",
+    "chapterName": "Straight Lines",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the equation of the ellipse whose vertices are (±5, 0) and foci are (±4, 0). Also find its eccentricity and the length of its latus rectum.",
+    "correctAnswer": "a = 5, c = 4, b² = 9. Equation x²/25 + y²/9 = 1; e = 4/5; latus rectum = 2b²/a = 18/5.",
+    "solution": "Step 1: Vertices on the x-axis ⇒ x²/a² + y²/b² = 1 with a = 5. Step 2: Foci (±c, 0) with c = 4. Step 3: b² = a² − c² = 25 − 16 = 9. Step 4: Equation x²/25 + y²/9 = 1. Step 5: e = c/a = 4/5; latus rectum = 2b²/a = 2(9)/5 = 18/5.",
+    "difficulty": "medium",
+    "chapterName": "Conic Sections",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the point on the x-axis which is equidistant from A(1, 2, 3) and B(3, 0, 1).",
+    "correctAnswer": "The point is (−1, 0, 0). (Distance² to each point = 17.)",
+    "solution": "Step 1: Let the point be P(x, 0, 0). Step 2: PA² = (x − 1)² + 4 + 9 and PB² = (x − 3)² + 0 + 1. Step 3: PA² = PB² ⇒ x² − 2x + 14 = x² − 6x + 10 ⇒ 4x = −4 ⇒ x = −1. Step 4: P = (−1, 0, 0). Check: PA² = 4 + 4 + 9 = 17, PB² = 16 + 0 + 1 = 17.",
+    "difficulty": "medium",
+    "chapterName": "Introduction to Three Dimensional Geometry",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the derivative of f(x) = 1/x (x ≠ 0) from first principles.",
+    "correctAnswer": "f′(x) = lim (h→0) [1/(x + h) − 1/x]/h = lim (h→0) −1/[x(x + h)] = −1/x².",
+    "solution": "Step 1: f′(x) = lim (h→0) [f(x + h) − f(x)]/h. Step 2: f(x + h) − f(x) = 1/(x + h) − 1/x = [x − (x + h)]/[x(x + h)] = −h/[x(x + h)]. Step 3: Divide by h: −1/[x(x + h)]. Step 4: Let h → 0: f′(x) = −1/x².",
+    "difficulty": "medium",
+    "chapterName": "Limits and Derivatives",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the mean and the standard deviation of the data 6, 7, 10, 12, 13, 4, 8, 12.",
+    "correctAnswer": "Mean = 9; variance = 74/8 = 9.25; standard deviation = √9.25 ≈ 3.04.",
+    "solution": "Step 1: Sum = 72, n = 8, mean = 9. Step 2: Deviations from 9: −3, −2, 1, 3, 4, −5, −1, 3. Step 3: Squares: 9, 4, 1, 9, 16, 25, 1, 9; sum = 74. Step 4: Variance = 74/8 = 9.25. Step 5: SD = √9.25 ≈ 3.04.",
+    "difficulty": "medium",
+    "chapterName": "Statistics",
+    "classLevel": 11
+  },
+  {
+    "kind": "short",
+    "questionText": "A and B are two events with P(A) = 0.35, P(B) = 0.45 and P(A ∩ B) = 0.10. Find (i) P(not A), (ii) P(not B), (iii) P(A ∪ B), (iv) P(neither A nor B).",
+    "correctAnswer": "(i) 0.65 (ii) 0.55 (iii) 0.70 (iv) 0.30",
+    "solution": "Step 1: P(A′) = 1 − 0.35 = 0.65. Step 2: P(B′) = 1 − 0.45 = 0.55. Step 3: P(A ∪ B) = 0.35 + 0.45 − 0.10 = 0.70. Step 4: P(neither) = P(A′ ∩ B′) = 1 − P(A ∪ B) = 0.30.",
+    "difficulty": "easy",
+    "chapterName": "Probability",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "In the expansion of (1 + x)ⁿ, the coefficients of the 5th, 6th and 7th terms are in A.P. Find all possible values of n.",
+    "correctAnswer": "Marking scheme: Coefficients are C(n,4), C(n,5), C(n,6) (1 mark). A.P. condition 2C(n,5) = C(n,4) + C(n,6) (1 mark). Simplifying to n² − 21n + 98 = 0 (2 marks). Solving: n = 7 or n = 14 (1 mark). Final answer: n = 7 or 14.",
+    "solution": "Step 1: T(r+1) = C(n, r)xʳ, so the 5th, 6th, 7th coefficients are C(n,4), C(n,5), C(n,6). Step 2: A.P. ⇒ 2C(n,5) = C(n,4) + C(n,6). Step 3: Divide by n!/[4!(n − 6)!]: 2/[5(n − 5)] = 1/[(n − 4)(n − 5)] + 1/30. Step 4: Multiply by 30(n − 4)(n − 5): 12(n − 4) = 30 + (n − 4)(n − 5) ⇒ 12n − 48 = n² − 9n + 50 ⇒ n² − 21n + 98 = 0. Step 5: (n − 7)(n − 14) = 0 ⇒ n = 7 or 14. Check n = 7: 35, 21, 7 (common difference −14). Check n = 14: 1001, 2002, 3003 (common difference 1001).",
+    "difficulty": "hard",
+    "chapterName": "Binomial Theorem",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) The sum of an infinite G.P. is 15 and the sum of the squares of its terms is 45. Find the G.P. (b) Insert three positive geometric means between 2 and 162.",
+    "correctAnswer": "Marking scheme: (a) a/(1 − r) = 15 and a²/(1 − r²) = 45 (1 mark); dividing gives a/(1 + r) = 3 (1 mark); solving r = 2/3, a = 5, G.P. 5, 10/3, 20/9, ... (1 mark). (b) 162 = 2r⁴ ⇒ r⁴ = 81 ⇒ r = 3 (positive means) (1 mark); means 6, 18, 54 (1 mark).",
+    "solution": "(a) Step 1: a/(1 − r) = 15 ... (i), and squares form a G.P. with first term a², ratio r²: a²/(1 − r²) = 45 ... (ii). Step 2: (ii) ÷ (i): a/(1 + r) = 3. Step 3: a = 15(1 − r) = 3(1 + r) ⇒ 15 − 15r = 3 + 3r ⇒ r = 2/3, a = 5. G.P.: 5, 10/3, 20/9, ... Check: 25/(1 − 4/9) = 45. (b) Step 4: 2, G₁, G₂, G₃, 162 is a G.P. with 5 terms: 2r⁴ = 162 ⇒ r⁴ = 81 ⇒ r = 3 (taking positive means). Step 5: G₁ = 6, G₂ = 18, G₃ = 54.",
+    "difficulty": "hard",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "Find the equation of the circle which passes through the points (4, 6) and (−2, −2) and whose centre lies on the line x + y = 3.",
+    "correctAnswer": "Marking scheme: Centre (h, 3 − h) (1 mark). Equal distances to both points (1 mark). Solving h = 1, centre (1, 2) (1 mark). Radius 5 (1 mark). Equation (x − 1)² + (y − 2)² = 25, i.e. x² + y² − 2x − 4y − 20 = 0 (1 mark).",
+    "solution": "Step 1: Centre lies on x + y = 3, so centre C = (h, 3 − h). Step 2: CA² = CB²: (h − 4)² + (3 − h − 6)² = (h + 2)² + (3 − h + 2)² ⇒ (h − 4)² + (h + 3)² = (h + 2)² + (5 − h)². Step 3: 2h² − 2h + 25 = 2h² − 6h + 29 ⇒ 4h = 4 ⇒ h = 1. Centre (1, 2). Step 4: r² = (1 − 4)² + (2 − 6)² = 9 + 16 = 25. Step 5: (x − 1)² + (y − 2)² = 25 ⇒ x² + y² − 2x − 4y − 20 = 0. Check (−2, −2): 4 + 4 + 4 + 8 − 20 = 0.",
+    "difficulty": "medium",
+    "chapterName": "Conic Sections",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "Find the mean, variance and standard deviation of the following frequency distribution:\nClass: 0–10, 10–20, 20–30, 30–40, 40–50\nFrequency: 2, 3, 5, 6, 4",
+    "correctAnswer": "Marking scheme: Mid-points 5, 15, 25, 35, 45 and N = 20 (1 mark). Using uᵢ = (xᵢ − 25)/10: Σfu = 7, Σfu² = 33 (1 mark). Mean = 25 + 10(7/20) = 28.5 (1 mark). Variance = 100[33/20 − (7/20)²] = 152.75 (1 mark). SD = √152.75 ≈ 12.36 (1 mark).",
+    "solution": "Step 1: Mid-points xᵢ = 5, 15, 25, 35, 45; N = 2 + 3 + 5 + 6 + 4 = 20. Step 2: Take A = 25, h = 10, uᵢ = (xᵢ − 25)/10 = −2, −1, 0, 1, 2. Step 3: fᵢuᵢ = −4, −3, 0, 6, 8 ⇒ Σfu = 7; fᵢuᵢ² = 8, 3, 0, 6, 16 ⇒ Σfu² = 33. Step 4: Mean = A + h(Σfu/N) = 25 + 10(0.35) = 28.5. Step 5: Variance = h²[Σfu²/N − (Σfu/N)²] = 100[1.65 − 0.1225] = 152.75. Check directly: Σfx² = 19300, 19300/20 − 28.5² = 965 − 812.25 = 152.75. Step 6: SD = √152.75 ≈ 12.36.",
+    "difficulty": "medium",
+    "chapterName": "Statistics",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Prove that (sin 2x + sin 4x)/(cos 2x + cos 4x) = tan 3x. (b) If cos x = −7/25 and π/2 < x < π, find sin(x/2), cos(x/2) and tan(x/2).",
+    "correctAnswer": "Marking scheme: (a) sin 2x + sin 4x = 2 sin 3x cos x (1 mark); cos 2x + cos 4x = 2 cos 3x cos x and cancelling to get tan 3x (1 mark). (b) x/2 lies in (π/4, π/2), so all three are positive (1 mark); sin(x/2) = 4/5, cos(x/2) = 3/5 using half-angle formulas (1 mark); tan(x/2) = 4/3 (1 mark).",
+    "solution": "(a) Step 1: sin C + sin D = 2 sin[(C + D)/2] cos[(C − D)/2] ⇒ sin 4x + sin 2x = 2 sin 3x cos x. Step 2: cos C + cos D = 2 cos[(C + D)/2] cos[(C − D)/2] ⇒ cos 4x + cos 2x = 2 cos 3x cos x. Step 3: Ratio = sin 3x/cos 3x = tan 3x. (b) Step 4: π/2 < x < π ⇒ π/4 < x/2 < π/2, so sin(x/2), cos(x/2), tan(x/2) are positive. Step 5: sin²(x/2) = (1 − cos x)/2 = (1 + 7/25)/2 = 16/25 ⇒ sin(x/2) = 4/5. Step 6: cos²(x/2) = (1 + cos x)/2 = (1 − 7/25)/2 = 9/25 ⇒ cos(x/2) = 3/5. Step 7: tan(x/2) = 4/3. Check: cos x = cos²(x/2) − sin²(x/2) = 9/25 − 16/25 = −7/25.",
+    "difficulty": "hard",
+    "chapterName": "Trigonometric Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "A committee of 4 persons is to be selected at random from 6 men and 4 women. Find the probability that the committee has (i) exactly 2 women, (ii) at least one woman, (iii) no man.",
+    "correctAnswer": "Marking scheme: Total ways C(10,4) = 210 (1 mark). (i) C(4,2)·C(6,2) = 90, probability 3/7 (1.5 marks). (ii) 1 − C(6,4)/210 = 1 − 15/210 = 13/14 (1.5 marks). (iii) C(4,4)/210 = 1/210 (1 mark).",
+    "solution": "Step 1: Total selections = C(10, 4) = 210. Step 2: (i) Choose 2 women and 2 men: C(4,2) × C(6,2) = 6 × 15 = 90. P = 90/210 = 3/7. Step 3: (ii) No woman means all 4 are men: C(6,4) = 15. P(at least one woman) = 1 − 15/210 = 195/210 = 13/14. Step 4: (iii) No man means all 4 women: C(4,4) = 1. P = 1/210.",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Evaluate lim (x→0) (tan 2x − sin 2x)/x³. (b) Find the derivative of (x² + 1)/(x − 1), x ≠ 1.",
+    "correctAnswer": "Marking scheme: (a) tan 2x − sin 2x = sin 2x(1 − cos 2x)/cos 2x = 2 sin 2x sin²x/cos 2x (1 mark); rewriting as 2·(sin 2x/x)·(sin x/x)²·(1/cos 2x) (1 mark); limit = 2·2·1·1 = 4 (1 mark). (b) Quotient rule set-up (1 mark); answer (x² − 2x − 1)/(x − 1)² (1 mark).",
+    "solution": "(a) Step 1: tan 2x − sin 2x = sin 2x(1/cos 2x − 1) = sin 2x(1 − cos 2x)/cos 2x. Step 2: 1 − cos 2x = 2 sin²x, so the expression = 2 sin 2x sin²x/(x³ cos 2x) = 2 · (sin 2x/x) · (sin x/x)² · (1/cos 2x). Step 3: As x → 0: sin 2x/x → 2, sin x/x → 1, cos 2x → 1. Limit = 2 × 2 × 1 × 1 = 4. (b) Step 4: d/dx(u/v) = (u′v − uv′)/v² with u = x² + 1, v = x − 1. Step 5: = [2x(x − 1) − (x² + 1)(1)]/(x − 1)² = (2x² − 2x − x² − 1)/(x − 1)² = (x² − 2x − 1)/(x − 1)².",
+    "difficulty": "hard",
+    "chapterName": "Limits and Derivatives",
+    "classLevel": 11
+  },
+  {
+    "kind": "long",
+    "questionText": "Using the digits 0, 1, 2, 3, 4, 5 without repetition, find how many 4-digit numbers can be formed. How many of these are (i) even, (ii) divisible by 5?",
+    "correctAnswer": "Marking scheme: Total = 5 × 5 × 4 × 3 = 300 (1 mark). (i) Even: ending in 0 gives 60, ending in 2 or 4 gives 48 each, total 156 (2 marks). (ii) Divisible by 5: ending in 0 gives 60, ending in 5 gives 48, total 108 (2 marks).",
+    "solution": "Step 1: Total: first digit cannot be 0 (5 choices), then 5, 4, 3 choices for the rest: 5 × 5 × 4 × 3 = 300. Step 2: (i) Last digit 0: remaining three places from 5 digits: 5 × 4 × 3 = 60. Last digit 2 (or 4): first digit from the 4 non-zero digits left (4 choices), then 4 × 3 for the middle: 4 × 4 × 3 = 48 each. Even total = 60 + 48 + 48 = 156. Step 3: (ii) Last digit 0: 60. Last digit 5: first digit 4 choices, middle 4 × 3: 48. Total = 60 + 48 = 108.",
+    "difficulty": "hard",
+    "chapterName": "Permutations and Combinations",
+    "classLevel": 11
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: A town planner draws a coordinate grid on the town map, with 1 unit = 1 km. A new metro line runs along the straight line 3x − 4y + 12 = 0. A school is located at S(2, 1). The planner wants to build a straight approach road from the school that meets the metro line at right angles.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "Use slope, intercept form, distance of a point from a line, and the perpendicular slope condition m₁m₂ = −1.",
+    "difficulty": "medium",
+    "chapterName": "Straight Lines",
+    "classLevel": 11,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) What is the slope of the metro line?",
+        "correctAnswer": "3x − 4y + 12 = 0 ⇒ y = (3/4)x + 3, so slope = 3/4.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) Find the x-intercept and y-intercept of the metro line.",
+        "correctAnswer": "Put y = 0: x = −4. Put x = 0: y = 3. Intercepts: −4 on x-axis, 3 on y-axis.",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) What is the shortest distance of the school from the metro line?",
+        "correctAnswer": "d = |3(2) − 4(1) + 12|/√(9 + 16) = 14/5 = 2.8 km.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) Find the equation of the approach road.",
+        "correctAnswer": "Slope = −4/3 through (2, 1): y − 1 = −(4/3)(x − 2) ⇒ 4x + 3y − 11 = 0.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: At a school fair, a game stall has a bag containing 5 red, 4 blue and 3 green balls, all of the same size. A player draws 2 balls at random at the same time (without replacement) and wins a prize depending on the colours.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "Total number of ways to draw 2 balls from 12 is C(12, 2) = 66. Use counting with combinations.",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 11,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) In how many ways can 2 balls be drawn from the bag?",
+        "correctAnswer": "C(12, 2) = 66.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) What is the probability that both balls are red?",
+        "correctAnswer": "C(5, 2)/66 = 10/66 = 5/33.",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) What is the probability that the two balls are of different colours?",
+        "correctAnswer": "Same colour = C(5,2) + C(4,2) + C(3,2) = 10 + 6 + 3 = 19. P(different) = 1 − 19/66 = 47/66.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) What is the probability that neither ball is green?",
+        "correctAnswer": "Both from the 9 non-green balls: C(9, 2)/66 = 36/66 = 6/11.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: In a biology lab, a culture starts with 200 bacteria. Under the lab conditions the number of bacteria doubles every hour, so the counts at the end of each hour are 400, 800, 1600, ... (the count at the end of n hours is 200 × 2ⁿ).\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "The counts form a G.P. with first term 200 (at the start) and common ratio 2.",
+    "difficulty": "easy",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) What is the common ratio of the sequence of counts?",
+        "correctAnswer": "400/200 = 2.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) How many bacteria are there at the end of 5 hours?",
+        "correctAnswer": "200 × 2⁵ = 200 × 32 = 6400.",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) After how many hours will the count reach 51200?",
+        "correctAnswer": "200 × 2ⁿ = 51200 ⇒ 2ⁿ = 256 ⇒ n = 8 hours.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) Find the geometric mean of the counts at the end of 2 hours and at the end of 6 hours.",
+        "correctAnswer": "Counts are 800 and 12800. G.M. = √(800 × 12800) = √10240000 = 3200 (the count at the end of 4 hours).",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: A satellite dish has a parabolic cross-section. The dish is 4 m wide at the rim and 1 m deep. Place the vertex of the dish at the origin with its axis along the positive y-axis, so the cross-section is a parabola of the form x² = 4ay. The receiver must be placed at the focus.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "The rim points are (±2, 1). Substituting in x² = 4ay gives a.",
+    "difficulty": "medium",
+    "chapterName": "Conic Sections",
+    "classLevel": 11,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) Find the equation of the parabola.",
+        "correctAnswer": "Rim point (2, 1): 4 = 4a(1) ⇒ a = 1. Equation: x² = 4y.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) How far from the vertex should the receiver be placed?",
+        "correctAnswer": "Focus is (0, a) = (0, 1), so 1 m from the vertex (level with the rim).",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) What is the length of the latus rectum?",
+        "correctAnswer": "4a = 4 m.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) What is the width of the dish at a height of 0.25 m above the vertex?",
+        "correctAnswer": "x² = 4(0.25) = 1 ⇒ x = ±1, so width = 2 m.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "mcq",
+    "questionText": "On the set A = {1, 2, 3}, the relation R = {(1, 1), (2, 2), (3, 3), (1, 2)} is:",
+    "options": [
+      "A) an equivalence relation",
+      "B) symmetric and transitive but not reflexive",
+      "C) reflexive and symmetric but not transitive",
+      "D) reflexive and transitive but not symmetric"
+    ],
+    "correctAnswer": "D",
+    "solution": "Reflexive: (1,1), (2,2), (3,3) are all present. Symmetric: (1,2) ∈ R but (2,1) ∉ R, so not symmetric. Transitive: the only chains are (1,1),(1,2) → (1,2) and (1,2),(2,2) → (1,2), both in R, so R is transitive.",
+    "difficulty": "easy",
+    "chapterName": "Relations and Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The number of one-one functions from the set {a, b, c} to the set {1, 2, 3, 4} is:",
+    "options": [
+      "A) 64",
+      "B) 81",
+      "C) 12",
+      "D) 24"
+    ],
+    "correctAnswer": "D",
+    "solution": "a can go to any of 4 values, b to any of the remaining 3, c to any of the remaining 2: 4 × 3 × 2 = 24. (64 = 4³ counts all functions.)",
+    "difficulty": "medium",
+    "chapterName": "Relations and Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The number of equivalence relations on the set {1, 2, 3} that contain the ordered pair (1, 2) is:",
+    "options": [
+      "A) 1",
+      "B) 2",
+      "C) 3",
+      "D) 5"
+    ],
+    "correctAnswer": "B",
+    "solution": "An equivalence relation corresponds to a partition of the set. (1, 2) in R means 1 and 2 are in the same class. Possible partitions: {1, 2}{3} and {1, 2, 3}. So there are 2 such relations.",
+    "difficulty": "hard",
+    "chapterName": "Relations and Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The principal value of sin⁻¹(−1/2) is:",
+    "options": [
+      "A) π/6",
+      "B) 7π/6",
+      "C) 11π/6",
+      "D) −π/6"
+    ],
+    "correctAnswer": "D",
+    "solution": "The principal value branch of sin⁻¹ is [−π/2, π/2]. sin(−π/6) = −1/2 and −π/6 lies in this interval, so the answer is −π/6.",
+    "difficulty": "easy",
+    "chapterName": "Inverse Trigonometric Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of cos⁻¹(cos 7π/6) is:",
+    "options": [
+      "A) 7π/6",
+      "B) 5π/6",
+      "C) π/6",
+      "D) −π/6"
+    ],
+    "correctAnswer": "B",
+    "solution": "The principal range of cos⁻¹ is [0, π], and 7π/6 is not in it. cos(7π/6) = −√3/2 = cos(5π/6), and 5π/6 ∈ [0, π]. So cos⁻¹(cos 7π/6) = 5π/6.",
+    "difficulty": "medium",
+    "chapterName": "Inverse Trigonometric Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of tan⁻¹(1) + cos⁻¹(−1/2) + sin⁻¹(−1/2) is:",
+    "options": [
+      "A) 3π/4",
+      "B) 5π/12",
+      "C) π/2",
+      "D) 7π/12"
+    ],
+    "correctAnswer": "A",
+    "solution": "tan⁻¹(1) = π/4; cos⁻¹(−1/2) = π − π/3 = 2π/3; sin⁻¹(−1/2) = −π/6. Sum = 3π/12 + 8π/12 − 2π/12 = 9π/12 = 3π/4.",
+    "difficulty": "medium",
+    "chapterName": "Inverse Trigonometric Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If A is a 3 × 2 matrix and B is a 2 × 4 matrix, then the order of AB is:",
+    "options": [
+      "A) 2 × 2",
+      "B) 3 × 4",
+      "C) 4 × 3",
+      "D) AB is not defined"
+    ],
+    "correctAnswer": "B",
+    "solution": "AB is defined because the number of columns of A (2) equals the number of rows of B (2). The order is (rows of A) × (columns of B) = 3 × 4.",
+    "difficulty": "easy",
+    "chapterName": "Matrices",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Let A be the 2 × 2 matrix with rows (2, 3) and (1, 4). If A² − 6A + kI = O, then k equals:",
+    "options": [
+      "A) −5",
+      "B) 6",
+      "C) 5",
+      "D) 1"
+    ],
+    "correctAnswer": "C",
+    "solution": "A² has rows (2·2 + 3·1, 2·3 + 3·4) = (7, 18) and (1·2 + 4·1, 1·3 + 4·4) = (6, 19). 6A has rows (12, 18) and (6, 24). A² − 6A has rows (−5, 0) and (0, −5) = −5I. So −5I + kI = O ⇒ k = 5.",
+    "difficulty": "medium",
+    "chapterName": "Matrices",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The matrix with rows (0, a, 3), (2, 0, b), (c, −1, 0) is skew-symmetric. The value of a + b + c is:",
+    "options": [
+      "A) 4",
+      "B) 0",
+      "C) −4",
+      "D) −2"
+    ],
+    "correctAnswer": "C",
+    "solution": "Skew-symmetric means aᵢⱼ = −aⱼᵢ. a₁₂ = −a₂₁ ⇒ a = −2. a₂₃ = −a₃₂ ⇒ b = 1. a₃₁ = −a₁₃ ⇒ c = −3. Sum = −2 + 1 − 3 = −4.",
+    "difficulty": "medium",
+    "chapterName": "Matrices",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If the determinant with rows (x, 4), (9, x) is equal to the determinant with rows (3, 1), (−4, 3), then x equals:",
+    "options": [
+      "A) ±6",
+      "B) ±7",
+      "C) ±13",
+      "D) 7 only"
+    ],
+    "correctAnswer": "B",
+    "solution": "Left side = x² − 36. Right side = 3·3 − 1·(−4) = 9 + 4 = 13. x² − 36 = 13 ⇒ x² = 49 ⇒ x = ±7.",
+    "difficulty": "medium",
+    "chapterName": "Determinants",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The area of the triangle with vertices (1, 0), (6, 0) and (4, 3), found using determinants, is:",
+    "options": [
+      "A) 15 square units",
+      "B) 10 square units",
+      "C) 6 square units",
+      "D) 15/2 square units"
+    ],
+    "correctAnswer": "D",
+    "solution": "Area = (1/2)|x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| = (1/2)|1(0 − 3) + 6(3 − 0) + 4(0 − 0)| = (1/2)|−3 + 18| = 15/2. (Check: base 5 on the x-axis, height 3, area = 15/2.)",
+    "difficulty": "easy",
+    "chapterName": "Determinants",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If A is a square matrix of order 3 with |A| = 4, then |adj A| equals:",
+    "options": [
+      "A) 16",
+      "B) 4",
+      "C) 64",
+      "D) 8"
+    ],
+    "correctAnswer": "A",
+    "solution": "For a square matrix of order n, |adj A| = |A|ⁿ⁻¹. Here n = 3: |adj A| = 4² = 16.",
+    "difficulty": "medium",
+    "chapterName": "Determinants",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The function f(x) = (x² − 9)/(x − 3) for x ≠ 3, and f(3) = k, is continuous at x = 3. The value of k is:",
+    "options": [
+      "A) 3",
+      "B) 0",
+      "C) 9",
+      "D) 6"
+    ],
+    "correctAnswer": "D",
+    "solution": "For x ≠ 3, f(x) = (x − 3)(x + 3)/(x − 3) = x + 3, so lim (x→3) f(x) = 6. Continuity at 3 requires f(3) = 6, so k = 6.",
+    "difficulty": "easy",
+    "chapterName": "Continuity and Differentiability",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If y = xˣ (x > 0), then dy/dx equals:",
+    "options": [
+      "A) x · xˣ⁻¹",
+      "B) xˣ(1 + log x)",
+      "C) xˣ log x",
+      "D) xˣ(1 − log x)"
+    ],
+    "correctAnswer": "B",
+    "solution": "Take logs: log y = x log x. Differentiate: (1/y) dy/dx = log x + x · (1/x) = 1 + log x. So dy/dx = xˣ(1 + log x).",
+    "difficulty": "medium",
+    "chapterName": "Continuity and Differentiability",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If x = a cos³θ and y = a sin³θ, then dy/dx equals:",
+    "options": [
+      "A) tan θ",
+      "B) −cot θ",
+      "C) −tan θ",
+      "D) −tan²θ"
+    ],
+    "correctAnswer": "C",
+    "solution": "dx/dθ = −3a cos²θ sin θ and dy/dθ = 3a sin²θ cos θ. dy/dx = (3a sin²θ cos θ)/(−3a cos²θ sin θ) = −sin θ/cos θ = −tan θ.",
+    "difficulty": "hard",
+    "chapterName": "Continuity and Differentiability",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The radius of a circle is increasing at 0.5 cm/s. The rate at which its area is increasing when the radius is 4 cm is:",
+    "options": [
+      "A) 4π cm²/s",
+      "B) 8π cm²/s",
+      "C) 2π cm²/s",
+      "D) 16π cm²/s"
+    ],
+    "correctAnswer": "A",
+    "solution": "A = πr² ⇒ dA/dt = 2πr (dr/dt) = 2π(4)(0.5) = 4π cm²/s.",
+    "difficulty": "easy",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The function f(x) = x³ − 3x² + 4 is strictly decreasing on the interval:",
+    "options": [
+      "A) (−∞, 0)",
+      "B) (2, ∞)",
+      "C) (0, 2)",
+      "D) (−2, 0)"
+    ],
+    "correctAnswer": "C",
+    "solution": "f′(x) = 3x² − 6x = 3x(x − 2). f′(x) < 0 when 0 < x < 2. So f is strictly decreasing on (0, 2) and strictly increasing on (−∞, 0) and (2, ∞).",
+    "difficulty": "medium",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The local maximum value of f(x) = x³ − 6x² + 9x + 1 is:",
+    "options": [
+      "A) 1",
+      "B) 3",
+      "C) 5",
+      "D) 9"
+    ],
+    "correctAnswer": "C",
+    "solution": "f′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3), so critical points are x = 1, 3. f″(x) = 6x − 12: f″(1) = −6 < 0 (local max), f″(3) = 6 > 0 (local min). Local maximum value f(1) = 1 − 6 + 9 + 1 = 5. (f(3) = 1 is the local minimum value.)",
+    "difficulty": "medium",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "∫ eˣ(sin x + cos x) dx equals:",
+    "options": [
+      "A) eˣ cos x + C",
+      "B) eˣ(sin x − cos x) + C",
+      "C) −eˣ sin x + C",
+      "D) eˣ sin x + C"
+    ],
+    "correctAnswer": "D",
+    "solution": "Use ∫ eˣ[f(x) + f′(x)] dx = eˣ f(x) + C with f(x) = sin x, f′(x) = cos x. Answer: eˣ sin x + C. Check: d/dx(eˣ sin x) = eˣ sin x + eˣ cos x.",
+    "difficulty": "medium",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of ∫₀^(π/2) sin²x dx is:",
+    "options": [
+      "A) π/2",
+      "B) π/4",
+      "C) 1/2",
+      "D) π"
+    ],
+    "correctAnswer": "B",
+    "solution": "sin²x = (1 − cos 2x)/2. ∫₀^(π/2) (1 − cos 2x)/2 dx = [x/2 − sin 2x/4]₀^(π/2) = π/4 − 0 = π/4.",
+    "difficulty": "medium",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "∫ dx/(x² + 9) equals:",
+    "options": [
+      "A) tan⁻¹(x/3) + C",
+      "B) (1/9) tan⁻¹(x/3) + C",
+      "C) (1/3) tan⁻¹(x/3) + C",
+      "D) (1/6) log|(x − 3)/(x + 3)| + C"
+    ],
+    "correctAnswer": "C",
+    "solution": "Standard result ∫ dx/(x² + a²) = (1/a) tan⁻¹(x/a) + C with a = 3. Answer: (1/3) tan⁻¹(x/3) + C.",
+    "difficulty": "easy",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The value of ∫₀^(π/2) sin⁴x/(sin⁴x + cos⁴x) dx is:",
+    "options": [
+      "A) π/2",
+      "B) π/4",
+      "C) 0",
+      "D) π/8"
+    ],
+    "correctAnswer": "B",
+    "solution": "Let I be the integral. Using ∫₀^a f(x) dx = ∫₀^a f(a − x) dx with a = π/2, sin x ↔ cos x, so I = ∫₀^(π/2) cos⁴x/(cos⁴x + sin⁴x) dx. Adding: 2I = ∫₀^(π/2) 1 dx = π/2. So I = π/4.",
+    "difficulty": "hard",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The area of the region bounded by the curve y = x², the x-axis and the lines x = 0 and x = 3 is:",
+    "options": [
+      "A) 27 square units",
+      "B) 3 square units",
+      "C) 6 square units",
+      "D) 9 square units"
+    ],
+    "correctAnswer": "D",
+    "solution": "Area = ∫₀³ x² dx = [x³/3]₀³ = 27/3 = 9 square units.",
+    "difficulty": "easy",
+    "chapterName": "Application of Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The area enclosed by the ellipse x²/16 + y²/9 = 1 is:",
+    "options": [
+      "A) 7π square units",
+      "B) 12π square units",
+      "C) 144π square units",
+      "D) 24π square units"
+    ],
+    "correctAnswer": "B",
+    "solution": "Area of ellipse x²/a² + y²/b² = 1 is πab (from 4∫₀ᵃ (b/a)√(a² − x²) dx). Here a = 4, b = 3: area = 12π.",
+    "difficulty": "medium",
+    "chapterName": "Application of Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The area of the region enclosed between the curves y = x² and y = x is:",
+    "options": [
+      "A) 1/6 square units",
+      "B) 1/3 square units",
+      "C) 1/2 square units",
+      "D) 5/6 square units"
+    ],
+    "correctAnswer": "A",
+    "solution": "The curves meet where x² = x, i.e. x = 0 and x = 1. On (0, 1), x ≥ x². Area = ∫₀¹ (x − x²) dx = 1/2 − 1/3 = 1/6.",
+    "difficulty": "medium",
+    "chapterName": "Application of Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The order and degree of the differential equation (d²y/dx²)³ + (dy/dx)⁴ + y = 0 are:",
+    "options": [
+      "A) order 2, degree 4",
+      "B) order 2, degree 3",
+      "C) order 3, degree 2",
+      "D) order 4, degree 3"
+    ],
+    "correctAnswer": "B",
+    "solution": "The highest derivative is d²y/dx², so order = 2. The equation is a polynomial in derivatives and the highest derivative appears with power 3, so degree = 3.",
+    "difficulty": "easy",
+    "chapterName": "Differential Equations",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The integrating factor of the differential equation dy/dx + (2/x)y = x, x > 0, is:",
+    "options": [
+      "A) 2x",
+      "B) e²ˣ",
+      "C) x²",
+      "D) 1/x²"
+    ],
+    "correctAnswer": "C",
+    "solution": "For dy/dx + Py = Q, I.F. = e^(∫P dx). Here P = 2/x: ∫(2/x) dx = 2 log x = log x². I.F. = e^(log x²) = x².",
+    "difficulty": "medium",
+    "chapterName": "Differential Equations",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The general solution of the differential equation dy/dx = e^(x + y) is:",
+    "options": [
+      "A) eˣ − e⁻ʸ = C",
+      "B) eˣ + e⁻ʸ = C",
+      "C) eˣ + eʸ = C",
+      "D) e⁻ˣ + eʸ = C"
+    ],
+    "correctAnswer": "B",
+    "solution": "dy/dx = eˣ · eʸ ⇒ e⁻ʸ dy = eˣ dx. Integrate: −e⁻ʸ = eˣ + c ⇒ eˣ + e⁻ʸ = C. Check: differentiating eˣ + e⁻ʸ = C gives eˣ − e⁻ʸ dy/dx = 0 ⇒ dy/dx = e^(x + y).",
+    "difficulty": "medium",
+    "chapterName": "Differential Equations",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The unit vector in the direction of a = 2î − 3ĵ + 6k̂ is:",
+    "options": [
+      "A) (2î − 3ĵ + 6k̂)/7",
+      "B) (2î − 3ĵ + 6k̂)/49",
+      "C) (2î − 3ĵ + 6k̂)/√7",
+      "D) (2î + 3ĵ + 6k̂)/7"
+    ],
+    "correctAnswer": "A",
+    "solution": "|a| = √(4 + 9 + 36) = √49 = 7. Unit vector = a/|a| = (2î − 3ĵ + 6k̂)/7.",
+    "difficulty": "easy",
+    "chapterName": "Vector Algebra",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If a · b = 6, |a| = 2 and |b| = 6, then the angle between a and b is:",
+    "options": [
+      "A) π/3",
+      "B) π/6",
+      "C) π/4",
+      "D) π/2"
+    ],
+    "correctAnswer": "A",
+    "solution": "cos θ = (a · b)/(|a||b|) = 6/12 = 1/2 ⇒ θ = π/3.",
+    "difficulty": "easy",
+    "chapterName": "Vector Algebra",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The area of the parallelogram whose adjacent sides are a = î + ĵ − k̂ and b = î − ĵ + k̂ is:",
+    "options": [
+      "A) 2√2 square units",
+      "B) √2 square units",
+      "C) 4 square units",
+      "D) 2√3 square units"
+    ],
+    "correctAnswer": "A",
+    "solution": "a × b = î(1·1 − (−1)(−1)) − ĵ(1·1 − (−1)·1) + k̂(1·(−1) − 1·1) = 0î − 2ĵ − 2k̂. Area = |a × b| = √(0 + 4 + 4) = 2√2.",
+    "difficulty": "medium",
+    "chapterName": "Vector Algebra",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The direction cosines of a line whose direction ratios are 2, −1, −2 are:",
+    "options": [
+      "A) 2, −1, −2",
+      "B) 2/9, −1/9, −2/9",
+      "C) 2/3, −1/3, −2/3",
+      "D) 2/√5, −1/√5, −2/√5"
+    ],
+    "correctAnswer": "C",
+    "solution": "√(2² + (−1)² + (−2)²) = √9 = 3. Direction cosines = 2/3, −1/3, −2/3 (or all signs reversed). Check: 4/9 + 1/9 + 4/9 = 1.",
+    "difficulty": "easy",
+    "chapterName": "Three Dimensional Geometry",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The angle between two lines whose direction ratios are 1, 1, 0 and 0, 1, 1 is:",
+    "options": [
+      "A) π/6",
+      "B) π/3",
+      "C) π/4",
+      "D) π/2"
+    ],
+    "correctAnswer": "B",
+    "solution": "cos θ = |1·0 + 1·1 + 0·1|/(√2 · √2) = 1/2 ⇒ θ = π/3.",
+    "difficulty": "medium",
+    "chapterName": "Three Dimensional Geometry",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The shortest distance between the lines r = (î + 2ĵ + 3k̂) + λ(î − ĵ) and r = (î + 2ĵ + 6k̂) + μ(ĵ + k̂) is:",
+    "options": [
+      "A) 3",
+      "B) 1/√3",
+      "C) √3",
+      "D) 2√3"
+    ],
+    "correctAnswer": "C",
+    "solution": "a₁ = (1, 2, 3), b₁ = (1, −1, 0); a₂ = (1, 2, 6), b₂ = (0, 1, 1). b₁ × b₂ = (−1·1 − 0·1, −(1·1 − 0·0), 1·1 − (−1)·0) = (−1, −1, 1), |b₁ × b₂| = √3. a₂ − a₁ = (0, 0, 3). SD = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂| = |3|/√3 = √3.",
+    "difficulty": "hard",
+    "chapterName": "Three Dimensional Geometry",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The maximum value of Z = 3x + 2y subject to x + y ≤ 4, x ≤ 3, x ≥ 0, y ≥ 0 is:",
+    "options": [
+      "A) 12",
+      "B) 9",
+      "C) 11",
+      "D) 8"
+    ],
+    "correctAnswer": "C",
+    "solution": "Corner points of the feasible region: (0, 0), (3, 0), (3, 1), (0, 4). Z = 0, 9, 11, 8. Maximum Z = 11 at (3, 1).",
+    "difficulty": "medium",
+    "chapterName": "Linear Programming",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For a linear programming problem with a bounded feasible region, the maximum value of the objective function Z = ax + by always occurs at:",
+    "options": [
+      "A) the origin",
+      "B) a point strictly inside the feasible region",
+      "C) a point where Z = 0",
+      "D) at least one corner point of the feasible region"
+    ],
+    "correctAnswer": "D",
+    "solution": "Corner Point Theorem: if the feasible region is bounded, Z has both a maximum and a minimum, and each occurs at a corner (vertex) of the feasible region.",
+    "difficulty": "easy",
+    "chapterName": "Linear Programming",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The minimum value of Z = 4x + 6y subject to x + 2y ≥ 8, 3x + y ≥ 9, x ≥ 0, y ≥ 0 is:",
+    "options": [
+      "A) 32",
+      "B) 26",
+      "C) 54",
+      "D) 24"
+    ],
+    "correctAnswer": "B",
+    "solution": "The feasible region is unbounded with corners (0, 9), (2, 3) [from x + 2y = 8 and 3x + y = 9] and (8, 0). Z = 54, 26, 32. Smallest is 26. Since the region is unbounded, check 4x + 6y < 26: this open half-plane has no point in common with the feasible region, so the minimum is 26 at (2, 3).",
+    "difficulty": "hard",
+    "chapterName": "Linear Programming",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "If P(A) = 0.6, P(B) = 0.5 and P(A ∩ B) = 0.3, then P(A | B) is:",
+    "options": [
+      "A) 0.6",
+      "B) 0.5",
+      "C) 0.3",
+      "D) 0.18"
+    ],
+    "correctAnswer": "A",
+    "solution": "P(A | B) = P(A ∩ B)/P(B) = 0.3/0.5 = 0.6.",
+    "difficulty": "easy",
+    "chapterName": "Probability",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Bag I contains 3 red and 2 black balls; Bag II contains 2 red and 3 black balls. A bag is chosen at random and a ball drawn from it is red. The probability that it came from Bag I is:",
+    "options": [
+      "A) 3/5",
+      "B) 2/5",
+      "C) 1/2",
+      "D) 3/10"
+    ],
+    "correctAnswer": "A",
+    "solution": "Bayes' theorem: P(I | R) = P(I)P(R | I)/[P(I)P(R | I) + P(II)P(R | II)] = (1/2)(3/5)/[(1/2)(3/5) + (1/2)(2/5)] = (3/10)/(5/10) = 3/5.",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 12
+  },
+  {
+    "kind": "mcq",
+    "questionText": "A random variable X has P(X = 0) = 0.2, P(X = 1) = k, P(X = 2) = 2k and P(X = 3) = 0.2. The mean of X is:",
+    "options": [
+      "A) 1.6",
+      "B) 1.4",
+      "C) 1.5",
+      "D) 2"
+    ],
+    "correctAnswer": "A",
+    "solution": "Total probability = 1: 0.2 + k + 2k + 0.2 = 1 ⇒ k = 0.2. So P = 0.2, 0.2, 0.4, 0.2. Mean = 0(0.2) + 1(0.2) + 2(0.4) + 3(0.2) = 0.2 + 0.8 + 0.6 = 1.6.",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Show that the function f : ℝ → ℝ defined by f(x) = 2x + 3 is a bijection.",
+    "correctAnswer": "One-one: f(x₁) = f(x₂) ⇒ 2x₁ + 3 = 2x₂ + 3 ⇒ x₁ = x₂. Onto: for any real y, x = (y − 3)/2 is real and f(x) = y. Hence f is a bijection.",
+    "solution": "Step 1 (one-one): Suppose f(x₁) = f(x₂). Then 2x₁ + 3 = 2x₂ + 3 ⇒ x₁ = x₂. Step 2 (onto): Take any y ∈ ℝ. Solve 2x + 3 = y ⇒ x = (y − 3)/2 ∈ ℝ. Then f((y − 3)/2) = y. So every real number is an image. Step 3: One-one and onto ⇒ bijective.",
+    "difficulty": "easy",
+    "chapterName": "Relations and Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the value of (i) tan⁻¹(−1) + cot⁻¹(−1/√3), (ii) sin⁻¹(sin 3π/5).",
+    "correctAnswer": "(i) −π/4 + 2π/3 = 5π/12. (ii) 2π/5.",
+    "solution": "Step 1: tan⁻¹(−1) = −π/4 (principal range (−π/2, π/2)). Step 2: cot⁻¹ has principal range (0, π); cot(2π/3) = −1/√3, so cot⁻¹(−1/√3) = 2π/3. Step 3: (i) Sum = −3π/12 + 8π/12 = 5π/12. Step 4: (ii) 3π/5 is not in [−π/2, π/2]. sin(3π/5) = sin(π − 3π/5) = sin(2π/5), and 2π/5 ∈ [−π/2, π/2]. So sin⁻¹(sin 3π/5) = 2π/5.",
+    "difficulty": "medium",
+    "chapterName": "Inverse Trigonometric Functions",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Express the matrix A with rows (4, 7) and (−1, 2) as the sum of a symmetric matrix and a skew-symmetric matrix.",
+    "correctAnswer": "P = (A + Aᵀ)/2 with rows (4, 3), (3, 2) is symmetric; Q = (A − Aᵀ)/2 with rows (0, 4), (−4, 0) is skew-symmetric; A = P + Q.",
+    "solution": "Step 1: Aᵀ has rows (4, −1), (7, 2). Step 2: A + Aᵀ has rows (8, 6), (6, 4), so P = (1/2)(A + Aᵀ) has rows (4, 3), (3, 2); Pᵀ = P. Step 3: A − Aᵀ has rows (0, 8), (−8, 0), so Q = (1/2)(A − Aᵀ) has rows (0, 4), (−4, 0); Qᵀ = −Q. Step 4: P + Q has rows (4, 7), (−1, 2) = A.",
+    "difficulty": "easy",
+    "chapterName": "Matrices",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the adjoint and the inverse of the matrix A with rows (3, 1) and (4, 2).",
+    "correctAnswer": "|A| = 2. adj A has rows (2, −1), (−4, 3). A⁻¹ = (1/2) adj A, with rows (1, −1/2), (−2, 3/2).",
+    "solution": "Step 1: |A| = 3·2 − 1·4 = 2 ≠ 0, so A⁻¹ exists. Step 2: For a 2 × 2 matrix with rows (a, b), (c, d), adj A has rows (d, −b), (−c, a): rows (2, −1), (−4, 3). Step 3: A⁻¹ = adj A/|A|: rows (1, −1/2), (−2, 3/2). Step 4: Check A·A⁻¹: row 1 gives (3 − 2, −3/2 + 3/2) = (1, 0); row 2 gives (4 − 4, −2 + 3) = (0, 1) = I.",
+    "difficulty": "easy",
+    "chapterName": "Determinants",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "If y = (sin⁻¹x)², −1 < x < 1, show that (1 − x²) d²y/dx² − x dy/dx = 2.",
+    "correctAnswer": "y₁ = 2 sin⁻¹x/√(1 − x²) ⇒ (1 − x²)y₁² = 4y. Differentiating: −2xy₁² + 2(1 − x²)y₁y₂ = 4y₁; dividing by 2y₁ gives (1 − x²)y₂ − xy₁ = 2.",
+    "solution": "Step 1: y₁ = dy/dx = 2 sin⁻¹x · 1/√(1 − x²). Step 2: √(1 − x²) y₁ = 2 sin⁻¹x. Square: (1 − x²)y₁² = 4(sin⁻¹x)² = 4y. Step 3: Differentiate with respect to x: −2x y₁² + (1 − x²) · 2y₁y₂ = 4y₁. Step 4: Divide by 2y₁ (y₁ ≠ 0 for x ≠ 0; the identity extends by continuity): (1 − x²)y₂ − xy₁ = 2. Hence proved.",
+    "difficulty": "hard",
+    "chapterName": "Continuity and Differentiability",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the intervals in which the function f(x) = 2x³ − 15x² + 24x + 5 is strictly increasing and strictly decreasing.",
+    "correctAnswer": "f′(x) = 6(x − 1)(x − 4). Strictly increasing on (−∞, 1) and (4, ∞); strictly decreasing on (1, 4).",
+    "solution": "Step 1: f′(x) = 6x² − 30x + 24 = 6(x² − 5x + 4) = 6(x − 1)(x − 4). Step 2: f′(x) = 0 at x = 1, 4. Step 3: Sign of f′: for x < 1, e.g. x = 0, f′ = 24 > 0; for 1 < x < 4, e.g. x = 2, f′ = −12 < 0; for x > 4, e.g. x = 5, f′ = 24 > 0. Step 4: Strictly increasing on (−∞, 1) ∪ (4, ∞); strictly decreasing on (1, 4).",
+    "difficulty": "medium",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Evaluate ∫ x² log x dx (x > 0).",
+    "correctAnswer": "(x³/3) log x − x³/9 + C (integration by parts with u = log x, dv = x² dx).",
+    "solution": "Step 1: By parts, ∫u dv = uv − ∫v du with u = log x, dv = x² dx ⇒ du = dx/x, v = x³/3. Step 2: ∫ x² log x dx = (x³/3) log x − ∫ (x³/3)(1/x) dx = (x³/3) log x − (1/3)∫ x² dx. Step 3: = (x³/3) log x − x³/9 + C. Check: d/dx[(x³/3) log x − x³/9] = x² log x + x²/3 − x²/3 = x² log x.",
+    "difficulty": "medium",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Evaluate ∫ (3x + 5)/[(x + 1)(x + 2)] dx.",
+    "correctAnswer": "(3x + 5)/[(x + 1)(x + 2)] = 2/(x + 1) + 1/(x + 2), so the integral is 2 log|x + 1| + log|x + 2| + C.",
+    "solution": "Step 1: Write (3x + 5)/[(x + 1)(x + 2)] = A/(x + 1) + B/(x + 2) ⇒ 3x + 5 = A(x + 2) + B(x + 1). Step 2: x = −1 ⇒ 2 = A. x = −2 ⇒ −1 = −B ⇒ B = 1. Step 3: ∫ [2/(x + 1) + 1/(x + 2)] dx = 2 log|x + 1| + log|x + 2| + C. Check: 2(x + 2) + (x + 1) = 3x + 5.",
+    "difficulty": "medium",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the area of the region bounded by the parabola y² = 4x and the line x = 4.",
+    "correctAnswer": "Area = 2∫₀⁴ 2√x dx = 4 · (2/3) · 4^(3/2) = 64/3 square units.",
+    "solution": "Step 1: The region is symmetric about the x-axis; the upper half is y = 2√x for 0 ≤ x ≤ 4. Step 2: Area = 2∫₀⁴ 2√x dx = 4∫₀⁴ x^(1/2) dx. Step 3: = 4 · [(2/3)x^(3/2)]₀⁴ = 4 · (2/3) · 8 = 64/3 square units.",
+    "difficulty": "medium",
+    "chapterName": "Application of Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Solve the differential equation dy/dx + y = e⁻ˣ, given that y = 2 when x = 0.",
+    "correctAnswer": "I.F. = eˣ; d(yeˣ)/dx = 1 ⇒ yeˣ = x + C; y(0) = 2 ⇒ C = 2. Solution: y = (x + 2)e⁻ˣ.",
+    "solution": "Step 1: Linear form dy/dx + Py = Q with P = 1, Q = e⁻ˣ. Step 2: I.F. = e^(∫1 dx) = eˣ. Step 3: Multiply: d(y eˣ)/dx = e⁻ˣ · eˣ = 1 ⇒ y eˣ = x + C. Step 4: x = 0, y = 2 ⇒ 2 = C. Step 5: y = (x + 2)e⁻ˣ. Check: y′ = e⁻ˣ − (x + 2)e⁻ˣ, so y′ + y = e⁻ˣ.",
+    "difficulty": "medium",
+    "chapterName": "Differential Equations",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the projection of the vector a = 3î − ĵ + 4k̂ on the vector b = 2î + 2ĵ + k̂.",
+    "correctAnswer": "a · b = 6 − 2 + 4 = 8, |b| = 3. Projection = 8/3.",
+    "solution": "Step 1: Projection of a on b = (a · b)/|b|. Step 2: a · b = 3(2) + (−1)(2) + 4(1) = 8. Step 3: |b| = √(4 + 4 + 1) = 3. Step 4: Projection = 8/3.",
+    "difficulty": "easy",
+    "chapterName": "Vector Algebra",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Find the angle between the lines (x − 2)/2 = (y − 1)/2 = (z + 3)/1 and (x + 1)/4 = y/1 = (z − 2)/8.",
+    "correctAnswer": "Direction ratios (2, 2, 1) and (4, 1, 8); cos θ = 18/(3 × 9) = 2/3; θ = cos⁻¹(2/3).",
+    "solution": "Step 1: b₁ = (2, 2, 1), b₂ = (4, 1, 8). Step 2: b₁ · b₂ = 8 + 2 + 8 = 18. Step 3: |b₁| = √9 = 3, |b₂| = √81 = 9. Step 4: cos θ = 18/27 = 2/3 ⇒ θ = cos⁻¹(2/3).",
+    "difficulty": "medium",
+    "chapterName": "Three Dimensional Geometry",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "Solve graphically: Maximise Z = 4x + 5y subject to x + 2y ≤ 10, 3x + y ≤ 15, x ≥ 0, y ≥ 0.",
+    "correctAnswer": "Corner points (0, 0), (5, 0), (4, 3), (0, 5) give Z = 0, 20, 31, 25. Maximum Z = 31 at x = 4, y = 3.",
+    "solution": "Step 1: Plot x + 2y = 10 (through (10, 0), (0, 5)) and 3x + y = 15 (through (5, 0), (0, 15)). Step 2: Intersection: from 3x + y = 15, y = 15 − 3x; then x + 30 − 6x = 10 ⇒ x = 4, y = 3. Step 3: Feasible region (bounded) has corners (0, 0), (5, 0), (4, 3), (0, 5). Step 4: Z = 0, 20, 16 + 15 = 31, 25. Step 5: Maximum Z = 31 at (4, 3).",
+    "difficulty": "medium",
+    "chapterName": "Linear Programming",
+    "classLevel": 12
+  },
+  {
+    "kind": "short",
+    "questionText": "A and B are independent events with P(A) = 0.3 and P(B) = 0.6. Find (i) P(A ∩ B), (ii) P(A ∪ B), (iii) P(A | B), (iv) P(neither A nor B).",
+    "correctAnswer": "(i) 0.18 (ii) 0.72 (iii) 0.3 (iv) 0.28",
+    "solution": "Step 1: Independent ⇒ P(A ∩ B) = P(A)P(B) = 0.18. Step 2: P(A ∪ B) = 0.3 + 0.6 − 0.18 = 0.72. Step 3: P(A | B) = P(A ∩ B)/P(B) = 0.18/0.6 = 0.3 (= P(A), as expected for independent events). Step 4: P(neither) = 1 − 0.72 = 0.28 (also = 0.7 × 0.4).",
+    "difficulty": "easy",
+    "chapterName": "Probability",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "Solve the following system of equations using the matrix method:\nx + y + z = 6\nx − y + z = 2\n2x + y − z = 1",
+    "correctAnswer": "Marking scheme: Writing AX = B and |A| = 6 ≠ 0 (1 mark). Cofactors and adj A with rows (0, 2, 2), (3, −3, 0), (3, 1, −2) (2 marks). A⁻¹ = (1/6) adj A (1 mark). X = A⁻¹B gives x = 1, y = 2, z = 3 (1 mark).",
+    "solution": "Step 1: A has rows (1, 1, 1), (1, −1, 1), (2, 1, −1); X = (x, y, z)ᵀ; B = (6, 2, 1)ᵀ. Step 2: |A| = 1(1 − 1) − 1(−1 − 2) + 1(1 + 2) = 0 + 3 + 3 = 6 ≠ 0, so a unique solution exists. Step 3: Cofactors: C₁₁ = 0, C₁₂ = 3, C₁₃ = 3; C₂₁ = 2, C₂₂ = −3, C₂₃ = 1; C₃₁ = 2, C₃₂ = 0, C₃₃ = −2. Step 4: adj A (transpose of cofactor matrix) has rows (0, 2, 2), (3, −3, 0), (3, 1, −2). A⁻¹ = (1/6) adj A. Step 5: X = A⁻¹B = (1/6)(0·6 + 2·2 + 2·1, 3·6 − 3·2 + 0, 3·6 + 1·2 − 2·1) = (1/6)(6, 12, 18) = (1, 2, 3). Step 6: Check in equation 3: 2 + 2 − 3 = 1. Answer: x = 1, y = 2, z = 3.",
+    "difficulty": "hard",
+    "chapterName": "Determinants",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "An open box (without a lid) is made from a square sheet of tin of side 24 cm by cutting equal squares from each corner and folding up the flaps. Find the side of the square to be cut off so that the volume of the box is maximum, and find the maximum volume.",
+    "correctAnswer": "Marking scheme: V = x(24 − 2x)² for 0 < x < 12 (1 mark). V′ = (24 − 2x)(24 − 6x) = 0 ⇒ x = 4 (2 marks). V″(4) = −96 < 0, so maximum (1 mark). Maximum volume = 4 × 16² = 1024 cm³ (1 mark).",
+    "solution": "Step 1: Let the side of each square cut be x cm. Base = (24 − 2x) by (24 − 2x), height x. V = x(24 − 2x)², 0 < x < 12. Step 2: V = 4x³ − 96x² + 576x, so V′ = 12x² − 192x + 576 = 12(x² − 16x + 48) = 12(x − 4)(x − 12). Step 3: V′ = 0 ⇒ x = 4 (x = 12 gives zero volume). Step 4: V″ = 24x − 192; V″(4) = −96 < 0 ⇒ maximum. Step 5: V(4) = 4 × 16 × 16 = 1024 cm³. Answer: cut squares of side 4 cm; maximum volume 1024 cm³.",
+    "difficulty": "medium",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "Evaluate ∫₀^π x sin x cos²x dx.",
+    "correctAnswer": "Marking scheme: Using ∫₀^a f(x) dx = ∫₀^a f(a − x) dx to write I = ∫₀^π (π − x) sin x cos²x dx (1 mark). Adding: 2I = π∫₀^π sin x cos²x dx (1 mark). Substitution t = cos x (1 mark). ∫₀^π sin x cos²x dx = 2/3 (1 mark). I = π/3 (1 mark).",
+    "solution": "Step 1: Let I = ∫₀^π x sin x cos²x dx. Step 2: Replace x by π − x: sin(π − x) = sin x, cos²(π − x) = cos²x, so I = ∫₀^π (π − x) sin x cos²x dx. Step 3: Add the two forms: 2I = π∫₀^π sin x cos²x dx. Step 4: Put t = cos x, dt = −sin x dx; x = 0 → t = 1, x = π → t = −1: ∫₀^π sin x cos²x dx = ∫₋₁¹ t² dt = 2/3. Step 5: 2I = 2π/3 ⇒ I = π/3.",
+    "difficulty": "hard",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Find the area of the region in the first quadrant bounded by the curve y² = 9x, the x-axis and the lines x = 1 and x = 4. (b) Using integration, find the area enclosed by the ellipse x²/9 + y²/4 = 1.",
+    "correctAnswer": "Marking scheme: (a) Area = ∫₁⁴ 3√x dx (1 mark) = 2[x^(3/2)]₁⁴ = 2(8 − 1) = 14 square units (1 mark). (b) Area = 4∫₀³ (2/3)√(9 − x²) dx (1 mark); using ∫√(a² − x²) dx formula, ∫₀³ √(9 − x²) dx = 9π/4 (1 mark); area = (8/3)(9π/4) = 6π square units (1 mark).",
+    "solution": "(a) Step 1: In the first quadrant y = 3√x. Step 2: Area = ∫₁⁴ 3x^(1/2) dx = 3 · (2/3)[x^(3/2)]₁⁴ = 2(8 − 1) = 14. (b) Step 3: Upper half y = (2/3)√(9 − x²); by symmetry Area = 4∫₀³ (2/3)√(9 − x²) dx. Step 4: ∫₀³ √(9 − x²) dx = [x√(9 − x²)/2 + (9/2) sin⁻¹(x/3)]₀³ = (9/2)(π/2) = 9π/4. Step 5: Area = (8/3)(9π/4) = 6π (agrees with πab = π · 3 · 2).",
+    "difficulty": "medium",
+    "chapterName": "Application of Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Solve dy/dx − y/(x + 1) = x + 1 (x > −1), given y = 1 when x = 0. (b) Find the general solution of dy/dx = (1 + y²)/(1 + x²).",
+    "correctAnswer": "Marking scheme: (a) I.F. = 1/(x + 1) (1 mark); d/dx[y/(x + 1)] = 1 ⇒ y/(x + 1) = x + C (1 mark); y(0) = 1 ⇒ C = 1, y = (x + 1)² (1 mark). (b) Separating variables dy/(1 + y²) = dx/(1 + x²) (1 mark); tan⁻¹y = tan⁻¹x + C (1 mark).",
+    "solution": "(a) Step 1: Linear with P = −1/(x + 1), Q = x + 1. Step 2: I.F. = e^(−∫dx/(x + 1)) = e^(−log(x + 1)) = 1/(x + 1). Step 3: d/dx[y/(x + 1)] = (x + 1)/(x + 1) = 1 ⇒ y/(x + 1) = x + C. Step 4: x = 0, y = 1 ⇒ 1 = C. So y = (x + 1)(x + 1) = (x + 1)². Check: y′ = 2(x + 1) and y/(x + 1) = x + 1, so y′ − y/(x + 1) = x + 1. (b) Step 5: dy/(1 + y²) = dx/(1 + x²). Integrate: tan⁻¹y = tan⁻¹x + C.",
+    "difficulty": "hard",
+    "chapterName": "Differential Equations",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "Find the coordinates of the foot of the perpendicular drawn from the point P(3, 3, −2) to the line x/1 = (y + 1)/2 = (z + 1)/2. Also find the length of the perpendicular and the image of P in the line.",
+    "correctAnswer": "Marking scheme: General point Q(λ, 2λ − 1, 2λ − 1) (1 mark). PQ · (1, 2, 2) = 0 ⇒ 9λ − 9 = 0 ⇒ λ = 1 (1 mark). Foot (1, 1, 1) (1 mark). Length √17 (1 mark). Image (−1, −1, 4) (1 mark).",
+    "solution": "Step 1: Any point on the line: Q(λ, 2λ − 1, 2λ − 1). Step 2: PQ = (λ − 3, 2λ − 4, 2λ + 1). Step 3: PQ ⊥ line ⇒ 1(λ − 3) + 2(2λ − 4) + 2(2λ + 1) = 0 ⇒ 9λ − 9 = 0 ⇒ λ = 1. Step 4: Foot Q = (1, 1, 1). Step 5: Length PQ = √[(3 − 1)² + (3 − 1)² + (−2 − 1)²] = √(4 + 4 + 9) = √17. Step 6: Q is the midpoint of P and its image P′: P′ = 2Q − P = (2 − 3, 2 − 3, 2 + 2) = (−1, −1, 4).",
+    "difficulty": "hard",
+    "chapterName": "Three Dimensional Geometry",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "A furniture maker makes chairs and tables. A chair needs 2 hours on the cutting machine and 1 hour of finishing; a table needs 1 hour on the cutting machine and 3 hours of finishing. Each day at most 16 hours of cutting-machine time and 18 hours of finishing time are available. The profit is ₹30 per chair and ₹40 per table. How many chairs and tables should be made each day to maximise profit? Formulate and solve graphically.",
+    "correctAnswer": "Marking scheme: Formulation: Maximise Z = 30x + 40y subject to 2x + y ≤ 16, x + 3y ≤ 18, x, y ≥ 0 (2 marks). Corner points (0, 0), (8, 0), (6, 4), (0, 6) (2 marks). Z = 0, 240, 340, 240; maximum ₹340 with 6 chairs and 4 tables (1 mark).",
+    "solution": "Step 1: Let x = chairs, y = tables per day. Step 2: Constraints: cutting 2x + y ≤ 16; finishing x + 3y ≤ 18; x, y ≥ 0. Objective: maximise Z = 30x + 40y. Step 3: Intersection of 2x + y = 16 and x + 3y = 18: x = 18 − 3y ⇒ 36 − 6y + y = 16 ⇒ y = 4, x = 6. Step 4: Corner points: (0, 0), (8, 0), (6, 4), (0, 6). Step 5: Z = 0, 240, 180 + 160 = 340, 240. Step 6: Maximum profit ₹340 by making 6 chairs and 4 tables.",
+    "difficulty": "medium",
+    "chapterName": "Linear Programming",
+    "classLevel": 12
+  },
+  {
+    "kind": "long",
+    "questionText": "A factory has three machines A, B and C which produce 50%, 30% and 20% of its items respectively. Of the items produced, 2%, 3% and 5% respectively are defective. An item is picked at random. (i) Find the probability that it is defective. (ii) If it is found to be defective, find the probability that it was produced by machine B.",
+    "correctAnswer": "Marking scheme: Defining events and writing prior and conditional probabilities (1 mark). (i) Total probability P(D) = 0.5(0.02) + 0.3(0.03) + 0.2(0.05) = 0.029 (2 marks). (ii) Bayes' theorem P(B | D) = 0.009/0.029 = 9/29 (2 marks).",
+    "solution": "Step 1: Let E₁, E₂, E₃ be 'made by A, B, C': P(E₁) = 0.5, P(E₂) = 0.3, P(E₃) = 0.2. D = defective: P(D | E₁) = 0.02, P(D | E₂) = 0.03, P(D | E₃) = 0.05. Step 2: (i) P(D) = 0.010 + 0.009 + 0.010 = 0.029. Step 3: (ii) P(E₂ | D) = P(E₂)P(D | E₂)/P(D) = 0.009/0.029 = 9/29 ≈ 0.31.",
+    "difficulty": "hard",
+    "chapterName": "Probability",
+    "classLevel": 12
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: A small company makes school bags. Its daily profit (in thousands of rupees) from selling x hundred bags is modelled by P(x) = −5x² + 100x − 120, for 0 ≤ x ≤ 20. The manager wants to know how many bags to sell to get the highest profit.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "Differentiate P(x), find the critical point and use the second derivative test.",
+    "difficulty": "easy",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) Find the marginal profit function P′(x).",
+        "correctAnswer": "P′(x) = −10x + 100.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) For what value of x is the profit maximum?",
+        "correctAnswer": "P′(x) = 0 ⇒ x = 10, and P″(x) = −10 < 0, so maximum at x = 10 (i.e. 1000 bags).",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) What is the maximum daily profit?",
+        "correctAnswer": "P(10) = −500 + 1000 − 120 = 380 thousand rupees (₹3,80,000).",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) On which interval is the profit strictly increasing?",
+        "correctAnswer": "P′(x) > 0 ⇔ x < 10, so on [0, 10) (equivalently (0, 10)).",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: A medical test is used to screen for a disease that affects 1% of a population. If a person has the disease, the test is positive 95% of the time. If a person does not have the disease, the test is still positive 2% of the time (false positive). A person is chosen at random and tested.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "Let D = has disease, T = test positive. P(D) = 0.01, P(T | D) = 0.95, P(T | D′) = 0.02. Use the theorem of total probability and Bayes' theorem.",
+    "difficulty": "hard",
+    "chapterName": "Probability",
+    "classLevel": 12,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) Find the probability that the person has the disease and tests positive.",
+        "correctAnswer": "P(D ∩ T) = 0.01 × 0.95 = 0.0095.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) Find the probability that the test result is positive.",
+        "correctAnswer": "P(T) = 0.01 × 0.95 + 0.99 × 0.02 = 0.0095 + 0.0198 = 0.0293.",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) If the test is positive, what is the probability that the person actually has the disease?",
+        "correctAnswer": "P(D | T) = 0.0095/0.0293 = 95/293 ≈ 0.324.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) If the test is negative, what is the probability that the person does not have the disease?",
+        "correctAnswer": "P(T′) = 1 − 0.0293 = 0.9707; P(D′ ∩ T′) = 0.99 × 0.98 = 0.9702. P(D′ | T′) = 0.9702/0.9707 = 9702/9707 ≈ 0.9995.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: A dietitian mixes two foods X and Y for a patient. Each kg of X gives 2 units of vitamin A and 1 unit of vitamin B; each kg of Y gives 1 unit of vitamin A and 2 units of vitamin B. The mixture must give at least 8 units of vitamin A and at least 10 units of vitamin B. Food X costs ₹50 per kg and food Y costs ₹70 per kg. Let x kg of X and y kg of Y be used.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "Minimise Z = 50x + 70y subject to 2x + y ≥ 8, x + 2y ≥ 10, x ≥ 0, y ≥ 0. The feasible region is unbounded.",
+    "difficulty": "medium",
+    "chapterName": "Linear Programming",
+    "classLevel": 12,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) Write the constraints of the problem.",
+        "correctAnswer": "2x + y ≥ 8 (vitamin A), x + 2y ≥ 10 (vitamin B), x ≥ 0, y ≥ 0.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) Find the corner points of the feasible region.",
+        "correctAnswer": "(0, 8), (2, 4) [solving 2x + y = 8 and x + 2y = 10], and (10, 0).",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) Find the cost at each corner point.",
+        "correctAnswer": "Z(0, 8) = 560, Z(2, 4) = 100 + 280 = 380, Z(10, 0) = 500.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) What is the minimum cost and the mix that gives it?",
+        "correctAnswer": "Minimum ₹380 with 2 kg of X and 4 kg of Y. (The half-plane 50x + 70y < 380 has no point in common with the feasible region, so this is the true minimum.)",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Case Study: A delivery drone takes off from point A(1, 2, 3) and flies in a straight line to point B(4, 6, 3) (coordinates in hundreds of metres). A second drone flies from A in the direction of the vector 4î − 3ĵ + 5k̂.\n\nBased on this information, answer the following:",
+    "correctAnswer": "See sub-parts",
+    "solution": "Use position vectors, magnitude, unit vectors and the dot product.",
+    "difficulty": "easy",
+    "chapterName": "Vector Algebra",
+    "classLevel": 12,
+    "hasSubParts": true,
+    "subParts": [
+      {
+        "questionText": "(a) Find the vector AB.",
+        "correctAnswer": "AB = (4 − 1)î + (6 − 2)ĵ + (3 − 3)k̂ = 3î + 4ĵ.",
+        "marks": 1
+      },
+      {
+        "questionText": "(b) How far does the first drone fly?",
+        "correctAnswer": "|AB| = √(9 + 16 + 0) = 5 units (500 m).",
+        "marks": 1
+      },
+      {
+        "questionText": "(c) Find the unit vector in the direction of AB.",
+        "correctAnswer": "(3î + 4ĵ)/5 = (3/5)î + (4/5)ĵ.",
+        "marks": 1
+      },
+      {
+        "questionText": "(d) Find the angle between the paths of the two drones.",
+        "correctAnswer": "(3î + 4ĵ) · (4î − 3ĵ + 5k̂) = 12 − 12 + 0 = 0, so the paths are perpendicular: 90° (π/2).",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the maximum value of 3 sin x + 4 cos x + 7 for real x.",
+    "correctAnswer": "12",
+    "solution": "a sin x + b cos x has maximum √(a² + b²). √(9 + 16) = 5. Maximum = 5 + 7 = 12 (attained when sin x = 3/5, cos x = 4/5).",
+    "difficulty": "easy",
+    "chapterName": "Trigonometric Functions",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the number of diagonals of a polygon with 10 sides.",
+    "correctAnswer": "35",
+    "solution": "Lines joining any two vertices: C(10, 2) = 45. Of these, 10 are sides. Diagonals = 45 − 10 = 35. (Formula n(n − 3)/2 = 10 × 7/2 = 35.)",
+    "difficulty": "easy",
+    "chapterName": "Permutations and Combinations",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the coefficient of x⁴ in the expansion of (1 + x)⁴(1 − x)⁴.",
+    "correctAnswer": "6",
+    "solution": "(1 + x)⁴(1 − x)⁴ = (1 − x²)⁴ = Σ C(4, k)(−x²)ᵏ. x⁴ needs k = 2: C(4, 2)(−1)² = 6.",
+    "difficulty": "medium",
+    "chapterName": "Binomial Theorem",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "The 3rd and 6th terms of a G.P. are 12 and 96 respectively. Find the sum of its first 5 terms.",
+    "correctAnswer": "93",
+    "solution": "ar² = 12 and ar⁵ = 96 ⇒ r³ = 8 ⇒ r = 2, a = 3. S₅ = a(r⁵ − 1)/(r − 1) = 3(32 − 1)/1 = 93. (Terms: 3, 6, 12, 24, 48.)",
+    "difficulty": "medium",
+    "chapterName": "Sequences and Series",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the least positive integer n for which [(1 + i)/(1 − i)]ⁿ = 1.",
+    "correctAnswer": "4",
+    "solution": "(1 + i)/(1 − i) = (1 + i)²/[(1 − i)(1 + i)] = 2i/2 = i. iⁿ = 1 first happens at n = 4.",
+    "difficulty": "easy",
+    "chapterName": "Complex Numbers and Quadratic Equations",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the area (in square units) of the triangle formed by the line 3x + 4y = 24 and the coordinate axes.",
+    "correctAnswer": "24",
+    "solution": "Intercepts: x = 8 (y = 0) and y = 6 (x = 0). Area = (1/2)(8)(6) = 24.",
+    "difficulty": "easy",
+    "chapterName": "Straight Lines",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "Evaluate lim (x→0) (1 − cos 4x)/x².",
+    "correctAnswer": "8",
+    "solution": "1 − cos 4x = 2 sin²2x. Limit = lim 2 sin²2x/x² = 2 · 4 · lim (sin 2x/2x)² = 8.",
+    "difficulty": "medium",
+    "chapterName": "Limits and Derivatives",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "If e is the eccentricity of the hyperbola x²/16 − y²/9 = 1, find the value of 16e².",
+    "correctAnswer": "25",
+    "solution": "a² = 16, b² = 9. e² = 1 + b²/a² = 1 + 9/16 = 25/16. So 16e² = 25.",
+    "difficulty": "hard",
+    "chapterName": "Conic Sections",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "Ten observations have mean 5 and the sum of their squares is 290. Find their variance.",
+    "correctAnswer": "4",
+    "solution": "Variance = (Σx²)/n − (mean)² = 290/10 − 25 = 29 − 25 = 4.",
+    "difficulty": "medium",
+    "chapterName": "Statistics",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "In a universal set U with n(U) = 50, n(A) = 28, n(B) = 32 and n(A ∩ B) = 18. Find n(A′ ∩ B′).",
+    "correctAnswer": "8",
+    "solution": "n(A ∪ B) = 28 + 32 − 18 = 42. A′ ∩ B′ = (A ∪ B)′, so n = 50 − 42 = 8.",
+    "difficulty": "easy",
+    "chapterName": "Sets",
+    "classLevel": 11
+  },
+  {
+    "kind": "integer",
+    "questionText": "A is a square matrix of order 3 with |A| = 3. Find the value of |2 adj A|.",
+    "correctAnswer": "72",
+    "solution": "|adj A| = |A|ⁿ⁻¹ = 3² = 9. For order 3, |kM| = k³|M|, so |2 adj A| = 8 × 9 = 72.",
+    "difficulty": "hard",
+    "chapterName": "Determinants",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the number of points at which f(x) = |x| + |x − 1| + |x − 2| is not differentiable on ℝ.",
+    "correctAnswer": "3",
+    "solution": "Each |x − a| has a corner at x = a. At x = 0, 1, 2 the left and right derivatives of f differ by 2 (only one term changes slope at each point), so f is not differentiable at exactly these 3 points.",
+    "difficulty": "hard",
+    "chapterName": "Continuity and Differentiability",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the absolute maximum value of f(x) = 2x³ − 15x² + 36x + 1 on the interval [1, 5].",
+    "correctAnswer": "56",
+    "solution": "f′(x) = 6x² − 30x + 36 = 6(x − 2)(x − 3). Check critical points and end points: f(1) = 24, f(2) = 29, f(3) = 28, f(5) = 250 − 375 + 180 + 1 = 56. Absolute maximum = 56 (at x = 5).",
+    "difficulty": "hard",
+    "chapterName": "Application of Derivatives",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "Evaluate ∫₋₁¹ (x⁷ + 5x⁴ + 3) dx.",
+    "correctAnswer": "8",
+    "solution": "x⁷ is odd, so its integral over [−1, 1] is 0. 5x⁴ is even: 2∫₀¹ 5x⁴ dx = 2. ∫₋₁¹ 3 dx = 6. Total = 0 + 2 + 6 = 8.",
+    "difficulty": "medium",
+    "chapterName": "Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the area (in square units) of the region bounded by the curve y = 6x − x² and the x-axis.",
+    "correctAnswer": "36",
+    "solution": "y = x(6 − x) meets the x-axis at x = 0 and 6 and is ≥ 0 between them. Area = ∫₀⁶ (6x − x²) dx = [3x² − x³/3]₀⁶ = 108 − 72 = 36.",
+    "difficulty": "medium",
+    "chapterName": "Application of Integrals",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "If m is the order and n is the degree of the differential equation (d³y/dx³)² + (d²y/dx²)⁵ + y = x, find m + n.",
+    "correctAnswer": "5",
+    "solution": "Highest derivative is d³y/dx³ ⇒ m = 3. Its power is 2 ⇒ n = 2. m + n = 5.",
+    "difficulty": "easy",
+    "chapterName": "Differential Equations",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "Vectors a and b satisfy |a| = 3, |b| = 4 and |a + b| = 5. Find |a × b|.",
+    "correctAnswer": "12",
+    "solution": "|a + b|² = |a|² + |b|² + 2a · b ⇒ 25 = 9 + 16 + 2a · b ⇒ a · b = 0, so the angle is 90°. |a × b| = |a||b| sin 90° = 12.",
+    "difficulty": "hard",
+    "chapterName": "Vector Algebra",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "A line with direction ratios 2, k, 1 is perpendicular to a line with direction ratios 3, −2, 4. Find k.",
+    "correctAnswer": "5",
+    "solution": "Perpendicular ⇒ 2(3) + k(−2) + 1(4) = 0 ⇒ 10 − 2k = 0 ⇒ k = 5.",
+    "difficulty": "medium",
+    "chapterName": "Three Dimensional Geometry",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "A and B are independent events with P(A) = 1/2 and P(B) = 1/3. If p is the probability that exactly one of A and B occurs, find 30p.",
+    "correctAnswer": "15",
+    "solution": "P(exactly one) = P(A)P(B′) + P(A′)P(B) = (1/2)(2/3) + (1/2)(1/3) = 1/3 + 1/6 = 1/2. 30p = 15.",
+    "difficulty": "medium",
+    "chapterName": "Probability",
+    "classLevel": 12
+  },
+  {
+    "kind": "integer",
+    "questionText": "Find the number of reflexive relations on a set with 3 elements.",
+    "correctAnswer": "64",
+    "solution": "A × A has 9 pairs. A reflexive relation must contain the 3 pairs (a, a); each of the other 6 pairs may or may not be included: 2⁶ = 64.",
+    "difficulty": "medium",
+    "chapterName": "Relations and Functions",
+    "classLevel": 12
+  }
+]

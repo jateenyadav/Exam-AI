@@ -9,7 +9,9 @@ const schema = z.object({
 
   // AI — Gemini is primary (free tier in Google AI Studio); OpenRouter is the fallback.
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default("gemini-flash-latest"),
+  GEMINI_MODEL: z.string().default("gemini-flash-lite-latest"),
+  // Used for the second try when the first model is busy or out of quota (each model has its own free quota).
+  GEMINI_FALLBACK_MODEL: z.string().default("gemini-3.1-flash-lite"),
   OPENROUTER_API_KEY: z.string().optional(),
   OPENROUTER_MODEL: z.string().optional(),
   // Groq (free tier) is tried first for text-only requests; photos always go to a vision model.

@@ -1,6 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { generateJson } from "@/lib/ai";
-import { mapLimit, normalizeDifficulty, normalizeType } from "@/lib/exam";
+import { mapLimit } from "@/lib/exam";
+import { planSections, shapeSection, type GeneratedQuestion } from "./shape";
 import { generatedQuestionsSchema } from "@/lib/validation";
 import {
   ExamMode,
@@ -9,7 +10,7 @@ import {
 } from "@/lib/syllabus";
 import { getLocalQuestions } from "./question-bank";
 
-const SYSTEM_PROMPT = `You are an expert CBSE/JEE question paper setter with 20+ years experience. Generate questions strictly from the provided chapters, following exact CBSE/NTA exam patterns. Every question must be unique, curriculum-aligned, and solvable within typical time constraints. Include numerical problems, conceptual questions, and application-based questions in the right ratio. Never repeat questions between sessions. Format output as structured JSON.
+export const SYSTEM_PROMPT = `You are an expert CBSE/JEE question paper setter with 20+ years experience. Generate questions strictly from the provided chapters, following exact CBSE/NTA exam patterns. Every question must be unique, curriculum-aligned, and solvable within typical time constraints. Include numerical problems, conceptual questions, and application-based questions in the right ratio. Never repeat questions between sessions. Format output as structured JSON.
 
 CRITICAL RULES:
 1. Return ONLY valid JSON, no markdown code fences or extra text
@@ -21,40 +22,20 @@ CRITICAL RULES:
 7. Solutions must be step-by-step and complete
 8. For case-based questions, provide a case/passage followed by 4 sub-questions`;
 
-interface GeneratedQuestion {
-  questionText: string;
-  options?: string[];
-  correctAnswer: string;
-  solution: string;
-  difficulty: "easy" | "medium" | "hard";
-  chapterName: string;
-  hasSubParts?: boolean;
-  subParts?: {
-    questionText: string;
-    correctAnswer: string;
-    marks: number;
-  }[];
-}
-
 export type PaperQuestion = Omit<Prisma.QuestionCreateWithoutSessionInput, "answers">;
 
 /** The sections of a paper with their first question numbers — deterministic for a mode + subject. */
 export function sectionPlan(mode: ExamMode, subject: string) {
   const pattern = getExamPattern(mode, subject);
-  let next = 1;
-  const sections = pattern.sections.map((section) => {
-    const startNumber = next;
-    next += section.questionCount;
-    return { section, startNumber };
-  });
-  return { pattern, sections };
+  return { pattern, sections: planSections(pattern) };
 }
 
 /** Whole paper in one call (used by tests and small papers). Big mocks are built section by section. */
 export async function generatePaper(mode: ExamMode, subject: string, selectedChapters: string[]) {
   const { pattern, sections } = sectionPlan(mode, subject);
+  const used = new Set<string>();
   const perSection = await mapLimit(sections, 3, ({ section, startNumber }) =>
-    generateSectionQuestions(mode, subject, selectedChapters, section, startNumber),
+    generateSectionQuestions(mode, subject, selectedChapters, section, startNumber, undefined, used),
   );
   return { questions: perSection.flat(), pattern };
 }
@@ -66,6 +47,8 @@ export async function generateSectionQuestions(
   section: SectionPattern,
   startNumber: number,
   budgetMs?: number,
+  /** Bank questions already in this paper, so a bank fallback doesn't repeat them. */
+  used?: Set<string>,
 ) {
   const chaptersStr = chapters.join(", ");
   const modeLabel =
@@ -84,38 +67,21 @@ export async function generateSectionQuestions(
     parsed = (await generateJson(generatedQuestionsSchema, { prompt, system: SYSTEM_PROMPT }, `paper:${section.code}`, { budgetMs })) as GeneratedQuestion[];
   } catch (err) {
     console.warn(`AI generation failed for ${section.name}, using local question bank:`, (err as Error).message);
-    parsed = getLocalQuestions(mode, subject, chapters, section);
+    parsed = getLocalQuestions(mode, subject, chapters, section, used);
     fromBank = true;
   }
 
-  if (parsed.length < section.questionCount) {
-    const fallback = getLocalQuestions(mode, subject, chapters, section);
-    while (parsed.length < section.questionCount && fallback.length > 0) {
-      parsed.push(fallback[parsed.length % fallback.length]);
-    }
-  }
-
-  return parsed.slice(0, section.questionCount).map(
-    (q, idx): PaperQuestion => ({
-      questionNumber: startNumber + idx,
-      section: section.code,
-      type: normalizeType(section.type),
-      questionText: q.questionText || "Question text not available",
-      options: q.options?.length ? (q.options as Prisma.InputJsonValue) : undefined,
-      correctAnswer: q.correctAnswer || "Answer not available",
-      solution: q.solution || "Solution not available",
-      marks: section.marksPerQuestion,
-      negativeMarks: section.negativeMarks,
-      // AI output: trust its chapter only if it's one the student picked; bank questions carry their real chapter.
-      chapterName: chapters.includes(q.chapterName ?? "") || fromBank ? (q.chapterName || chapters[idx % chapters.length]) : chapters[idx % chapters.length],
-      difficulty: normalizeDifficulty(q.difficulty),
-      hasSubParts: Boolean(q.hasSubParts && q.subParts?.length),
-      subParts: q.subParts?.length ? (q.subParts as Prisma.InputJsonValue) : undefined,
+  const fallback = parsed.length < section.questionCount ? getLocalQuestions(mode, subject, chapters, section, used) : [];
+  return shapeSection(parsed, section, chapters, startNumber, fromBank, fallback).map(
+    (q): PaperQuestion => ({
+      ...q,
+      options: q.options as Prisma.InputJsonValue | undefined,
+      subParts: q.subParts as Prisma.InputJsonValue | undefined,
     }),
   );
 }
 
-function buildPromptForSection(
+export function buildPromptForSection(
   modeLabel: string,
   subject: string,
   chapters: string,
@@ -151,6 +117,7 @@ ${section.attemptRequired ? `Students need to attempt only ${section.attemptRequ
 
 Difficulty distribution: 30% easy, 50% medium, 20% hard.
 Distribute questions evenly across the given chapters.
+Write all maths and science notation in plain Unicode text, never LaTeX: use Ω, °, ², ³, ₂, √, π, θ, λ, μ, ×, ÷, ≤, ≥, →, ⇌ and a/b for fractions (for example "x² + 3x − 4 = 0", "H₂SO₄", "√2 m/s", "4π × 10⁻⁷ T m A⁻¹").
 
 Return a JSON array of objects with these exact fields:
 {

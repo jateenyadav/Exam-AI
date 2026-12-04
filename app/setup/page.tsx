@@ -8,8 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useExamStore } from "@/lib/store/exam-store";
 import {
@@ -17,12 +15,17 @@ import {
   ExamMode,
   getChaptersForSubject,
 } from "@/lib/syllabus";
-import { clearPhotos } from "@/lib/photo-store";
+import { clearPhotosKeepingHeldBack } from "@/lib/device/photos";
+import { getExamPattern } from "@/lib/syllabus";
+import { quickPattern, formatDuration } from "@/lib/quick";
+import { buildDevicePaper, toExamQuestions } from "@/lib/device/paper";
+import { device } from "@/lib/device/store";
 import { SiteHeader } from "@/components/brand/site-header";
 import { subjectStyle } from "@/lib/subject-colors";
-import { Atom, Check, GraduationCap, Loader2, Rocket, Trophy, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Atom, Check, GraduationCap, Rocket, Star, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { XpBar } from "@/components/clay/xp-bar";
 
-const steps = ["Select Mode", "Select Subject", "Select Chapters", "Student Info"];
+const steps = ["Exam", "Subject", "Chapters", "You"];
 
 export default function SetupPage() {
   const router = useRouter();
@@ -38,18 +41,27 @@ export default function SetupPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [isLoading, setIsLoading] = useState(false);
+  const [format, setFormat] = useState<"full" | "quick">("full");
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("quick")) setFormat("quick");
+  }, []);
   const [loadingProgress, setLoadingProgress] = useState(0);
   const [loadingMessage, setLoadingMessage] = useState("");
 
   const [localName, setLocalName] = useState(store.studentName);
+  useEffect(() => {
+    const p = device.profile();
+    if (p && !store.studentName) setLocalName(p.name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [localEmail, setLocalEmail] = useState(store.studentEmail);
   const [localParentEmail, setLocalParentEmail] = useState(store.parentEmail);
 
-  const modes: { key: ExamMode; label: string; desc: string; icon: LucideIcon; tile: string; selected: string }[] = [
-    { key: "class11", label: "Class 11th (CBSE)", desc: "CBSE Board Pattern", icon: GraduationCap, tile: "bg-tone-sky-soft text-tone-sky-fg", selected: "border-tone-sky ring-tone-sky/25" },
-    { key: "class12", label: "Class 12th (CBSE)", desc: "CBSE Board Pattern", icon: Atom, tile: "bg-tone-teal-soft text-tone-teal-fg", selected: "border-tone-teal ring-tone-teal/25" },
-    { key: "jee_mains", label: "JEE Mains", desc: "NTA Pattern", icon: Rocket, tile: "bg-tone-violet-soft text-tone-violet-fg", selected: "border-tone-violet ring-tone-violet/25" },
-    { key: "jee_advanced", label: "JEE Advanced", desc: "Advanced Pattern", icon: Trophy, tile: "bg-tone-amber-soft text-tone-amber-fg", selected: "border-tone-amber ring-tone-amber/25" },
+  const modes: { key: ExamMode; label: string; desc: string; icon: LucideIcon; tile: string }[] = [
+    { key: "class11", label: "Class 11 CBSE", desc: "Board pattern", icon: GraduationCap, tile: "bg-tone-sky shadow-[0_5px_0_hsl(var(--sky-fg))]" },
+    { key: "class12", label: "Class 12 CBSE", desc: "Board pattern", icon: Atom, tile: "bg-tone-teal shadow-[0_5px_0_hsl(var(--teal-fg))]" },
+    { key: "jee_mains", label: "JEE Mains", desc: "NTA pattern", icon: Rocket, tile: "bg-tone-pink shadow-[0_5px_0_hsl(var(--pink-fg))]" },
+    { key: "jee_advanced", label: "JEE Advanced", desc: "Advanced pattern", icon: Trophy, tile: "bg-tone-amber shadow-[0_5px_0_hsl(var(--amber-fg))]" },
   ];
 
   const subjects = store.mode
@@ -84,86 +96,111 @@ export default function SetupPage() {
     }
   }
 
+  const pattern = store.mode && store.subject ? (format === "quick" ? quickPattern(store.mode) : getExamPattern(store.mode, store.subject)) : null;
+
+  // Photos of older exams go, except answers still waiting to be marked.
+  const clearOldPhotos = clearPhotosKeepingHeldBack;
+
+  /** The server path (cloud history). Returns false when the server or its database can't be used. */
+  async function startOnServer(): Promise<boolean> {
+    const post = (url: string, body: unknown) =>
+      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+    const readError = async (res: Response, fallback: string) => {
+      const err = await res.json().catch(() => ({}));
+      return new Error(err.error || fallback);
+    };
+
+    // Creates (or reuses) this browser's secure session — the cookie identifies the student.
+    const studentRes = await post("/api/session", { name: localName, email: localEmail, parentEmail: localParentEmail || undefined });
+    if (!studentRes || studentRes.status >= 500) return false;
+    if (!studentRes.ok) throw await readError(studentRes, "Couldn't start your session");
+
+    setLoadingProgress(20);
+    setLoadingMessage("Writing fresh questions for your chapters…");
+    const createRes = await post("/api/generate-paper", { mode: store.mode, subject: store.subject, chapters: store.selectedChapters });
+    if (!createRes || createRes.status >= 500) return false;
+    if (!createRes.ok) throw await readError(createRes, "Failed to generate paper");
+    const plan: { sessionId: string; sections: { index: number; name: string }[] } = await createRes.json();
+
+    let done = 0;
+    let serverFailed = false;
+    const buildSection = async (index: number, name: string) => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const res = await post("/api/generate-paper/section", { sessionId: plan.sessionId, index });
+        if (res?.ok) break;
+        if (res && res.status < 500 && res.status !== 429) throw await readError(res, `Couldn't build ${name}`);
+        if (attempt === 2) {
+          serverFailed = true;
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+      }
+      done += 1;
+      setLoadingProgress(20 + Math.round((done / plan.sections.length) * 70));
+      setLoadingMessage(`${done} of ${plan.sections.length} sections ready (${name})`);
+    };
+    // Two sections at a time: faster, but gentle on the free AI rate limits.
+    const queue = [...plan.sections];
+    await Promise.all(
+      [0, 1].map(async () => {
+        for (let next = queue.shift(); next && !serverFailed; next = queue.shift()) await buildSection(next.index, next.name);
+      }),
+    );
+    if (serverFailed) return false;
+
+    const paperRes = await post("/api/generate-paper/start", { sessionId: plan.sessionId });
+    if (!paperRes || paperRes.status >= 500) return false;
+    if (!paperRes.ok) throw await readError(paperRes, "Failed to start the exam");
+    const { sessionId, questions, duration } = await paperRes.json();
+
+    setLoadingProgress(95);
+    setLoadingMessage("Setting up the exam hall…");
+    await clearOldPhotos(); // photos from an older exam
+    store.initExam(sessionId, questions, duration);
+    return true;
+  }
+
+  /** The device path: works without the database, and offline with the built-in question bank. */
+  async function startOnDevice() {
+    setLoadingProgress(15);
+    setLoadingMessage(format === "quick" ? "Picking 10 questions…" : "Writing fresh questions for your chapters…");
+    const session = await buildDevicePaper({
+      mode: store.mode!,
+      subject: store.subject!,
+      chapters: store.selectedChapters,
+      quick: format === "quick",
+      onProgress: (done, total, name) => {
+        setLoadingProgress(15 + Math.round((done / total) * 75));
+        setLoadingMessage(total > 1 ? `${done} of ${total} sections ready (${name})` : "Questions ready");
+      },
+    });
+    setLoadingProgress(95);
+    setLoadingMessage("Setting up the exam hall…");
+    await clearOldPhotos();
+    store.initExam(session.id, toExamQuestions(session), session.duration);
+  }
+
   async function handleStart() {
     if (!canProceed()) return;
 
     store.setStudentInfo(localName, localEmail, localParentEmail);
+    device.saveProfile(localName, localEmail);
     setIsLoading(true);
     setLoadingProgress(5);
-    setLoadingMessage("Creating student profile...");
+    setLoadingMessage("Saving your details…");
 
     try {
-      // Creates (or reuses) this browser's secure session — the cookie identifies the student.
-      const studentRes = await fetch("/api/session", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: localName,
-          email: localEmail,
-          parentEmail: localParentEmail || undefined,
-        }),
-      });
-
-      if (!studentRes.ok) {
-        const err = await studentRes.json().catch(() => ({}));
-        throw new Error(err.error || "Couldn't start your session");
-      }
-
-      setLoadingProgress(20);
-      setLoadingMessage("Generating your personalized question paper...");
-
-      const readError = async (res: Response, fallback: string) => {
-        // A gateway timeout (504) returns HTML, not JSON — don't crash on it.
-        const err = await res.json().catch(() => ({}));
-        return new Error(err.error || (res.status === 504 ? "The server took too long. Please try again." : fallback));
-      };
-      const post = (url: string, body: unknown) =>
-        fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-
-      // 1) create the paper, 2) build it one section at a time (each request stays short), 3) start.
-      const createRes = await post("/api/generate-paper", { mode: store.mode, subject: store.subject, chapters: store.selectedChapters });
-      if (!createRes.ok) throw await readError(createRes, "Failed to generate paper");
-      const plan: { sessionId: string; sections: { index: number; name: string }[] } = await createRes.json();
-
-      let done = 0;
-      const buildSection = async (index: number, name: string) => {
-        for (let attempt = 0; attempt < 3; attempt++) {
-          const res = await post("/api/generate-paper/section", { sessionId: plan.sessionId, index }).catch(() => null);
-          if (res?.ok) break;
-          if (res && res.status < 500 && res.status !== 429) throw await readError(res, `Couldn't build ${name}`);
-          if (attempt === 2) throw new Error(`Couldn't build ${name}. Please try again.`);
-          await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
-        }
-        done += 1;
-        setLoadingProgress(20 + Math.round((done / plan.sections.length) * 70));
-        setLoadingMessage(`Built ${done} of ${plan.sections.length} sections — ${name} ready`);
-      };
-      // Two sections at a time: faster, but gentle on the free AI rate limits.
-      const queue = [...plan.sections];
-      await Promise.all(
-        [0, 1].map(async () => {
-          for (let next = queue.shift(); next; next = queue.shift()) await buildSection(next.index, next.name);
-        }),
-      );
-
-      const paperRes = await post("/api/generate-paper/start", { sessionId: plan.sessionId });
-      if (!paperRes.ok) throw await readError(paperRes, "Failed to start the exam");
-      const { sessionId, questions, duration } = await paperRes.json();
-
-      setLoadingProgress(95);
-      setLoadingMessage("Preparing exam environment...");
-
-      await clearPhotos(); // photos from an older exam
-      store.initExam(sessionId, questions, duration);
-
+      // Quick 10 always runs on the device. Full papers try the server first (cloud history),
+      // and fall back to the device if the server or its database is down.
+      const onServer = format === "full" && (await startOnServer());
+      if (!onServer) await startOnDevice();
       setLoadingProgress(100);
-      setLoadingMessage("Ready! Launching exam...");
-
-      await new Promise((r) => setTimeout(r, 500));
+      setLoadingMessage("Ready. Good luck!");
+      await new Promise((r) => setTimeout(r, 400));
       router.push("/exam");
     } catch (error) {
       toast({
-        title: "Error",
+        title: "Couldn't build the paper",
         description: error instanceof Error ? error.message : "Something went wrong",
         variant: "destructive",
       });
@@ -180,15 +217,17 @@ export default function SetupPage() {
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-md w-full mx-4"
         >
-          <Card className="rounded-2xl shadow-soft">
+          <Card>
             <CardContent className="p-8 text-center" aria-live="polite">
-              <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
-                <Loader2 className="h-7 w-7 animate-spin" aria-hidden />
+              <div aria-hidden className="mb-6 flex items-end justify-center gap-2">
+                {["bg-tone-sky", "bg-tone-pink", "bg-tone-lemon", "bg-tone-green"].map((c, i) => (
+                  <span key={c} className={`h-5 w-5 animate-bounce rounded-lg ${c} shadow-[inset_0_2px_0_hsl(0_0%_100%/0.4)]`} style={{ animationDelay: `${i * 0.12}s` }} />
+                ))}
               </div>
-              <h2 className="text-xl font-bold mb-2">Preparing Your Exam</h2>
-              <p className="text-muted-foreground mb-6 text-sm">{loadingMessage}</p>
-              <Progress value={loadingProgress} className="mb-3 h-2.5" indicatorClassName="bg-gradient-to-r from-primary to-tone-sky" />
-              <p className="text-sm text-muted-foreground">{loadingProgress}%</p>
+              <h2 className="mb-2 text-2xl font-extrabold">Building your paper</h2>
+              <p className="mb-6 text-sm text-muted-foreground">{loadingMessage}</p>
+              <XpBar pct={loadingProgress} label="Paper building progress" />
+              <p className="mt-3 text-sm font-semibold text-muted-foreground">{loadingProgress}%</p>
             </CardContent>
           </Card>
         </motion.div>
@@ -201,98 +240,109 @@ export default function SetupPage() {
       <SiteHeader />
 
       <div className="container mx-auto max-w-3xl px-4 py-8">
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
+        <nav aria-label="Setup steps" className="clay mb-8 p-4 sm:p-5">
+          <ol className="relative grid grid-cols-4">
+            <span aria-hidden className="clay-well absolute left-[12.5%] right-[12.5%] top-[18px] h-2 rounded-full" />
+            <motion.span
+              aria-hidden
+              className="absolute left-[12.5%] top-[18px] h-2 rounded-full bg-tone-green"
+              animate={{ width: `${(step / (steps.length - 1)) * 75}%` }}
+              transition={{ type: "spring", stiffness: 120, damping: 18 }}
+            />
             {steps.map((s, i) => (
-              <div key={s} className="flex items-center">
-                <div
+              <li key={s} className="relative flex flex-col items-center gap-1.5">
+                <motion.span
                   aria-current={i === step ? "step" : undefined}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold transition-colors ${
+                  animate={{ scale: i === step ? 1.12 : 1 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                  className={`flex h-11 w-11 items-center justify-center rounded-full font-display font-extrabold ${
                     i < step
-                      ? "bg-tone-green text-white dark:text-background"
+                      ? "bg-tone-green text-ink shadow-[0_3px_0_hsl(var(--green-fg))]"
                       : i === step
-                        ? "bg-primary text-primary-foreground ring-4 ring-primary/20"
-                        : "border bg-card text-muted-foreground"
+                        ? "bg-primary text-primary-foreground shadow-[0_3px_0_hsl(var(--primary-edge))] ring-4 ring-primary/20"
+                        : "bg-card text-muted-foreground shadow-[0_3px_0_hsl(var(--clay-edge))] ring-2 ring-border"
                   }`}
                 >
-                  {i < step ? <Check className="h-4 w-4" aria-hidden /> : i + 1}
-                </div>
-                {i < steps.length - 1 && (
-                  <div className={`hidden sm:block w-16 lg:w-24 h-1 rounded-full mx-2 ${i < step ? "bg-tone-green" : "bg-muted"}`} />
-                )}
-              </div>
+                  {i < step ? <Check className="h-5 w-5" strokeWidth={3} aria-hidden /> : i + 1}
+                </motion.span>
+                <span className={`text-xs font-bold sm:text-sm ${i === step ? "text-foreground" : "text-muted-foreground"}`}>{s}</span>
+              </li>
             ))}
-          </div>
-          <div className="flex justify-between text-xs text-muted-foreground">
-            {steps.map((s) => (
-              <span key={s} className="hidden sm:inline">{s}</span>
-            ))}
-          </div>
-        </div>
+          </ol>
+        </nav>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, x: 30, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -30, scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 220, damping: 24 }}
           >
             {step === 0 && (
               <div>
-                <h2 className="text-2xl font-bold mb-2">Select Exam Mode</h2>
-                <p className="text-muted-foreground mb-6">Choose the exam you want to practice</p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {modes.map((m) => (
-                    <Card
-                      key={m.key}
-                      className={`lift relative cursor-pointer rounded-2xl shadow-soft ${
-                        store.mode === m.key ? `ring-2 ${m.selected}` : "hover:border-primary/30"
-                      }`}
-                      onClick={() => store.setMode(m.key)}
-                    >
-                      <CardContent className="flex items-center gap-4 p-5">
-                        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${m.tile}`}>
-                          <m.icon className="h-6 w-6" aria-hidden />
+                <h1 className="mb-1 text-3xl font-extrabold">Which exam are you prepping for?</h1>
+                <p className="mb-6 text-muted-foreground">You can switch any time.</p>
+                <div role="radiogroup" aria-label="Exam" className="grid gap-4 sm:grid-cols-2">
+                  {modes.map((m) => {
+                    const on = store.mode === m.key;
+                    return (
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        key={m.key}
+                        onClick={() => store.setMode(m.key)}
+                        className={`group relative flex items-center gap-4 rounded-[1.6rem] p-5 text-left text-ink transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring active:translate-y-1 ${m.tile} ${on ? "ring-4 ring-foreground/80 ring-offset-2 ring-offset-background" : ""}`}
+                      >
+                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/25 shadow-[inset_0_2px_0_hsl(0_0%_100%/0.35)]">
+                          <m.icon className="wiggle h-7 w-7" strokeWidth={2.2} aria-hidden />
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <h3 className="font-semibold text-lg">{m.label}</h3>
-                          <p className="text-sm text-muted-foreground">{m.desc}</p>
-                        </div>
-                        {store.mode === m.key && (
-                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground" aria-label="Selected">
-                            <Check className="h-3.5 w-3.5" aria-hidden />
-                          </span>
-                        )}
-                      </CardContent>
-                    </Card>
-                  ))}
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display text-xl font-extrabold">{m.label}</span>
+                          <span className="block text-sm font-semibold opacity-80">{m.desc}</span>
+                        </span>
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card text-foreground transition-transform duration-300 ${on ? "scale-100" : "scale-0"}`} aria-hidden>
+                          <Check className="h-4 w-4" strokeWidth={3} />
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
 
             {step === 1 && (
               <div>
-                <h2 className="text-2xl font-bold mb-2">Select Subject</h2>
-                <p className="text-muted-foreground mb-6">
-                  Choose a subject for {store.mode && syllabusData[store.mode].label}
+                <h1 className="mb-1 text-3xl font-extrabold">Pick a subject</h1>
+                <p className="mb-6 text-muted-foreground">
+                  For {store.mode && syllabusData[store.mode].label}
                 </p>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div role="radiogroup" aria-label="Subject" className="grid gap-4 sm:grid-cols-2">
                   {subjects.map((s) => {
                     const st = subjectStyle(s.key);
                     return (
                       <Card
                         key={s.key}
-                        className={`lift cursor-pointer rounded-2xl shadow-soft ${
-                          store.subject === s.key ? `ring-2 ${st.ring}` : "hover:border-primary/30"
+                        role="radio"
+                        aria-checked={store.subject === s.key}
+                        tabIndex={0}
+                        className={`lift group cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring ${
+                          store.subject === s.key ? `border-2 ring-4 ${st.ring}` : "border-2 border-transparent"
                         }`}
                         onClick={() => store.setSubject(s.key)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            store.setSubject(s.key);
+                          }
+                        }}
                       >
                         <CardContent className="flex items-center gap-4 p-5">
-                          <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${st.tile}`}>
-                            <st.icon className="h-5 w-5" aria-hidden />
+                          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${st.tile}`}>
+                            <st.icon className="wiggle h-6 w-6" aria-hidden />
                           </span>
-                          <h3 className="min-w-0 flex-1 font-semibold text-lg">{s.name}</h3>
+                          <h3 className="min-w-0 flex-1 text-xl font-extrabold">{s.name}</h3>
                           {store.subject === s.key && (
                             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground" aria-label="Selected">
                               <Check className="h-3.5 w-3.5" aria-hidden />
@@ -308,36 +358,32 @@ export default function SetupPage() {
 
             {step === 2 && (
               <div>
-                <h2 className="text-2xl font-bold mb-2">Select Chapters</h2>
-                <p className="text-muted-foreground mb-4">
-                  Choose chapters to include in your exam
-                </p>
-                <div className="mb-4 flex items-center justify-between">
-                  <Badge variant="outline" className="rounded-full border-primary/25 bg-secondary px-3 py-1 text-secondary-foreground">
-                    {store.selectedChapters.length} of {chapters.length} selected
-                  </Badge>
+                <h1 className="mb-1 text-3xl font-extrabold">Choose your chapters</h1>
+                <p className="mb-5 text-muted-foreground">Only what you pick goes in the paper.</p>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <span className="rounded-full bg-foreground px-3.5 py-1.5 text-sm font-bold text-background">
+                    {store.selectedChapters.length} of {chapters.length} picked
+                  </span>
                   <Button variant="outline" size="sm" onClick={toggleSelectAll}>
-                    {allSelected ? "Deselect All" : "Select All"}
+                    {allSelected ? "Clear all" : "Pick all"}
                   </Button>
                 </div>
-                <Card className="rounded-2xl shadow-soft">
-                  <CardContent className="p-3 max-h-96 overflow-y-auto">
-                    <div className="space-y-1">
-                      {chapters.map((ch) => (
+                <Card>
+                  <CardContent className="flex max-h-[26rem] flex-wrap gap-2.5 overflow-y-auto p-4 sm:p-5">
+                    {chapters.map((ch) => {
+                      const on = store.selectedChapters.includes(ch.name);
+                      return (
                         <label
                           key={ch.id}
-                          className={`flex min-h-11 items-center gap-3 cursor-pointer rounded-xl px-3 py-2 transition-colors ${
-                            store.selectedChapters.includes(ch.name) ? "bg-secondary/70" : "hover:bg-muted/60"
+                          className={`inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:scale-95 ${
+                            on ? "border-primary bg-secondary text-secondary-foreground" : "border-border bg-background hover:border-input"
                           }`}
                         >
-                          <Checkbox
-                            checked={store.selectedChapters.includes(ch.name)}
-                            onCheckedChange={() => store.toggleChapter(ch.name)}
-                          />
-                          <span className="text-sm">{ch.name}</span>
+                          <Checkbox checked={on} onCheckedChange={() => store.toggleChapter(ch.name)} />
+                          {ch.name}
                         </label>
-                      ))}
-                    </div>
+                      );
+                    })}
                   </CardContent>
                 </Card>
               </div>
@@ -345,53 +391,83 @@ export default function SetupPage() {
 
             {step === 3 && (
               <div>
-                <h2 className="text-2xl font-bold mb-2">Student Information</h2>
-                <p className="text-muted-foreground mb-6">
-                  Enter your details before starting the exam
+                <h1 className="mb-1 text-3xl font-extrabold">Last thing: who&apos;s playing?</h1>
+                <p className="mb-6 text-muted-foreground">
+                  Your name goes on the report. Email is optional.
                 </p>
-                <Card className="rounded-2xl shadow-soft">
+                <div role="radiogroup" aria-label="Paper type" className="mb-4 grid gap-3 sm:grid-cols-2">
+                  {[
+                    { key: "full" as const, icon: Timer, title: "Full paper", text: "The real pattern and timer", tile: "bg-tone-sky" },
+                    { key: "quick" as const, icon: Zap, title: "Quick 10", text: "10 MCQs in 10 minutes", tile: "bg-tone-pink" },
+                  ].map((f) => (
+                    <button
+                      key={f.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={format === f.key}
+                      onClick={() => setFormat(f.key)}
+                      className={`lift group flex items-center gap-3 rounded-[1.4rem] border-2 bg-card p-4 text-left shadow-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring ${format === f.key ? "border-primary ring-4 ring-primary/15" : "border-transparent"}`}
+                    >
+                      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-ink ${f.tile}`}>
+                        <f.icon className="wiggle h-5 w-5" aria-hidden />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-display text-lg font-extrabold">{f.title}</span>
+                        <span className="block text-sm text-muted-foreground">{f.text}</span>
+                      </span>
+                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform ${format === f.key ? "scale-100" : "scale-0"}`} aria-hidden>
+                        <Check className="h-4 w-4" strokeWidth={3} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <Card>
                   <CardContent className="p-6 space-y-4">
                     <div>
-                      <Label htmlFor="name">Full Name *</Label>
+                      <Label htmlFor="name" className="font-bold">Your name *</Label>
                       <Input
                         id="name"
                         value={localName}
                         onChange={(e) => setLocalName(e.target.value)}
-                        placeholder="Enter your full name"
-                        className="mt-1 h-11"
+                        placeholder="e.g. Aarav Sharma"
+                        className="mt-1.5"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="email">Email (optional — for your report)</Label>
+                      <Label htmlFor="email" className="font-bold">Email (optional, for your report)</Label>
                       <Input
                         id="email"
                         type="email"
                         value={localEmail}
                         onChange={(e) => setLocalEmail(e.target.value)}
                         placeholder="your.email@example.com"
-                        className="mt-1 h-11"
+                        className="mt-1.5"
                       />
                     </div>
                     <div>
-                      <Label htmlFor="parentEmail">Parent/Teacher Email (optional)</Label>
+                      <Label htmlFor="parentEmail" className="font-bold">Parent or teacher email (optional)</Label>
                       <Input
                         id="parentEmail"
                         type="email"
                         value={localParentEmail}
                         onChange={(e) => setLocalParentEmail(e.target.value)}
                         placeholder="parent.email@example.com"
-                        className="mt-1 h-11"
+                        className="mt-1.5"
                       />
                       <p className="text-xs text-muted-foreground mt-1">
-                        Results will also be sent to this email
+                        They get a copy of the results too.
                       </p>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="mt-4 rounded-2xl border-primary/15 bg-secondary/40 shadow-soft">
-                  <CardHeader>
-                    <CardTitle className="text-base">Exam Summary</CardTitle>
+                <Card className="mt-4 bg-[linear-gradient(150deg,hsl(var(--card))_40%,hsl(var(--lemon-soft)))]">
+                  <CardHeader className="flex-row items-center justify-between space-y-0">
+                    <CardTitle className="text-xl">Your paper</CardTitle>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-tone-lemon px-3 py-1 text-sm font-bold text-ink">
+                      <Star className="h-3.5 w-3.5 fill-current" aria-hidden />
+                      50–200 XP
+                    </span>
                   </CardHeader>
                   <CardContent className="text-sm space-y-2">
                     <div className="flex justify-between">
@@ -409,8 +485,12 @@ export default function SetupPage() {
                       <span className="font-medium">{store.selectedChapters.length} selected</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Duration</span>
-                      <span className="font-medium">3 hours</span>
+                      <span className="text-muted-foreground">Questions</span>
+                      <span className="font-medium">{pattern ? pattern.sections.reduce((n, x) => n + x.questionCount, 0) : "–"}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-muted-foreground">Time</span>
+                      <span className="font-medium">{pattern ? formatDuration(pattern.duration) : "–"}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -422,20 +502,24 @@ export default function SetupPage() {
         <div className="mt-8 flex items-center justify-between">
           <Button
             variant="outline"
-            className="h-11 rounded-full px-6"
+            size="lg"
+            className="px-6"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0}
           >
+            <ArrowLeft aria-hidden />
             Back
           </Button>
 
           {step < 3 ? (
-            <Button className="h-11 rounded-full px-7" onClick={() => setStep((s) => s + 1)} disabled={!canProceed()}>
-              Continue
+            <Button size="lg" className="px-8" onClick={() => setStep((s) => s + 1)} disabled={!canProceed()}>
+              Next
+              <ArrowRight aria-hidden />
             </Button>
           ) : (
-            <Button className="h-11 rounded-full px-6 shadow-md shadow-primary/20" onClick={handleStart} disabled={!canProceed()}>
-              Generate Paper & Start Exam
+            <Button size="lg" className="px-6" onClick={handleStart} disabled={!canProceed()}>
+              {format === "quick" ? "Start Quick 10" : "Build my paper"}
+              <ArrowRight aria-hidden />
             </Button>
           )}
         </div>

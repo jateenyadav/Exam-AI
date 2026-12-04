@@ -15,8 +15,13 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { CameraCapture } from "@/components/exam/camera-capture";
 import { uploadAnswers, type AnswerUpload } from "@/lib/submit";
-import { clearPhotos, deletePhoto, loadPhotos, savePhoto } from "@/lib/photo-store";
-import { AlertTriangle, Clock } from "lucide-react";
+import { deletePhoto, loadPhotos, savePhoto } from "@/lib/photo-store";
+import { clearPhotosKeepingHeldBack } from "@/lib/device/photos";
+import { AlertTriangle, ArrowLeft, ArrowRight, Bookmark, Clock, Eraser } from "lucide-react";
+import { LogoMark } from "@/components/brand/site-header";
+import { Progress } from "@/components/ui/progress";
+import { device, isDeviceId } from "@/lib/device/store";
+import { toExamQuestions } from "@/lib/device/paper";
 
 // Quiet palette for the exam room: soft tints from the shared tokens, nothing bright.
 const STATUS_COLORS: Record<QuestionStatus, string> = {
@@ -24,7 +29,7 @@ const STATUS_COLORS: Record<QuestionStatus, string> = {
   visited: "bg-tone-sky-soft text-tone-sky-fg border-tone-sky-border",
   answered: "bg-tone-green-soft text-tone-green-fg border-tone-green-border",
   marked_for_review: "bg-tone-amber-soft text-tone-amber-fg border-tone-amber-border",
-  answered_and_marked: "bg-tone-violet-soft text-tone-violet-fg border-tone-violet-border",
+  answered_and_marked: "bg-tone-lemon-soft text-tone-lemon-fg border-tone-lemon-border",
 };
 
 export default function ExamPage() {
@@ -94,6 +99,19 @@ export default function ExamPage() {
     setRestoring(true);
     (async () => {
       try {
+        if (isDeviceId(sessionId)) {
+          // A paper kept on this device: everything is local, including the clock.
+          const local = device.session(sessionId);
+          if (!local) throw new Error("missing");
+          const left = (new Date(local.startTime).getTime() + local.duration * 1000 - Date.now()) / 1000;
+          if (local.status !== "active" || left <= 0) {
+            router.push("/results?sessionId=" + sessionId);
+            return;
+          }
+          store.resumeExam(sessionId, toExamQuestions(local), left, local.duration, await loadPhotos(sessionId));
+          toast({ title: "Exam restored", description: "Your answers were kept. The timer kept running." });
+          return;
+        }
         const res = await fetch(`/api/exam-session?sessionId=${sessionId}`);
         if (!res.ok) throw new Error(String(res.status));
         const { session } = await res.json();
@@ -158,6 +176,20 @@ export default function ExamPage() {
       }
     }
     function handleKeyDown(e: KeyboardEvent) {
+      // Shortcuts (not while typing): 1-4 / A-D pick an option, ← → move between questions.
+      const t = e.target as HTMLElement | null;
+      const typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+      if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const st = useExamStore.getState();
+        const q = st.questions[st.currentQuestionIndex];
+        if (e.key === "ArrowRight") { st.nextQuestion(); return; }
+        if (e.key === "ArrowLeft") { st.prevQuestion(); return; }
+        const pick = "1234".indexOf(e.key) >= 0 ? "1234".indexOf(e.key) : "abcd".indexOf(e.key.toLowerCase());
+        if (q && pick >= 0 && (q.type === "mcq" || q.type === "assertion_reason") && q.options && pick < q.options.length) {
+          st.setAnswer(q.id, String.fromCharCode(65 + pick));
+          return;
+        }
+      }
       if (
         (e.ctrlKey && (e.key === "c" || e.key === "v" || e.key === "u")) ||
         e.key === "F12" ||
@@ -205,7 +237,7 @@ export default function ExamPage() {
     const newCount = violationCount + 1;
     store.addViolation();
 
-    fetch("/api/exam-session", {
+    if (!isDeviceId(sessionId)) fetch("/api/exam-session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId, violationCount: newCount }),
@@ -230,6 +262,14 @@ export default function ExamPage() {
     try {
       if (document.fullscreenElement) {
         await document.exitFullscreen().catch(() => {});
+      }
+
+      if (isDeviceId(sessionId)) {
+        // Device paper: keep the answers here; photos stay in IndexedDB until the results page marks them.
+        device.updateSession(sessionId!, { answers, photoIds: Object.keys(answerImages), status: "submitted", autoSubmitted: auto });
+        store.submitExam();
+        router.push("/results?sessionId=" + sessionId);
+        return;
       }
 
       // Build one upload per answer (text) and per photo, then send them with checks + retries.
@@ -284,7 +324,7 @@ export default function ExamPage() {
       }
 
       store.submitExam();
-      void clearPhotos();
+      void clearPhotosKeepingHeldBack();
       router.push("/results?sessionId=" + sessionId);
     } catch (error) {
       console.error("Submit error:", error);
@@ -318,38 +358,41 @@ export default function ExamPage() {
 
   if (!currentQuestion) {
     return restoring ? (
-      <div className="min-h-screen flex items-center justify-center text-muted-foreground">Restoring your exam…</div>
+      <div className="min-h-screen flex items-center justify-center font-semibold text-muted-foreground">Restoring your exam…</div>
     ) : null;
   }
 
   const counts = getAnswerCounts();
 
   return (
-    <div className="min-h-screen bg-background flex flex-col select-none">
+    <div className="min-h-screen flex flex-col select-none bg-background/60">
       {/* Warning Overlay */}
       {showWarning && (
-        <div role="alert" className="fixed inset-0 z-[100] bg-destructive/90 flex items-center justify-center text-destructive-foreground">
-          <div className="text-center p-8">
-            <AlertTriangle className="mx-auto mb-4 h-14 w-14" aria-hidden />
-            <h2 className="text-2xl font-bold mb-2">Warning!</h2>
+        <div role="alert" className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm">
+          <div className="clay max-w-md border-4 border-destructive p-8 text-center">
+            <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive text-destructive-foreground shadow-[0_4px_0_hsl(var(--destructive-edge))]">
+              <AlertTriangle className="h-8 w-8" aria-hidden />
+            </span>
+            <h2 className="mb-2 text-3xl font-extrabold">Stay on this page</h2>
             <p className="text-lg">{warningMessage}</p>
           </div>
         </div>
       )}
 
       {/* Top Bar */}
-      <div className="border-b bg-card px-4 py-2 flex items-center justify-between flex-wrap gap-2 no-print">
-        <div className="flex items-center gap-3">
-          <div className="font-bold text-primary">ExamAce</div>
-          <Badge variant="outline" className="text-xs">{studentName}</Badge>
+      <div className="sticky top-0 z-40 px-3 pt-3 no-print">
+      <div className="clay flex flex-wrap items-center justify-between gap-2 rounded-[1.4rem] px-3 py-2">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <LogoMark className="h-9 w-9 text-lg" />
+          <span className="hidden truncate text-sm font-bold sm:inline">{studentName}</span>
         </div>
-        <div className="flex items-center gap-4">
-          <Badge variant="secondary" className="text-xs">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="rounded-full bg-muted px-3 py-1.5 text-sm font-bold tabular-nums">
             Q {currentQuestionIndex + 1} / {questions.length}
-          </Badge>
+          </span>
           <div
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-lg font-bold tabular-nums ${
-              timeRemaining < 600 ? "bg-tone-coral-soft text-tone-coral-fg" : "text-foreground"
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-lg font-bold tabular-nums ${
+              timeRemaining < 600 ? "animate-pulse bg-tone-coral text-ink" : "bg-foreground text-background"
             }`}
           >
             <Clock className="h-4 w-4" aria-hidden />
@@ -359,41 +402,47 @@ export default function ExamPage() {
           <Button
             variant="destructive"
             size="sm"
+            className="h-10 px-4"
             onClick={() => setShowSubmitDialog(true)}
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Submitting..." : "Submit Exam"}
+            {isSubmitting ? "Submitting…" : "Submit"}
           </Button>
         </div>
       </div>
+      <div className="mx-auto mt-2 flex max-w-5xl items-center gap-3 px-1">
+        <Progress value={(counts.answered / Math.max(1, counts.total)) * 100} className="h-2.5" indicatorClassName="bg-tone-green" aria-label="Questions answered" />
+        <span className="shrink-0 text-xs font-bold text-muted-foreground tabular-nums">{counts.answered}/{counts.total} answered</span>
+      </div>
+      </div>
 
       {showTimeWarning && (
-        <div role="status" className="bg-tone-amber-soft text-tone-amber-fg text-center py-1 text-sm font-medium">
-          Time is running out! {formatTime(timeRemaining)} remaining.
+        <div role="status" className="mx-3 mt-2 rounded-full bg-tone-amber-soft py-1.5 text-center text-sm font-bold text-tone-amber-fg">
+          Time check: {formatTime(timeRemaining)} left.
         </div>
       )}
 
       <div className="flex-1 flex flex-col lg:flex-row">
         {/* Question Navigation - Side Panel */}
-        <div className="lg:w-64 border-b lg:border-b-0 lg:border-r bg-card p-3 no-print">
+        <div className="clay m-3 p-4 no-print lg:sticky lg:top-28 lg:mb-3 lg:w-72 lg:self-start">
           <div className="mb-3">
-            <h3 className="text-sm font-semibold mb-2">Question Palette</h3>
-            <div className="flex flex-wrap gap-1 text-xs mb-2">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded border bg-muted inline-block" /> Not visited</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded border border-tone-green-border bg-tone-green-soft inline-block" /> Answered</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded border border-tone-amber-border bg-tone-amber-soft inline-block" /> Review</span>
+            <h3 className="mb-2 font-display text-lg font-extrabold">Questions</h3>
+            <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+              <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded border bg-muted" /> Not seen</span>
+              <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded border border-tone-green-border bg-tone-green-soft" /> Answered</span>
+              <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded border border-tone-amber-border bg-tone-amber-soft" /> Review</span>
             </div>
           </div>
-          <ScrollArea className="h-48 lg:h-[calc(100vh-200px)]">
-            <div className="grid grid-cols-8 lg:grid-cols-5 gap-1.5">
+          <ScrollArea className="lg:h-[calc(100vh-280px)]">
+            <div className="grid max-h-44 grid-cols-7 gap-2 overflow-y-auto p-1 sm:grid-cols-10 lg:max-h-none lg:grid-cols-5 lg:overflow-visible">
               {questions.map((q, idx) => (
                 <button
                   key={q.id}
                   onClick={() => store.goToQuestion(idx)}
                   aria-current={idx === currentQuestionIndex ? "true" : undefined}
-                  className={`w-8 h-8 rounded-md text-xs font-medium border transition-colors ${
+                  className={`h-10 w-10 rounded-xl border-2 text-sm font-bold transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 ${
                     idx === currentQuestionIndex
-                      ? "ring-2 ring-primary ring-offset-1 ring-offset-card"
+                      ? "scale-110 ring-2 ring-primary ring-offset-2 ring-offset-card"
                       : ""
                   } ${STATUS_COLORS[questionStatuses[q.id] || "not_visited"]}`}
                 >
@@ -405,10 +454,10 @@ export default function ExamPage() {
         </div>
 
         {/* Main Question Area */}
-        <div className="flex-1 p-4 lg:p-6 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto p-3 lg:p-6">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <Badge>{currentQuestion.section.replace(/_/g, " ").toUpperCase()}</Badge>
+              <Badge className="px-3 py-1">{currentQuestion.section.replace(/_/g, " ").toUpperCase()}</Badge>
               <Badge variant="outline">{currentQuestion.marks} mark{currentQuestion.marks > 1 ? "s" : ""}</Badge>
               <Badge variant="secondary">{currentQuestion.difficulty}</Badge>
               <Badge variant="outline" className="text-xs">{currentQuestion.chapterName}</Badge>
@@ -419,20 +468,18 @@ export default function ExamPage() {
               )}
             </div>
 
-            <Card className="mb-6">
-              <CardContent className="p-6">
-                <div className="prose dark:prose-invert max-w-none">
-                  <p className="text-base leading-relaxed whitespace-pre-wrap">
-                    <span className="font-bold text-primary mr-2">Q{currentQuestion.questionNumber}.</span>
-                    {currentQuestion.questionText}
-                  </p>
-                </div>
+            <Card key={currentQuestion.id} className="mb-5 animate-in fade-in slide-in-from-right-4 duration-300">
+              <CardContent className="flex gap-4 p-5 sm:p-7">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary font-display font-extrabold text-primary-foreground shadow-[0_3px_0_hsl(var(--primary-edge))]">
+                  Q{currentQuestion.questionNumber}
+                </span>
+                <p className="whitespace-pre-wrap pt-1.5 text-lg leading-relaxed">{currentQuestion.questionText}</p>
               </CardContent>
             </Card>
 
             {/* Sub-parts display */}
             {currentQuestion.hasSubParts && currentQuestion.subParts && (
-              <Card className="mb-6">
+              <Card className="mb-5">
                 <CardContent className="p-6 space-y-3">
                   <h4 className="font-semibold text-sm text-muted-foreground">Sub-parts:</h4>
                   {currentQuestion.subParts.map((sp, i) => (
@@ -450,7 +497,7 @@ export default function ExamPage() {
             {/* Answer Section */}
             <Card>
               <CardContent className="p-6">
-                <h3 className="font-semibold mb-4">Your Answer</h3>
+                <h3 className="mb-4 font-display text-lg font-extrabold">Your answer</h3>
 
                 {isMCQType && currentQuestion.options && (
                   <RadioGroup
@@ -461,10 +508,11 @@ export default function ExamPage() {
                       {currentQuestion.options.map((opt, i) => (
                         <label
                           key={i}
-                          className="flex min-h-11 items-center gap-3 p-3 rounded-lg border cursor-pointer hover:bg-muted/50 transition-colors has-[[data-state=checked]]:border-primary/50 has-[[data-state=checked]]:bg-secondary/60"
+                          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 bg-background p-3.5 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-input active:scale-[0.98] has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary has-[[data-state=checked]]:shadow-[0_3px_0_hsl(var(--primary)/0.35)]"
                         >
                           <RadioGroupItem value={String.fromCharCode(65 + i)} id={`opt-${i}`} />
-                          <Label htmlFor={`opt-${i}`} className="cursor-pointer flex-1 text-sm">
+                          <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-muted font-display font-extrabold">{String.fromCharCode(65 + i)}</span>
+                          <Label htmlFor={`opt-${i}`} className="flex-1 cursor-pointer text-base">
                             {opt}
                           </Label>
                         </label>
@@ -479,7 +527,7 @@ export default function ExamPage() {
                     placeholder="Enter your numerical answer"
                     value={(answers[currentQuestion.id] as string) || ""}
                     onChange={(e) => store.setAnswer(currentQuestion.id, e.target.value)}
-                    className="max-w-xs text-lg"
+                    className="h-14 max-w-xs text-xl font-bold"
                   />
                 )}
 
@@ -492,7 +540,7 @@ export default function ExamPage() {
                       return (
                         <label
                           key={i}
-                          className="flex min-h-11 items-center gap-3 p-3 rounded-lg border cursor-pointer hover:bg-muted/50 transition-colors has-[[data-state=checked]]:border-primary/50 has-[[data-state=checked]]:bg-secondary/60"
+                          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 bg-background p-3.5 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-input active:scale-[0.98] has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary has-[[data-state=checked]]:shadow-[0_3px_0_hsl(var(--primary)/0.35)]"
                         >
                           <Checkbox
                             checked={selected}
@@ -505,7 +553,7 @@ export default function ExamPage() {
                               }
                             }}
                           />
-                          <span className="text-sm">{opt}</span>
+                          <span className="text-base">{opt}</span>
                         </label>
                       );
                     })}
@@ -528,7 +576,7 @@ export default function ExamPage() {
                     <div className="mt-4">
                       <Label className="text-sm text-muted-foreground">Or type your answer:</Label>
                       <textarea
-                        className="mt-2 w-full min-h-[120px] rounded-lg border bg-background p-3 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="mt-2 min-h-[140px] w-full resize-y rounded-2xl border-2 bg-background p-4 text-base focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
                         placeholder="Type your answer here..."
                         value={(answers[currentQuestion.id] as string) || ""}
                         onChange={(e) => store.setAnswer(currentQuestion.id, e.target.value)}
@@ -542,19 +590,21 @@ export default function ExamPage() {
             {/* Navigation Buttons */}
             <div className="mt-6 flex items-center justify-between flex-wrap gap-3">
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={() => {
+                <Button variant="outline" size="sm" className="h-11" onClick={() => {
                   store.clearAnswer(currentQuestion.id);
                   void deletePhoto(sessionId!, currentQuestion.id);
                 }}>
-                  Clear Response
+                  <Eraser aria-hidden />
+                  Clear
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-tone-amber-border text-tone-amber-fg hover:bg-tone-amber-soft hover:text-tone-amber-fg"
+                  className="h-11 border-tone-amber-border text-tone-amber-fg hover:bg-tone-amber-soft hover:text-tone-amber-fg"
                   onClick={() => store.markForReview(currentQuestion.id)}
                 >
-                  Mark for Review
+                  <Bookmark aria-hidden />
+                  Mark for review
                 </Button>
               </div>
               <div className="flex gap-2">
@@ -563,13 +613,16 @@ export default function ExamPage() {
                   onClick={() => store.prevQuestion()}
                   disabled={currentQuestionIndex === 0}
                 >
+                  <ArrowLeft aria-hidden />
                   Previous
                 </Button>
                 <Button
+                  className="px-7"
                   onClick={() => store.nextQuestion()}
                   disabled={currentQuestionIndex === questions.length - 1}
                 >
                   Next
+                  <ArrowRight aria-hidden />
                 </Button>
               </div>
             </div>
@@ -577,44 +630,48 @@ export default function ExamPage() {
         </div>
       </div>
 
+      <p className="no-print hidden pb-6 text-center text-xs font-semibold text-muted-foreground lg:block">
+        Shortcuts: 1–4 pick an option · ← → previous / next
+      </p>
+
       {/* Submit Confirmation Dialog */}
       <Dialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Submit Exam?</DialogTitle>
+            <DialogTitle className="text-2xl">Hand in your paper?</DialogTitle>
           </DialogHeader>
           <div className="space-y-3 text-sm">
             <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-lg bg-tone-green-soft p-3 text-center">
-                <div className="text-2xl font-bold text-tone-green-fg">{counts.answered}</div>
+              <div className="rounded-2xl bg-tone-green-soft p-3 text-center">
+                <div className="font-display text-3xl font-extrabold text-tone-green-fg">{counts.answered}</div>
                 <div className="text-xs text-muted-foreground">Answered</div>
               </div>
-              <div className="rounded-lg bg-muted p-3 text-center">
-                <div className="text-2xl font-bold text-foreground">{counts.unanswered}</div>
+              <div className="rounded-2xl bg-muted p-3 text-center">
+                <div className="font-display text-3xl font-extrabold text-foreground">{counts.unanswered}</div>
                 <div className="text-xs text-muted-foreground">Unanswered</div>
               </div>
-              <div className="rounded-lg bg-tone-amber-soft p-3 text-center">
-                <div className="text-2xl font-bold text-tone-amber-fg">{counts.marked}</div>
+              <div className="rounded-2xl bg-tone-amber-soft p-3 text-center">
+                <div className="font-display text-3xl font-extrabold text-tone-amber-fg">{counts.marked}</div>
                 <div className="text-xs text-muted-foreground">Marked for Review</div>
               </div>
-              <div className="rounded-lg bg-tone-sky-soft p-3 text-center">
-                <div className="text-2xl font-bold text-tone-sky-fg">{counts.total}</div>
+              <div className="rounded-2xl bg-tone-sky-soft p-3 text-center">
+                <div className="font-display text-3xl font-extrabold text-tone-sky-fg">{counts.total}</div>
                 <div className="text-xs text-muted-foreground">Total</div>
               </div>
             </div>
             {counts.unanswered > 0 && (
               <p className="flex items-center gap-1.5 text-tone-amber-fg font-medium">
                 <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
-                You have {counts.unanswered} unanswered questions!
+                {counts.unanswered} question{counts.unanswered === 1 ? " is" : "s are"} still blank.
               </p>
             )}
           </div>
           <DialogFooter className="gap-2">
             <Button variant="outline" onClick={() => setShowSubmitDialog(false)}>
-              Go Back
+              Keep going
             </Button>
             <Button variant="destructive" onClick={() => handleSubmit(false)} disabled={isSubmitting}>
-              {isSubmitting ? "Submitting..." : "Confirm Submit"}
+              {isSubmitting ? "Submitting…" : "Submit and see marks"}
             </Button>
           </DialogFooter>
         </DialogContent>

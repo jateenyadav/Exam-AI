@@ -41,6 +41,7 @@ const config: Config = {
   				foreground: 'hsl(var(--accent-foreground))'
   			},
   			success: 'hsl(var(--success))',
+  			ink: 'hsl(var(--ink))',
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',
   				foreground: 'hsl(var(--destructive-foreground))'
@@ -57,7 +58,7 @@ const config: Config = {
   			},
   			// Supporting hues: bg-tone-sky (strong), bg-tone-sky-soft, border-tone-sky-border, text-tone-sky-fg …
   			tone: Object.fromEntries(
-  				["sky", "teal", "violet", "pink", "green", "amber", "coral"].map((h) => [
+  				["sky", "teal", "lemon", "pink", "green", "amber", "coral"].map((h) => [
   					h,
   					{
   						DEFAULT: `hsl(var(--${h}) / <alpha-value>)`,

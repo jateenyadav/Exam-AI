@@ -29,6 +29,10 @@ ExamAce generates a full exam paper in the real CBSE / JEE pattern, runs it in a
 | **Weak topics** | Chapter accuracy across all exams → one-click "practice my weak topics" paper |
 | **Never lose an exam** | Refresh or crash mid-exam → questions come back from the server, photos from IndexedDB, timer keeps the real deadline |
 | **Reports** | Strengths / weaknesses / study plan, print or save as PDF, optional e-mail to student + parent |
+| **Works without the database** | If MongoDB can't be reached, papers, answers, results and flashcards are kept on the device (`lib/device/*`). The server still writes questions and marks written answers through stateless `/api/guest/*` endpoints (per-IP limits) |
+| **Installable PWA, offline papers** | Manifest, icons and a service worker (`app/sw.js/route.ts`) that caches the app. Offline, papers come from the built-in question bank and MCQ / integer answers are marked in the browser |
+| **Quick 10** | Ten MCQs in ten minutes with the exam's own marking, for a daily habit |
+| **Progression** | XP for every paper, levels with ranks, day streaks, nine badges and a 3D level tower (three.js, lazy-loaded, still frame under reduced motion) |
 
 ## Architecture
 
@@ -74,7 +78,7 @@ ExamAce takes untrusted input from three places — the browser, uploaded photos
 - **Provider fallback** — text goes Groq → Gemini → OpenRouter; photos go to vision models only (Gemini → OpenRouter). A provider "fails" if it errors, times out (`AbortController`), *or* returns JSON that doesn't match the zod schema. An optional time budget stops trying before the serverless limit.
 - **Streaming tutor** — `lib/ai/stream.ts` reads OpenAI-style server-sent events from any provider and pipes the text straight to the browser; it only switches provider before the first token.
 - **Generation as small steps** — `POST /api/generate-paper` creates the exam (status `generating`), `/section` builds one section (idempotent, safe to retry), `/start` checks every section exists and starts the clock. Answers stay hidden for `generating` exams too.
-- **Model is config, not code** — `GEMINI_MODEL` defaults to `gemini-flash-latest`, an alias that tracks Google's current Flash model, so a retired model id can't take the app down.
+- **Model is config, not code** — `GEMINI_MODEL` defaults to `gemini-flash-lite-latest`, an alias that tracks Google's current Flash-Lite model (fast, and open to new keys), so a retired model id can't take the app down.
 - **Cost-aware** — sections run with a concurrency cap of 3, written answers with a cap of 4, inside Vercel's 60 s limit; each AI call logs provider, latency and outcome.
 
 ## Data model
@@ -110,6 +114,13 @@ Without any AI key the app still works: papers come from the built-in question b
 | **OpenRouter** → [openrouter.ai/keys](https://openrouter.ai/keys) | `:free` models: ~20 req/min, 50 req/day (1,000/day after a one-time $10 credit) | Fallback — set `OPENROUTER_MODEL` to a vision-capable `:free` model |
 
 ## Deploy (free)
+
+The app runs with no environment variables at all (device mode + built-in question bank). Each one you add turns on more:
+
+| Variable | Turns on |
+|---|---|
+| `GEMINI_API_KEY` or `GROQ_API_KEY` (free) | Fresh AI-written papers, marking of written and photographed answers, the AI tutor and reports |
+| `DATABASE_URL` (MongoDB Atlas M0, free) | Cloud history, server-enforced deadlines and rate limits, e-mail reports |
 
 1. **MongoDB Atlas** M0 cluster → copy the connection string into `DATABASE_URL`.
 2. **Vercel** → import the repo, add the env vars from `.env.example`, deploy.

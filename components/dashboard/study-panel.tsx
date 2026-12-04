@@ -12,6 +12,8 @@ import { ScoreRing } from "@/components/brand/score-ring";
 import { scoreBand } from "@/lib/score-band";
 import { subjectStyle } from "@/lib/subject-colors";
 import { NotebookPen, Target } from "lucide-react";
+import { device } from "@/lib/device/store";
+import { practiceSets, weakTopics } from "@/lib/insights";
 
 type Topic = { mode: string; subject: string; chapter: string; accuracy: number; total: number };
 type PracticeSet = { mode: string; subject: string; chapters: string[] };
@@ -23,8 +25,24 @@ export function StudyPanel() {
   const [insights, setInsights] = useState<{ topics: Topic[]; practice: PracticeSet[] } | null>(null);
 
   useEffect(() => {
-    fetch("/api/review").then((r) => (r.ok ? r.json() : null)).then(setReview).catch(() => null);
-    fetch("/api/insights").then((r) => (r.ok ? r.json() : null)).then(setInsights).catch(() => null);
+    // Server data (when its database works) plus flashcards and results kept on this device.
+    const get = (url: string) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const localCards = device.cards();
+    const localDue = device.dueCards().length;
+    get("/api/review").then((server: { dueCount: number; total: number } | null) =>
+      setReview({ dueCount: (server?.dueCount ?? 0) + localDue, total: (server?.total ?? 0) + localCards.length }),
+    );
+    const rows = device
+      .sessions()
+      .filter((x) => x.result)
+      .map((x) => ({ mode: x.mode, subject: x.subject, chapterBreakdown: x.result!.chapterBreakdown }));
+    const localTopics = weakTopics(rows);
+    get("/api/insights").then((server: { topics: Topic[]; practice: PracticeSet[] } | null) => {
+      const topics = [...(server?.topics ?? []), ...localTopics.map((t) => ({ mode: t.mode, subject: t.subject, chapter: t.chapter, accuracy: t.accuracy, total: t.total }))]
+        .sort((a, b) => a.accuracy - b.accuracy)
+        .slice(0, 6);
+      setInsights({ topics, practice: practiceSets(topics.map((t) => ({ ...t, obtained: 0, attempts: 1 }))) });
+    });
   }, []);
 
   function practice(set: PracticeSet) {
@@ -38,13 +56,13 @@ export function StudyPanel() {
   if (!review && !insights) return null;
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 mb-8">
-      <Card className="flex flex-col rounded-2xl shadow-soft">
+    <div className="mb-6 grid gap-4 md:grid-cols-2">
+      <Card className="lift flex flex-col">
         <CardHeader className="flex-row items-center gap-3 space-y-0">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tone-amber-soft text-tone-amber-fg">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tone-lemon text-ink shadow-[inset_0_2px_0_hsl(0_0%_100%/0.35)]">
             <NotebookPen className="h-[18px] w-[18px]" aria-hidden />
           </span>
-          <CardTitle className="text-base">Mistake notebook</CardTitle>
+          <CardTitle className="text-xl">Mistake notebook</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-1 items-center">
           {review && review.total > 0 ? (
@@ -54,7 +72,7 @@ export function StudyPanel() {
                 value={(review.dueCount / review.total) * 100}
                 size={124}
                 stroke={11}
-                color="hsl(var(--amber))"
+                color="hsl(var(--lemon))"
                 label={<span className="text-3xl">{review.dueCount}</span>}
                 sublabel="due today"
               />
@@ -63,10 +81,10 @@ export function StudyPanel() {
                   <span className="font-semibold text-foreground">{review.dueCount}</span> card{review.dueCount === 1 ? "" : "s"} due today ·{" "}
                   {review.total} saved from your mistakes
                 </p>
-                <p className="text-xs text-muted-foreground">A few minutes a day keeps them fresh.</p>
+                <p className="text-xs text-muted-foreground">Five minutes a day is enough.</p>
                 <Link href="/review" className="inline-block">
-                  <Button className="h-10 rounded-full px-5" disabled={review.dueCount === 0}>
-                    {review.dueCount > 0 ? "Start review" : "All done for today"}
+                  <Button className="h-11 px-6" disabled={review.dueCount === 0}>
+                    {review.dueCount > 0 ? "Review now" : "All done for today"}
                   </Button>
                 </Link>
               </div>
@@ -79,12 +97,12 @@ export function StudyPanel() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-2xl shadow-soft">
+      <Card className="lift">
         <CardHeader className="flex-row items-center gap-3 space-y-0">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tone-coral-soft text-tone-coral-fg">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-tone-coral text-ink shadow-[inset_0_2px_0_hsl(0_0%_100%/0.35)]">
             <Target className="h-[18px] w-[18px]" aria-hidden />
           </span>
-          <CardTitle className="text-base">Weak topics</CardTitle>
+          <CardTitle className="text-xl">Weak topics</CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {insights && insights.topics.length > 0 ? (
@@ -102,14 +120,14 @@ export function StudyPanel() {
                       </span>
                       <span className={`shrink-0 font-medium ${band.text}`}>{pct}%</span>
                     </div>
-                    <Progress value={t.accuracy * 100} className="h-2" indicatorClassName={band.bar} />
+                    <Progress value={t.accuracy * 100} className="h-2.5" indicatorClassName={band.bar} />
                   </div>
                 );
               })}
               <div className="flex flex-wrap gap-2 pt-1">
                 {insights.practice.map((set) => (
-                  <Button key={`${set.mode}-${set.subject}`} size="sm" variant="outline" className="h-10 rounded-full" onClick={() => practice(set)}>
-                    Practice weak {set.subject} topics
+                  <Button key={`${set.mode}-${set.subject}`} size="sm" variant="outline" className="h-10" onClick={() => practice(set)}>
+                    Practise weak {set.subject} topics
                   </Button>
                 ))}
               </div>

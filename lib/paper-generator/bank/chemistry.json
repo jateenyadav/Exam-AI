@@ -1,0 +1,1874 @@
+[
+  {
+    "kind": "mcq",
+    "questionText": "How many molecules are present in 4.4 g of CO₂? (C = 12, O = 16, Nₐ = 6.022 × 10²³ mol⁻¹)",
+    "options": [
+      "A) 6.022 × 10²²",
+      "B) 6.022 × 10²³",
+      "C) 1.204 × 10²³",
+      "D) 3.011 × 10²²"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Molar mass of CO₂ = 12 + 2(16) = 44 g/mol. Step 2: Moles = 4.4/44 = 0.1 mol. Step 3: Molecules = 0.1 × 6.022 × 10²³ = 6.022 × 10²².",
+    "difficulty": "easy",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "A compound contains 40.0% C, 6.67% H and 53.33% O by mass, and its molar mass is 180 g/mol. Its molecular formula is: (C = 12, H = 1, O = 16)",
+    "options": [
+      "A) CH₂O",
+      "B) C₆H₁₂O₆",
+      "C) C₂H₄O₂",
+      "D) C₃H₆O₃"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Take 100 g. Moles C = 40/12 = 3.33, H = 6.67/1 = 6.67, O = 53.33/16 = 3.33. Step 2: Divide by 3.33 → C : H : O = 1 : 2 : 1, empirical formula CH₂O (mass 30). Step 3: n = 180/30 = 6, so the molecular formula is C₆H₁₂O₆.",
+    "difficulty": "medium",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "4 g of H₂ is mixed with 16 g of O₂ and the mixture is exploded to form water (2H₂ + O₂ → 2H₂O). The mass of water formed is: (H = 1, O = 16)",
+    "options": [
+      "A) 36 g",
+      "B) 9 g",
+      "C) 18 g",
+      "D) 20 g"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Moles H₂ = 4/2 = 2 mol; moles O₂ = 16/32 = 0.5 mol. Step 2: 2 mol H₂ needs 1 mol O₂, but only 0.5 mol O₂ is present, so O₂ is the limiting reagent. Step 3: 0.5 mol O₂ gives 2 × 0.5 = 1 mol H₂O = 18 g.",
+    "difficulty": "medium",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "An aqueous solution of NaOH is 20% by mass (20 g NaOH in 100 g of solution). Its molality is: (Na = 23, O = 16, H = 1)",
+    "options": [
+      "A) 5.00 m",
+      "B) 2.50 m",
+      "C) 4.00 m",
+      "D) 6.25 m"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: In 100 g solution, NaOH = 20 g and water = 80 g = 0.080 kg. Step 2: Moles NaOH = 20/40 = 0.5 mol. Step 3: Molality = 0.5/0.080 = 6.25 mol/kg. (Note: the solvent mass, not the solution mass, is used.)",
+    "difficulty": "hard",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The maximum number of electrons that can be accommodated in a subshell with azimuthal quantum number l = 2 is:",
+    "options": [
+      "A) 2",
+      "B) 6",
+      "C) 10",
+      "D) 14"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Number of orbitals in a subshell = 2l + 1 = 2(2) + 1 = 5 (a d subshell). Step 2: Each orbital holds 2 electrons, so maximum = 5 × 2 = 10.",
+    "difficulty": "easy",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The number of radial nodes in a 3p orbital is:",
+    "options": [
+      "A) 1",
+      "B) 0",
+      "C) 2",
+      "D) 3"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Radial nodes = n − l − 1. Step 2: For 3p, n = 3 and l = 1. Step 3: Radial nodes = 3 − 1 − 1 = 1.",
+    "difficulty": "medium",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following sets of quantum numbers (n, l, mₗ, mₛ) is NOT allowed?",
+    "options": [
+      "A) n = 2, l = 1, mₗ = 0, mₛ = +½",
+      "B) n = 3, l = 2, mₗ = −2, mₛ = −½",
+      "C) n = 1, l = 0, mₗ = 0, mₛ = +½",
+      "D) n = 2, l = 2, mₗ = 1, mₛ = +½"
+    ],
+    "correctAnswer": "D",
+    "solution": "Rule: l can take values 0 to (n − 1), and mₗ runs from −l to +l. Check each: (n=2, l=1) allowed; (n=3, l=2, mₗ=−2) allowed; (n=1, l=0) allowed; (n=2, l=2) is not allowed because l cannot equal n. So the set with n = 2, l = 2 is forbidden.",
+    "difficulty": "medium",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The wavelength of the photon emitted when the electron in a hydrogen atom falls from n = 3 to n = 2 is closest to: (R_H = 1.097 × 10⁷ m⁻¹)",
+    "options": [
+      "A) 486 nm",
+      "B) 656 nm",
+      "C) 434 nm",
+      "D) 122 nm"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: 1/λ = R_H(1/n₁² − 1/n₂²) = 1.097 × 10⁷ × (1/4 − 1/9). Step 2: (1/4 − 1/9) = 5/36, so 1/λ = 1.097 × 10⁷ × 5/36 = 1.524 × 10⁶ m⁻¹. Step 3: λ = 1/(1.524 × 10⁶) = 6.56 × 10⁻⁷ m ≈ 656 nm (the red Hα line of the Balmer series).",
+    "difficulty": "hard",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The element with atomic number 17 is placed in the modern periodic table in:",
+    "options": [
+      "A) Period 2, group 17",
+      "B) Period 3, group 17",
+      "C) Period 3, group 7",
+      "D) Period 4, group 17"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Configuration of Z = 17: 1s² 2s² 2p⁶ 3s² 3p⁵. Step 2: Highest shell n = 3 → period 3. Step 3: p-block element with 7 valence electrons (3s² 3p⁵) → group 10 + 7 = 17. The element is chlorine.",
+    "difficulty": "easy",
+    "chapterName": "Classification of Elements and Periodicity in Properties"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The correct order of first ionisation enthalpy of B, C, N and O is:",
+    "options": [
+      "A) B < C < N < O",
+      "B) C < B < N < O",
+      "C) O < N < C < B",
+      "D) B < C < O < N"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Ionisation enthalpy generally increases across period 2. Step 2: N (2p³, half-filled, extra stable) has a higher value than O (2p⁴), because the paired electron in O faces extra repulsion and is removed more easily. Step 3: Order: B (801) < C (1086) < O (1314) < N (1402 kJ/mol).",
+    "difficulty": "medium",
+    "chapterName": "Classification of Elements and Periodicity in Properties"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following elements has the most negative electron gain enthalpy?",
+    "options": [
+      "A) Cl",
+      "B) F",
+      "C) Br",
+      "D) I"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Electron gain enthalpy normally becomes less negative down a group. Step 2: Fluorine is an exception: its small 2p shell is crowded, so the incoming electron feels strong repulsion. Step 3: Hence Cl (about −349 kJ/mol) is more negative than F (about −328 kJ/mol), Br and I.",
+    "difficulty": "medium",
+    "chapterName": "Classification of Elements and Periodicity in Properties"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The correct decreasing order of ionic radii for the isoelectronic species O²⁻, F⁻, Na⁺ and Mg²⁺ is:",
+    "options": [
+      "A) Mg²⁺ > Na⁺ > F⁻ > O²⁻",
+      "B) F⁻ > O²⁻ > Na⁺ > Mg²⁺",
+      "C) O²⁻ > F⁻ > Na⁺ > Mg²⁺",
+      "D) Na⁺ > Mg²⁺ > O²⁻ > F⁻"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: All four species have 10 electrons. Step 2: For isoelectronic species, a larger nuclear charge pulls the electrons closer, so radius falls as Z rises. Step 3: Z: O (8) < F (9) < Na (11) < Mg (12), so radius: O²⁻ > F⁻ > Na⁺ > Mg²⁺.",
+    "difficulty": "medium",
+    "chapterName": "Classification of Elements and Periodicity in Properties"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The shape of the ammonia (NH₃) molecule is:",
+    "options": [
+      "A) Trigonal pyramidal",
+      "B) Trigonal planar",
+      "C) Tetrahedral",
+      "D) T-shaped"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: N has 3 bond pairs and 1 lone pair (4 electron pairs → sp³, tetrahedral arrangement). Step 2: The lone pair is not counted in the shape, so the molecule is trigonal pyramidal (bond angle about 107°).",
+    "difficulty": "easy",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following molecules has zero dipole moment?",
+    "options": [
+      "A) NH₃",
+      "B) H₂O",
+      "C) BF₃",
+      "D) CHCl₃"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: BF₃ is trigonal planar with three identical B–F bonds at 120°. Step 2: The three bond dipoles cancel, so the net dipole moment is zero. Step 3: NH₃ (pyramidal), H₂O (bent) and CHCl₃ (unsymmetrical tetrahedron) all have a net dipole.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The hybridisation of xenon in XeF₄ is:",
+    "options": [
+      "A) sp³",
+      "B) sp³d",
+      "C) dsp²",
+      "D) sp³d²"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Xe has 8 valence electrons; 4 are used in four Xe–F bonds, leaving 4 electrons = 2 lone pairs. Step 2: Total electron pairs = 4 bond pairs + 2 lone pairs = 6 → sp³d² hybridisation. Step 3: With two lone pairs opposite each other, the shape is square planar.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "According to molecular orbital theory, which of the following species is diamagnetic?",
+    "options": [
+      "A) O₂⁺",
+      "B) O₂²⁻",
+      "C) O₂",
+      "D) O₂⁻"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Count electrons in the π*2p orbitals: O₂ (16 e⁻) has 2 (one in each π*, 2 unpaired); O₂⁺ (15 e⁻) has 1 (1 unpaired); O₂⁻ (17 e⁻) has 3 (1 unpaired); O₂²⁻ (18 e⁻) has 4 (all paired). Step 2: Only O₂²⁻ (peroxide ion) has no unpaired electrons, so it is diamagnetic.",
+    "difficulty": "hard",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is an intensive property?",
+    "options": [
+      "A) Volume",
+      "B) Enthalpy",
+      "C) Mass",
+      "D) Temperature"
+    ],
+    "correctAnswer": "D",
+    "solution": "An intensive property does not depend on the amount of matter. Volume, enthalpy and mass all double when the amount doubles (extensive), but temperature stays the same, so temperature is intensive.",
+    "difficulty": "easy",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For the reaction N₂(g) + 3H₂(g) → 2NH₃(g) at temperature T, the value of ΔH − ΔU is:",
+    "options": [
+      "A) −2RT",
+      "B) +2RT",
+      "C) −RT",
+      "D) zero"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: ΔH = ΔU + Δn_g RT, so ΔH − ΔU = Δn_g RT. Step 2: Δn_g = moles of gaseous products − moles of gaseous reactants = 2 − (1 + 3) = −2. Step 3: ΔH − ΔU = −2RT.",
+    "difficulty": "medium",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For a reaction, ΔH = +30 kJ mol⁻¹ and ΔS = +75 J K⁻¹ mol⁻¹. Assuming both stay constant, the reaction becomes spontaneous above:",
+    "options": [
+      "A) 250 K",
+      "B) 300 K",
+      "C) 400 K",
+      "D) 500 K"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Spontaneous when ΔG = ΔH − TΔS < 0, i.e. T > ΔH/ΔS. Step 2: Convert units: ΔH = 30 000 J mol⁻¹. Step 3: T = 30 000/75 = 400 K. Above 400 K, TΔS exceeds ΔH and ΔG becomes negative.",
+    "difficulty": "medium",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Given: C(graphite) + O₂(g) → CO₂(g), ΔH = −393.5 kJ mol⁻¹ and CO(g) + ½O₂(g) → CO₂(g), ΔH = −283.0 kJ mol⁻¹. The standard enthalpy of formation of CO(g) is:",
+    "options": [
+      "A) −676.5 kJ mol⁻¹",
+      "B) −110.5 kJ mol⁻¹",
+      "C) +110.5 kJ mol⁻¹",
+      "D) −283.0 kJ mol⁻¹"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Target: C(graphite) + ½O₂(g) → CO(g). Step 2: Use Hess's law: take equation 1 as written and reverse equation 2 (CO₂ → CO + ½O₂, ΔH = +283.0 kJ). Step 3: Adding them: ΔfH(CO) = −393.5 + 283.0 = −110.5 kJ mol⁻¹.",
+    "difficulty": "hard",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The conjugate base of HSO₄⁻ is:",
+    "options": [
+      "A) H₂SO₄",
+      "B) SO₄²⁻",
+      "C) HSO₃⁻",
+      "D) SO₃²⁻"
+    ],
+    "correctAnswer": "B",
+    "solution": "A conjugate base is formed when an acid loses one proton (H⁺). HSO₄⁻ − H⁺ → SO₄²⁻. (H₂SO₄ is its conjugate acid.)",
+    "difficulty": "easy",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The pH of a 0.01 M NaOH solution at 298 K is:",
+    "options": [
+      "A) 2",
+      "B) 10",
+      "C) 11",
+      "D) 12"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: NaOH is a strong base, so [OH⁻] = 0.01 = 10⁻² M. Step 2: pOH = −log(10⁻²) = 2. Step 3: pH = 14 − pOH = 14 − 2 = 12.",
+    "difficulty": "easy",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For the equilibrium N₂(g) + 3H₂(g) ⇌ 2NH₃(g), the relation between K_p and K_c is:",
+    "options": [
+      "A) K_p = K_c(RT)⁻²",
+      "B) K_p = K_c(RT)²",
+      "C) K_p = K_c",
+      "D) K_p = K_c(RT)⁻¹"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: K_p = K_c(RT)^Δn, where Δn = moles of gaseous products − moles of gaseous reactants. Step 2: Δn = 2 − 4 = −2. Step 3: K_p = K_c(RT)⁻².",
+    "difficulty": "medium",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The solubility product of a sparingly soluble salt AB₂ (which dissociates as AB₂ ⇌ A²⁺ + 2B⁻) is 4.0 × 10⁻¹². Its molar solubility is:",
+    "options": [
+      "A) 1.0 × 10⁻⁶ mol L⁻¹",
+      "B) 2.0 × 10⁻⁶ mol L⁻¹",
+      "C) 1.0 × 10⁻⁴ mol L⁻¹",
+      "D) 1.0 × 10⁻³ mol L⁻¹"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: If solubility is s, then [A²⁺] = s and [B⁻] = 2s. Step 2: K_sp = s(2s)² = 4s³ = 4.0 × 10⁻¹². Step 3: s³ = 1.0 × 10⁻¹², so s = 1.0 × 10⁻⁴ mol L⁻¹.",
+    "difficulty": "hard",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The oxidation number of sulfur in H₂SO₄ is:",
+    "options": [
+      "A) +4",
+      "B) −2",
+      "C) +6",
+      "D) +2"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Let the oxidation number of S be x. H = +1, O = −2. Step 2: 2(+1) + x + 4(−2) = 0 → 2 + x − 8 = 0. Step 3: x = +6.",
+    "difficulty": "easy",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In the reaction Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O, chlorine undergoes:",
+    "options": [
+      "A) Disproportionation",
+      "B) Only oxidation",
+      "C) Only reduction",
+      "D) Neither oxidation nor reduction"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Oxidation number of Cl in Cl₂ = 0, in Cl⁻ = −1, in ClO⁻ = +1. Step 2: Some chlorine is reduced (0 → −1) and some is oxidised (0 → +1). Step 3: When the same element is both oxidised and reduced, the reaction is a disproportionation.",
+    "difficulty": "medium",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In acidic medium, MnO₄⁻ oxidises Fe²⁺ to Fe³⁺ and is itself reduced to Mn²⁺. The number of moles of Fe²⁺ oxidised by one mole of MnO₄⁻ is:",
+    "options": [
+      "A) 2",
+      "B) 3",
+      "C) 4",
+      "D) 5"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Mn changes from +7 (in MnO₄⁻) to +2, gaining 5 electrons per MnO₄⁻. Step 2: Each Fe²⁺ → Fe³⁺ loses 1 electron. Step 3: Electrons must balance, so 1 MnO₄⁻ oxidises 5 Fe²⁺. Balanced: MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O.",
+    "difficulty": "medium",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "CrO₅ has a 'butterfly' structure containing one Cr=O bond and two peroxide (–O–O–) linkages. The oxidation state of chromium in CrO₅ is:",
+    "options": [
+      "A) +10",
+      "B) +6",
+      "C) +5",
+      "D) +8"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Of the 5 oxygen atoms, 1 is an oxide oxygen (−2) and 4 are peroxide oxygens (−1 each). Step 2: x + (−2) + 4(−1) = 0. Step 3: x = +6. (Assuming all O = −2 would wrongly give +10, which is impossible for Cr.)",
+    "difficulty": "hard",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The IUPAC name of CH₃CH₂CH₂CHO is:",
+    "options": [
+      "A) Propanal",
+      "B) Butan-1-one",
+      "C) Butanoic acid",
+      "D) Butanal"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: The chain has 4 carbon atoms including the –CHO carbon → 'butan'. Step 2: The –CHO group is an aldehyde → suffix '-al'. Step 3: Name = butanal (the CHO carbon is C1, so no locant is needed).",
+    "difficulty": "easy",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following carbocations is the most stable?",
+    "options": [
+      "A) CH₃⁺",
+      "B) (CH₃)₃C⁺",
+      "C) CH₃CH₂⁺",
+      "D) (CH₃)₂CH⁺"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Alkyl groups stabilise a carbocation by the +I effect and by hyperconjugation. Step 2: (CH₃)₃C⁺ is tertiary with 9 α-hydrogens for hyperconjugation. Step 3: Stability order: 3° > 2° > 1° > methyl, so (CH₃)₃C⁺ is the most stable.",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The hybridisation of the three carbon atoms in CH₂=CH–C≡N (from left to right) is:",
+    "options": [
+      "A) sp², sp², sp",
+      "B) sp³, sp², sp",
+      "C) sp², sp, sp",
+      "D) sp, sp², sp²"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: C1 (CH₂=) has one double bond → 3 σ bonds → sp². Step 2: C2 (=CH–) also has one double bond → sp². Step 3: C3 (–C≡N) has a triple bond → 2 σ bonds → sp.",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In Kjeldahl's method, the ammonia evolved from 0.50 g of an organic compound exactly neutralised 10 mL of 1 M H₂SO₄. The percentage of nitrogen in the compound is: (N = 14)",
+    "options": [
+      "A) 28%",
+      "B) 14%",
+      "C) 56%",
+      "D) 42%"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Moles of H₂SO₄ = 1 × 10/1000 = 0.010 mol. Step 2: 2NH₃ + H₂SO₄ → (NH₄)₂SO₄, so moles NH₃ = 2 × 0.010 = 0.020 mol = moles of N. Step 3: Mass of N = 0.020 × 14 = 0.28 g. Step 4: %N = (0.28/0.50) × 100 = 56%.",
+    "difficulty": "hard",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The general formula of open-chain alkynes is:",
+    "options": [
+      "A) CₙH₂ₙ₋₂",
+      "B) CₙH₂ₙ",
+      "C) CₙH₂ₙ₊₂",
+      "D) CₙHₙ"
+    ],
+    "correctAnswer": "A",
+    "solution": "Alkanes are CₙH₂ₙ₊₂. Each triple bond (two π bonds) removes 4 hydrogen atoms, so an alkyne with one triple bond is CₙH₂ₙ₋₂ (e.g. ethyne, C₂H₂).",
+    "difficulty": "easy",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Propene reacts with HBr in the presence of benzoyl peroxide. The major product is:",
+    "options": [
+      "A) 2-Bromopropane",
+      "B) 1,2-Dibromopropane",
+      "C) 1-Bromopropane",
+      "D) Propan-2-ol"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: In the presence of a peroxide, HBr adds by a free-radical mechanism (peroxide or Kharasch effect). Step 2: Br• adds to the terminal CH₂ to give the more stable secondary radical CH₃ĊHCH₂Br. Step 3: This radical takes H from HBr → CH₃CH₂CH₂Br (1-bromopropane), the anti-Markovnikov product.",
+    "difficulty": "medium",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following species is aromatic?",
+    "options": [
+      "A) Cyclooctatetraene",
+      "B) Cyclopentadienyl anion",
+      "C) Cyclobutadiene",
+      "D) Cyclohexene"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Hückel's rule: a cyclic, planar, fully conjugated system with (4n + 2) π electrons is aromatic. Step 2: The cyclopentadienyl anion is planar and conjugated with 6 π electrons (n = 1), so it is aromatic. Step 3: Cyclobutadiene has 4 π electrons (antiaromatic), cyclooctatetraene is tub-shaped (non-aromatic) and cyclohexene is not fully conjugated.",
+    "difficulty": "medium",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "An alkene on ozonolysis (O₃ followed by Zn/H₂O) gives propanone (CH₃COCH₃) as the only product. The alkene is:",
+    "options": [
+      "A) But-2-ene",
+      "B) 2-Methylpropene",
+      "C) 2-Methylbut-2-ene",
+      "D) 2,3-Dimethylbut-2-ene"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Ozonolysis cuts the C=C bond and converts each carbon into C=O. Step 2: If only propanone (two molecules) forms, each alkene carbon carries two CH₃ groups: (CH₃)₂C=C(CH₃)₂. Step 3: This is 2,3-dimethylbut-2-ene. (But-2-ene gives ethanal; 2-methylpropene gives propanone + methanal; 2-methylbut-2-ene gives propanone + ethanal.)",
+    "difficulty": "hard",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The depletion of the ozone layer in the stratosphere is mainly caused by:",
+    "options": [
+      "A) Carbon dioxide",
+      "B) Chlorofluorocarbons (CFCs)",
+      "C) Nitrogen",
+      "D) Sulfur dioxide"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: CFCs released into the air reach the stratosphere. Step 2: UV radiation breaks them to give chlorine free radicals (Cl•). Step 3: Cl• + O₃ → ClO• + O₂, and the chain continues, destroying many ozone molecules per Cl atom.",
+    "difficulty": "easy",
+    "chapterName": "Environmental Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which statement about photochemical smog is correct?",
+    "options": [
+      "A) It is reducing in nature and forms in cool, humid climate",
+      "B) It is a mixture of smoke, fog and SO₂",
+      "C) It forms only at night",
+      "D) It is oxidising in nature and forms in warm, dry, sunny climate"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Photochemical smog forms when sunlight acts on nitrogen oxides and hydrocarbons from vehicle exhaust. Step 2: Its main components (O₃, NO₂, PAN, formaldehyde, acrolein) are oxidising agents. Step 3: So it is oxidising and appears in warm, dry, sunny weather. The smoke + fog + SO₂ mixture is classical (reducing) smog.",
+    "difficulty": "medium",
+    "chapterName": "Environmental Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which air pollutant combines with haemoglobin much more strongly than oxygen does, forming carboxyhaemoglobin?",
+    "options": [
+      "A) CO₂",
+      "B) NO₂",
+      "C) CO",
+      "D) SO₂"
+    ],
+    "correctAnswer": "C",
+    "solution": "Carbon monoxide (CO) binds to the iron of haemoglobin far more strongly than O₂, forming carboxyhaemoglobin. This lowers the blood's ability to carry oxygen, causing headache, dizziness and, at high levels, death.",
+    "difficulty": "easy",
+    "chapterName": "Environmental Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Clean, unpolluted water is expected to have a biochemical oxygen demand (BOD) of:",
+    "options": [
+      "A) Less than 5 ppm",
+      "B) About 17 ppm",
+      "C) More than 50 ppm",
+      "D) Exactly 100 ppm"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: BOD is the amount of oxygen needed by bacteria to break down the organic matter in a fixed volume of water. Step 2: Clean water has little organic matter, so its BOD is less than 5 ppm. Step 3: Highly polluted water can have BOD of 17 ppm or more.",
+    "difficulty": "medium",
+    "chapterName": "Environmental Chemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is NOT a colligative property?",
+    "options": [
+      "A) Osmotic pressure",
+      "B) Elevation in boiling point",
+      "C) Optical activity",
+      "D) Relative lowering of vapour pressure"
+    ],
+    "correctAnswer": "C",
+    "solution": "Colligative properties depend only on the number of solute particles, not on their nature. Osmotic pressure, boiling-point elevation and relative lowering of vapour pressure are colligative. Optical activity depends on the structure (chirality) of the substance, so it is not colligative.",
+    "difficulty": "easy",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The van't Hoff factor (i) for K₄[Fe(CN)₆], assuming complete dissociation in water, is:",
+    "options": [
+      "A) 5",
+      "B) 4",
+      "C) 10",
+      "D) 2"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: K₄[Fe(CN)₆] → 4K⁺ + [Fe(CN)₆]⁴⁻. Step 2: The complex ion stays intact. Step 3: Particles per formula unit = 4 + 1 = 5, so i = 5.",
+    "difficulty": "medium",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "1.8 g of glucose (molar mass 180 g mol⁻¹) is dissolved in 100 g of water. The depression in freezing point is: (K_f of water = 1.86 K kg mol⁻¹)",
+    "options": [
+      "A) 1.86 K",
+      "B) 0.0186 K",
+      "C) 0.93 K",
+      "D) 0.186 K"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Moles of glucose = 1.8/180 = 0.01 mol. Step 2: Molality = 0.01/0.100 kg = 0.1 mol kg⁻¹. Step 3: ΔT_f = K_f × m = 1.86 × 0.1 = 0.186 K (glucose does not dissociate, i = 1).",
+    "difficulty": "medium",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Liquids A and B form an ideal solution. At a certain temperature, p°_A = 450 mm Hg and p°_B = 700 mm Hg. For a solution with mole fraction of A = 0.4, the mole fraction of B in the vapour phase is:",
+    "options": [
+      "A) 0.6",
+      "B) 0.7",
+      "C) 0.4",
+      "D) 0.3"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: x_A = 0.4, x_B = 0.6. By Raoult's law, p_A = 0.4 × 450 = 180 mm and p_B = 0.6 × 700 = 420 mm. Step 2: Total pressure = 180 + 420 = 600 mm. Step 3: By Dalton's law, y_B = p_B/p_total = 420/600 = 0.7. (The vapour is richer in the more volatile liquid B.)",
+    "difficulty": "hard",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In a galvanic (electrochemical) cell, oxidation takes place at the:",
+    "options": [
+      "A) Cathode",
+      "B) Salt bridge",
+      "C) Both electrodes equally",
+      "D) Anode"
+    ],
+    "correctAnswer": "D",
+    "solution": "By definition, the electrode at which oxidation (loss of electrons) occurs is the anode. In a galvanic cell the anode is the negative electrode, and reduction occurs at the cathode.",
+    "difficulty": "easy",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V, the standard EMF of the cell Zn | Zn²⁺ || Cu²⁺ | Cu is:",
+    "options": [
+      "A) 0.42 V",
+      "B) 1.10 V",
+      "C) −1.10 V",
+      "D) 0.34 V"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: E°cell = E°cathode − E°anode. Step 2: Cathode (right) = Cu²⁺/Cu, anode (left) = Zn²⁺/Zn. Step 3: E°cell = 0.34 − (−0.76) = 1.10 V.",
+    "difficulty": "easy",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The quantity of electricity needed to reduce 1 mol of MnO₄⁻ to Mn²⁺ is:",
+    "options": [
+      "A) 5 F",
+      "B) 3 F",
+      "C) 2 F",
+      "D) 7 F"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Oxidation state of Mn changes from +7 (MnO₄⁻) to +2 (Mn²⁺). Step 2: Electrons gained per ion = 5: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O. Step 3: For 1 mol MnO₄⁻, 5 mol electrons = 5 F are needed.",
+    "difficulty": "medium",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For the cell Zn | Zn²⁺(0.01 M) || Cu²⁺(1.0 M) | Cu at 298 K, E°cell = 1.10 V. The cell EMF is: (take 2.303RT/F = 0.059 V)",
+    "options": [
+      "A) 1.041 V",
+      "B) 1.100 V",
+      "C) 1.159 V",
+      "D) 1.218 V"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Cell reaction: Zn + Cu²⁺ → Zn²⁺ + Cu, n = 2. Step 2: Nernst equation: E = E° − (0.059/2) log([Zn²⁺]/[Cu²⁺]) = 1.10 − 0.0295 × log(0.01/1). Step 3: log(0.01) = −2, so E = 1.10 + 0.0295 × 2 = 1.10 + 0.059 = 1.159 V.",
+    "difficulty": "hard",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The unit of the rate constant of a first-order reaction is:",
+    "options": [
+      "A) mol L⁻¹ s⁻¹",
+      "B) s⁻¹",
+      "C) L mol⁻¹ s⁻¹",
+      "D) L² mol⁻² s⁻¹"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Unit of k = (mol L⁻¹)¹⁻ⁿ s⁻¹ for a reaction of order n. Step 2: For n = 1, (mol L⁻¹)⁰ = 1. Step 3: So the unit is s⁻¹ (time⁻¹).",
+    "difficulty": "easy",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The rate constant of a first-order reaction is 0.0693 min⁻¹. Its half-life is:",
+    "options": [
+      "A) 1 min",
+      "B) 0.1 min",
+      "C) 10 min",
+      "D) 100 min"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: For a first-order reaction, t½ = 0.693/k. Step 2: t½ = 0.693/0.0693 min⁻¹ = 10 min.",
+    "difficulty": "easy",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For a reaction with rate law Rate = k[A]²[B], the concentration of A is doubled and that of B is halved. The rate becomes:",
+    "options": [
+      "A) Unchanged",
+      "B) Half",
+      "C) Four times",
+      "D) Double"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: New rate = k(2[A])²([B]/2) = k × 4[A]² × [B]/2. Step 2: = 2k[A]²[B]. Step 3: The rate doubles.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "For a first-order reaction, the time required for 99.9% completion is approximately how many times its half-life?",
+    "options": [
+      "A) About 10 times",
+      "B) About 3 times",
+      "C) About 100 times",
+      "D) About 2 times"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: t = (2.303/k) log([A]₀/[A]). For 99.9% completion, [A] = 0.001[A]₀, so log(1000) = 3 and t₉₉.₉ = 6.909/k. Step 2: t½ = 0.693/k. Step 3: Ratio = 6.909/0.693 ≈ 9.97 ≈ 10.",
+    "difficulty": "hard",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The ground-state electronic configuration of chromium (Z = 24) is:",
+    "options": [
+      "A) [Ar] 3d⁴ 4s²",
+      "B) [Ar] 3d⁶",
+      "C) [Ar] 3d⁵ 4s¹",
+      "D) [Ar] 3d³ 4s² 4p¹"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: The expected filling would be [Ar] 3d⁴ 4s². Step 2: 3d and 4s are close in energy, and a half-filled 3d⁵ set has extra stability (exchange energy). Step 3: So one 4s electron moves to 3d, giving [Ar] 3d⁵ 4s¹.",
+    "difficulty": "easy",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The spin-only magnetic moment of Fe³⁺ (Z of Fe = 26) is:",
+    "options": [
+      "A) 4.90 BM",
+      "B) 3.87 BM",
+      "C) 1.73 BM",
+      "D) 5.92 BM"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Fe = [Ar] 3d⁶ 4s². Fe³⁺ loses the two 4s electrons and one 3d electron → 3d⁵. Step 2: 3d⁵ has n = 5 unpaired electrons. Step 3: μ = √[n(n + 2)] = √35 ≈ 5.92 BM.",
+    "difficulty": "medium",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is a consequence of the lanthanoid contraction?",
+    "options": [
+      "A) Zr and Hf have almost identical atomic radii",
+      "B) Lanthanoids are all radioactive",
+      "C) The radii of Ln³⁺ ions increase from La to Lu",
+      "D) Lanthanoids show only the +2 oxidation state"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Across the lanthanoid series, 4f electrons shield the nucleus poorly, so the size steadily decreases (lanthanoid contraction). Step 2: This cancels the size increase expected from period 5 to period 6. Step 3: Hence Zr (160 pm) and Hf (159 pm) have nearly the same radii and very similar chemistry. The other statements are false (radii decrease; the common state is +3; only Pm is radioactive).",
+    "difficulty": "medium",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "In acidic medium, the number of moles of Fe²⁺ ions oxidised to Fe³⁺ by one mole of Cr₂O₇²⁻ is:",
+    "options": [
+      "A) 3",
+      "B) 6",
+      "C) 5",
+      "D) 2"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Each Cr goes from +6 to +3, gaining 3 electrons; two Cr atoms gain 6 electrons per Cr₂O₇²⁻. Step 2: Each Fe²⁺ → Fe³⁺ gives 1 electron. Step 3: So 1 mol Cr₂O₇²⁻ oxidises 6 mol Fe²⁺: Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O.",
+    "difficulty": "medium",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The coordination number of cobalt in [Co(en)₃]³⁺ (en = ethane-1,2-diamine) is:",
+    "options": [
+      "A) 6",
+      "B) 3",
+      "C) 4",
+      "D) 9"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Ethane-1,2-diamine (en) is a bidentate ligand; it binds through both N atoms. Step 2: Three en ligands give 3 × 2 = 6 donor atoms. Step 3: Coordination number = 6.",
+    "difficulty": "easy",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The IUPAC name of [Co(NH₃)₄Cl₂]Cl is:",
+    "options": [
+      "A) Tetraamminedichloridocobalt(II) chloride",
+      "B) Dichloridotetraamminecobalt(III) chloride",
+      "C) Tetraamminedichloridocobaltate(III) chloride",
+      "D) Tetraamminedichloridocobalt(III) chloride"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: Oxidation state of Co: x + 4(0) + 2(−1) = +1 → x = +3. Step 2: Ligands are named alphabetically: ammine (a) before chlorido (c) → tetraamminedichlorido. Step 3: The complex is a cation, so the metal name stays 'cobalt' (no '-ate'). Name: tetraamminedichloridocobalt(III) chloride.",
+    "difficulty": "medium",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The number of geometrical isomers of the square planar complex [Pt(NH₃)₂Cl₂] is:",
+    "options": [
+      "A) 1",
+      "B) 2",
+      "C) 3",
+      "D) 4"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: A square planar MA₂B₂ complex can have the two identical ligands next to each other (cis, 90°) or opposite each other (trans, 180°). Step 2: So there are 2 geometrical isomers. (The cis isomer is the anticancer drug cisplatin.)",
+    "difficulty": "medium",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The hybridisation and magnetic behaviour of [Ni(CN)₄]²⁻ are:",
+    "options": [
+      "A) sp³, paramagnetic",
+      "B) sp³, diamagnetic",
+      "C) dsp², diamagnetic",
+      "D) dsp², paramagnetic"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: Ni²⁺ is 3d⁸. Step 2: CN⁻ is a strong-field ligand, so the two unpaired 3d electrons pair up, leaving one 3d orbital empty. Step 3: One 3d, one 4s and two 4p orbitals mix → dsp² (square planar). Step 4: All electrons are paired, so the complex is diamagnetic.",
+    "difficulty": "hard",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Two molecules of an alkyl halide react with sodium in dry ether to give a higher alkane. This reaction is called the:",
+    "options": [
+      "A) Sandmeyer reaction",
+      "B) Finkelstein reaction",
+      "C) Swarts reaction",
+      "D) Wurtz reaction"
+    ],
+    "correctAnswer": "D",
+    "solution": "2R–X + 2Na → R–R + 2NaX (dry ether) is the Wurtz reaction. Sandmeyer converts diazonium salts to aryl halides, Finkelstein exchanges halide (e.g. R–Cl → R–I with NaI in acetone), and Swarts makes alkyl fluorides using metal fluorides.",
+    "difficulty": "easy",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following reacts fastest by the SN2 mechanism?",
+    "options": [
+      "A) (CH₃)₃CBr",
+      "B) (CH₃)₂CHBr",
+      "C) CH₃Br",
+      "D) CH₃CH₂Br"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: In SN2 the nucleophile attacks from the back side in a single step. Step 2: Bulky groups around the carbon block this attack (steric hindrance). Step 3: Reactivity order: CH₃Br > 1° > 2° > 3°, so CH₃Br is the fastest.",
+    "difficulty": "medium",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "2-Bromobutane is heated with alcoholic KOH. The major product is:",
+    "options": [
+      "A) But-1-ene",
+      "B) But-2-ene",
+      "C) Butan-2-ol",
+      "D) Butane"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Alcoholic KOH causes dehydrohalogenation (β-elimination). Step 2: H can be removed from C1 or C3. Step 3: By Saytzeff's (Zaitsev's) rule, the more substituted alkene is the major product: CH₃CH=CHCH₃ (but-2-ene).",
+    "difficulty": "medium",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "An optically active tertiary halide such as 3-bromo-3-methylhexane is hydrolysed by the SN1 mechanism. The product obtained is largely:",
+    "options": [
+      "A) A racemic (nearly optically inactive) mixture",
+      "B) Only the isomer with retained configuration",
+      "C) Only the isomer with inverted configuration",
+      "D) An optically inactive meso compound"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: In SN1 the C–Br bond breaks first, forming a planar (sp²) carbocation. Step 2: The nucleophile (H₂O/OH⁻) can attack this flat ion from either face with almost equal chance. Step 3: Both enantiomers of the alcohol form in nearly equal amounts, so the product is racemised. (A meso compound needs two stereocentres, which this product lacks.)",
+    "difficulty": "hard",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which alcohol gives turbidity immediately with Lucas reagent (conc. HCl + anhydrous ZnCl₂) at room temperature?",
+    "options": [
+      "A) 2-Methylpropan-2-ol",
+      "B) Butan-1-ol",
+      "C) Butan-2-ol",
+      "D) Methanol"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Lucas reagent converts alcohols to alkyl chlorides, which are insoluble and cause turbidity. Step 2: The reaction goes through a carbocation, so tertiary alcohols react fastest. Step 3: 2-Methylpropan-2-ol (tertiary) gives turbidity at once; secondary alcohols take about 5 minutes; primary alcohols do not react at room temperature.",
+    "difficulty": "easy",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is the most acidic?",
+    "options": [
+      "A) Phenol",
+      "B) 4-Nitrophenol",
+      "C) 4-Methylphenol",
+      "D) Ethanol"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Acidity depends on how well the anion formed is stabilised. Step 2: In 4-nitrophenoxide, the –NO₂ group (−R and −I effects) spreads the negative charge further by resonance, making it the most stable anion. Step 3: –CH₃ (+I) destabilises the phenoxide, and ethoxide has no resonance. Order: 4-nitrophenol > phenol > 4-methylphenol > ethanol.",
+    "difficulty": "medium",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Phenol is treated with chloroform and aqueous NaOH, and the product is then acidified. The main product is:",
+    "options": [
+      "A) Salicylic acid",
+      "B) Benzaldehyde",
+      "C) 4-Hydroxybenzoic acid",
+      "D) 2-Hydroxybenzaldehyde"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: This is the Reimer–Tiemann reaction. Step 2: CHCl₃ + OH⁻ gives dichlorocarbene (:CCl₂), which attacks the ortho position of the phenoxide ion. Step 3: The –CHCl₂ group is hydrolysed to –CHO, and acidification gives 2-hydroxybenzaldehyde (salicylaldehyde). (With CCl₄ instead, salicylic acid would form.)",
+    "difficulty": "medium",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Methoxybenzene (anisole) is heated with concentrated HI. The products are:",
+    "options": [
+      "A) Iodobenzene and methanol",
+      "B) Iodobenzene and iodomethane",
+      "C) Phenol and iodomethane",
+      "D) Benzene and methanol"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: HI protonates the ether oxygen. Step 2: I⁻ attacks the methyl carbon (SN2), because the O–C(aryl) bond has partial double-bond character and an sp² carbon resists attack. Step 3: The products are C₆H₅OH (phenol) and CH₃I (iodomethane). Phenol does not react further to give iodobenzene.",
+    "difficulty": "hard",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following gives a silver mirror with Tollens' reagent?",
+    "options": [
+      "A) Propanone",
+      "B) Ethanal",
+      "C) Ethanoic acid",
+      "D) Ethoxyethane"
+    ],
+    "correctAnswer": "B",
+    "solution": "Tollens' reagent (ammoniacal silver nitrate) is a mild oxidant that oxidises aldehydes to carboxylate ions, reducing Ag⁺ to metallic silver (the mirror). Ethanal (CH₃CHO) is an aldehyde; propanone, ethanoic acid and ethoxyethane are not oxidised by it.",
+    "difficulty": "easy",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following undergoes the Cannizzaro reaction with concentrated NaOH?",
+    "options": [
+      "A) Ethanal",
+      "B) Propanal",
+      "C) Propanone",
+      "D) Benzaldehyde"
+    ],
+    "correctAnswer": "D",
+    "solution": "Step 1: The Cannizzaro reaction is a self oxidation-reduction shown by aldehydes that have no α-hydrogen. Step 2: Benzaldehyde (C₆H₅CHO) has no α-H, so it gives benzyl alcohol + sodium benzoate. Step 3: Ethanal and propanal have α-H and undergo aldol condensation instead; propanone is a ketone.",
+    "difficulty": "medium",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following acids is the strongest?",
+    "options": [
+      "A) Cl₃CCOOH",
+      "B) ClCH₂COOH",
+      "C) CH₃COOH",
+      "D) Cl₂CHCOOH"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: Chlorine is electron-withdrawing (−I effect) and stabilises the carboxylate anion. Step 2: More Cl atoms on the α-carbon give greater stabilisation. Step 3: Order: Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH, so trichloroethanoic acid is the strongest.",
+    "difficulty": "medium",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following does NOT give the iodoform test (yellow precipitate with I₂ and NaOH)?",
+    "options": [
+      "A) Ethanol",
+      "B) Propan-2-ol",
+      "C) Pentan-3-one",
+      "D) Acetophenone"
+    ],
+    "correctAnswer": "C",
+    "solution": "Step 1: The iodoform test is given by compounds with a CH₃CO– group or a CH₃CH(OH)– group (which is oxidised to CH₃CO– by the reagent). Step 2: Ethanol (CH₃CH₂OH), propan-2-ol (CH₃CH(OH)CH₃) and acetophenone (C₆H₅COCH₃) all qualify. Step 3: Pentan-3-one (CH₃CH₂COCH₂CH₃) has ethyl groups on both sides of C=O and no CH₃CO– group, so it gives no iodoform.",
+    "difficulty": "hard",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The carbylamine test (foul-smelling isocyanide on heating with CHCl₃ and alcoholic KOH) is given by:",
+    "options": [
+      "A) Secondary amines",
+      "B) Tertiary amines",
+      "C) Quaternary ammonium salts",
+      "D) Primary amines"
+    ],
+    "correctAnswer": "D",
+    "solution": "R–NH₂ + CHCl₃ + 3KOH → R–NC + 3KCl + 3H₂O. The reaction needs the two hydrogen atoms on nitrogen, so only primary amines (aliphatic and aromatic) give the test.",
+    "difficulty": "easy",
+    "chapterName": "Amines"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is the strongest base in aqueous solution?",
+    "options": [
+      "A) (CH₃)₂NH",
+      "B) (CH₃)₃N",
+      "C) CH₃NH₂",
+      "D) NH₃"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: In water, basicity depends on +I effect, solvation (H-bonding) of the ammonium ion, and steric hindrance together. Step 2: For methylamines the balance gives (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃. Step 3: (CH₃)₃N has the strongest +I effect but its cation is poorly solvated, so dimethylamine is the strongest base.",
+    "difficulty": "medium",
+    "chapterName": "Amines"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Hinsberg's reagent, used to distinguish primary, secondary and tertiary amines, is:",
+    "options": [
+      "A) Benzoyl chloride",
+      "B) 4-Methylaniline",
+      "C) Benzenesulfonyl chloride",
+      "D) Ethanoic anhydride"
+    ],
+    "correctAnswer": "C",
+    "solution": "Hinsberg's reagent is benzenesulfonyl chloride (C₆H₅SO₂Cl). Primary amines give a sulfonamide soluble in alkali, secondary amines give a sulfonamide insoluble in alkali, and tertiary amines do not react.",
+    "difficulty": "medium",
+    "chapterName": "Amines"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is the weakest base?",
+    "options": [
+      "A) CH₃NH₂",
+      "B) 4-Nitroaniline",
+      "C) C₆H₅NH₂",
+      "D) (CH₃)₂NH"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: Aliphatic amines are stronger bases than aniline because the N lone pair in aniline is delocalised into the ring. Step 2: In 4-nitroaniline, the –NO₂ group (−R, −I) pulls the lone pair even further into the ring. Step 3: So the lone pair is least available: 4-nitroaniline is the weakest base.",
+    "difficulty": "hard",
+    "chapterName": "Amines"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "On hydrolysis, sucrose gives:",
+    "options": [
+      "A) Two molecules of glucose",
+      "B) Glucose and galactose",
+      "C) Glucose and fructose",
+      "D) Only fructose"
+    ],
+    "correctAnswer": "C",
+    "solution": "Sucrose is a disaccharide of α-D-glucose and β-D-fructose. C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose). (Lactose gives glucose + galactose; maltose gives two glucose.)",
+    "difficulty": "easy",
+    "chapterName": "Biomolecules"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which of the following is a reducing sugar?",
+    "options": [
+      "A) Sucrose",
+      "B) Maltose",
+      "C) Starch",
+      "D) Cellulose"
+    ],
+    "correctAnswer": "B",
+    "solution": "Step 1: A reducing sugar has a free (hemiacetal) aldehyde or ketone group that can reduce Fehling's or Tollens' reagent. Step 2: In maltose, C1 of the second glucose unit is free, so it is reducing. Step 3: In sucrose, the reducing groups of both units are used in the glycosidic bond; starch and cellulose are polysaccharides treated as non-reducing.",
+    "difficulty": "medium",
+    "chapterName": "Biomolecules"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "Which nitrogenous base is present in RNA but not in DNA?",
+    "options": [
+      "A) Thymine",
+      "B) Adenine",
+      "C) Cytosine",
+      "D) Uracil"
+    ],
+    "correctAnswer": "D",
+    "solution": "DNA contains adenine, guanine, cytosine and thymine. RNA contains adenine, guanine, cytosine and uracil. So uracil is found in RNA in place of thymine.",
+    "difficulty": "easy",
+    "chapterName": "Biomolecules"
+  },
+  {
+    "kind": "mcq",
+    "questionText": "The α-helix (secondary structure) of a protein is mainly stabilised by:",
+    "options": [
+      "A) Hydrogen bonds between C=O and N–H groups of the same chain",
+      "B) Disulfide bridges only",
+      "C) Glycosidic linkages",
+      "D) Ionic bonds between phosphate groups"
+    ],
+    "correctAnswer": "A",
+    "solution": "Step 1: In an α-helix, the polypeptide chain coils into a right-handed spiral. Step 2: The C=O of one peptide unit forms a hydrogen bond with the N–H of the amino acid four residues further along the same chain. Step 3: These intramolecular H-bonds hold the helix. Glycosidic links occur in carbohydrates and phosphate groups in nucleic acids.",
+    "difficulty": "hard",
+    "chapterName": "Biomolecules"
+  },
+  {
+    "kind": "short",
+    "questionText": "50 g of calcium carbonate is heated strongly until it decomposes completely: CaCO₃ → CaO + CO₂. Calculate (a) the mass of CaO formed and (b) the volume of CO₂ released at STP. (Ca = 40, C = 12, O = 16; molar volume at STP = 22.4 L) [2 marks]",
+    "correctAnswer": "(a) Molar mass CaCO₃ = 100 g/mol; moles = 50/100 = 0.5 mol; CaO formed = 0.5 mol × 56 g/mol = 28 g [1 mark]. (b) CO₂ formed = 0.5 mol; volume = 0.5 × 22.4 = 11.2 L at STP [1 mark].",
+    "solution": "Step 1: Molar mass CaCO₃ = 40 + 12 + 3(16) = 100 g/mol, so 50 g = 0.5 mol. Step 2: The equation is 1 : 1 : 1, so 0.5 mol CaO and 0.5 mol CO₂ form. Step 3: Mass of CaO = 0.5 × (40 + 16) = 28 g. Step 4: Volume of CO₂ = 0.5 × 22.4 L = 11.2 L.",
+    "difficulty": "easy",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "short",
+    "questionText": "Define molarity and molality. Which of the two is preferred for expressing concentration in experiments over a range of temperatures, and why? [2 marks]",
+    "correctAnswer": "Molarity (M) = moles of solute per litre of solution; molality (m) = moles of solute per kilogram of solvent [1 mark]. Molality is preferred because it depends only on masses, which do not change with temperature, whereas molarity uses volume, which changes with temperature [1 mark].",
+    "solution": "Step 1: Molarity = n(solute)/V(solution in L), unit mol L⁻¹. Step 2: Molality = n(solute)/mass of solvent (kg), unit mol kg⁻¹. Step 3: Volume expands or contracts as temperature changes, so molarity changes with temperature. Mass does not change, so molality is temperature independent.",
+    "difficulty": "easy",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "short",
+    "questionText": "Calculate the energy of one photon of light of wavelength 300 nm. (h = 6.626 × 10⁻³⁴ J s, c = 3.0 × 10⁸ m s⁻¹) [2 marks]",
+    "correctAnswer": "E = hc/λ with λ = 300 nm = 3.0 × 10⁻⁷ m [1 mark]. E = (6.626 × 10⁻³⁴ × 3.0 × 10⁸)/(3.0 × 10⁻⁷) = 6.626 × 10⁻¹⁹ J [1 mark].",
+    "solution": "Step 1: Convert wavelength: 300 nm = 300 × 10⁻⁹ m = 3.0 × 10⁻⁷ m. Step 2: E = hc/λ. Step 3: hc = 6.626 × 10⁻³⁴ × 3.0 × 10⁸ = 1.988 × 10⁻²⁵ J m. Step 4: E = 1.988 × 10⁻²⁵/3.0 × 10⁻⁷ = 6.626 × 10⁻¹⁹ J.",
+    "difficulty": "medium",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "short",
+    "questionText": "State (a) Pauli's exclusion principle and (b) Hund's rule of maximum multiplicity. Use Hund's rule to show how the 2p electrons of nitrogen (Z = 7) are arranged. [3 marks]",
+    "correctAnswer": "(a) No two electrons in an atom can have the same set of all four quantum numbers; an orbital holds at most 2 electrons with opposite spins [1 mark]. (b) Electrons pair up in orbitals of the same subshell only after each orbital has one electron (with parallel spins) [1 mark]. (c) N: 1s² 2s² 2p³ — the three 2p electrons occupy 2pₓ¹ 2p_y¹ 2p_z¹, one in each orbital with parallel spins, giving 3 unpaired electrons [1 mark].",
+    "solution": "Step 1: Pauli: each electron has a unique set (n, l, mₗ, mₛ); since mₛ has only two values, an orbital holds 2 electrons with opposite spins. Step 2: Hund: in degenerate orbitals, electrons first enter singly with parallel spin, then pair. Step 3: Nitrogen has 7 electrons: 1s² 2s² 2p³, so the three p electrons go into separate p orbitals, all with the same spin.",
+    "difficulty": "easy",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "short",
+    "questionText": "The first ionisation enthalpy of nitrogen (1402 kJ mol⁻¹) is higher than that of oxygen (1314 kJ mol⁻¹), although oxygen lies to its right in period 2. Explain. [2 marks]",
+    "correctAnswer": "Nitrogen has a half-filled 2p³ configuration (one electron in each 2p orbital), which is extra stable, so more energy is needed to remove an electron [1 mark]. In oxygen (2p⁴), one 2p orbital holds a pair of electrons; the repulsion between the paired electrons makes one of them easier to remove, so its ionisation enthalpy is lower [1 mark].",
+    "solution": "Step 1: N: 1s² 2s² 2p³ → 2pₓ¹ 2p_y¹ 2p_z¹ (half-filled, symmetrical, extra stable). Step 2: O: 1s² 2s² 2p⁴ → 2pₓ² 2p_y¹ 2p_z¹. Step 3: Removing one of the paired electrons in O relieves electron–electron repulsion and gives a half-filled O⁺ (2p³), so it needs less energy than removing an electron from N.",
+    "difficulty": "medium",
+    "chapterName": "Classification of Elements and Periodicity in Properties"
+  },
+  {
+    "kind": "short",
+    "questionText": "Using VSEPR theory, predict the shapes of SF₄ and ClF₃. State the number of bond pairs and lone pairs on the central atom in each. [3 marks]",
+    "correctAnswer": "SF₄: S has 6 valence electrons; 4 bond pairs + 1 lone pair (5 pairs, trigonal bipyramidal arrangement); shape = see-saw (distorted tetrahedron) [1.5 marks]. ClF₃: Cl has 7 valence electrons; 3 bond pairs + 2 lone pairs (5 pairs, trigonal bipyramidal arrangement, lone pairs equatorial); shape = T-shaped [1.5 marks].",
+    "solution": "Step 1: SF₄: 6 valence electrons on S, 4 used in S–F bonds, 2 left = 1 lone pair. Total 5 pairs → trigonal bipyramidal arrangement; the lone pair sits in an equatorial position → see-saw shape. Step 2: ClF₃: 7 valence electrons on Cl, 3 used in Cl–F bonds, 4 left = 2 lone pairs. Total 5 pairs; both lone pairs equatorial → T-shaped molecule.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "short",
+    "questionText": "Both CH₄ and H₂O have an sp³-hybridised central atom, but the bond angle in CH₄ is 109.5° while in H₂O it is about 104.5°. Explain. [2 marks]",
+    "correctAnswer": "In CH₄, carbon has 4 bond pairs and no lone pair, so the four pairs repel equally and give a regular tetrahedral angle of 109.5° [1 mark]. In H₂O, oxygen has 2 bond pairs and 2 lone pairs; lone pair–lone pair and lone pair–bond pair repulsions are stronger than bond pair–bond pair repulsion, so the O–H bonds are pushed closer, reducing the angle to about 104.5° [1 mark].",
+    "solution": "Step 1: Both central atoms have 4 electron pairs → sp³, tetrahedral arrangement. Step 2: Repulsion order (VSEPR): lp–lp > lp–bp > bp–bp. Step 3: H₂O has two lone pairs which squeeze the bond pairs together, so its bond angle is smaller than the ideal 109.5° of CH₄.",
+    "difficulty": "easy",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "short",
+    "questionText": "For the reaction N₂(g) + 3H₂(g) → 2NH₃(g), ΔH = −92.4 kJ at 300 K. Calculate ΔU for the reaction at this temperature. (R = 8.314 J K⁻¹ mol⁻¹) [3 marks]",
+    "correctAnswer": "ΔH = ΔU + Δn_g RT, so ΔU = ΔH − Δn_g RT [1 mark]. Δn_g = 2 − (1 + 3) = −2 [1 mark]. ΔU = −92.4 kJ − (−2)(8.314 × 10⁻³ kJ K⁻¹ mol⁻¹)(300 K) = −92.4 + 4.99 = −87.41 kJ [1 mark].",
+    "solution": "Step 1: Relation: ΔH = ΔU + Δn_g RT. Step 2: Δn_g = moles of gaseous products − reactants = 2 − 4 = −2. Step 3: Δn_g RT = −2 × 8.314 × 300 = −4988.4 J = −4.99 kJ. Step 4: ΔU = ΔH − Δn_g RT = −92.4 − (−4.99) = −87.41 kJ.",
+    "difficulty": "medium",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "short",
+    "questionText": "Calculate the degree of ionisation and the pH of a 0.1 M solution of a weak monobasic acid HA whose K_a = 1.0 × 10⁻⁵. [3 marks]",
+    "correctAnswer": "For a weak acid, K_a ≈ Cα², so α = √(K_a/C) = √(1.0 × 10⁻⁵/0.1) = 1.0 × 10⁻² (i.e. 1%) [1 mark]. [H⁺] = Cα = 0.1 × 10⁻² = 1.0 × 10⁻³ M [1 mark]. pH = −log(1.0 × 10⁻³) = 3 [1 mark].",
+    "solution": "Step 1: HA ⇌ H⁺ + A⁻; at equilibrium [H⁺] = [A⁻] = Cα and [HA] = C(1 − α) ≈ C. Step 2: K_a = Cα²/(1 − α) ≈ Cα², so α² = 10⁻⁵/0.1 = 10⁻⁴ and α = 10⁻². Step 3: [H⁺] = 0.1 × 0.01 = 10⁻³ M. Step 4: pH = 3. (α = 0.01 is small, so the approximation is valid.)",
+    "difficulty": "medium",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "short",
+    "questionText": "What is the common ion effect? Explain how the solubility of AgCl in water changes when NaCl is added. [2 marks]",
+    "correctAnswer": "Common ion effect: the suppression of the ionisation/dissociation of a weak electrolyte or sparingly soluble salt when a strong electrolyte having a common ion is added [1 mark]. AgCl(s) ⇌ Ag⁺ + Cl⁻; adding NaCl increases [Cl⁻], so by Le Chatelier's principle the equilibrium shifts left (ionic product exceeds K_sp) and AgCl precipitates, i.e. its solubility decreases [1 mark].",
+    "solution": "Step 1: Define the common ion effect. Step 2: For AgCl, K_sp = [Ag⁺][Cl⁻] is fixed at a given temperature. Step 3: NaCl supplies extra Cl⁻; to keep the product equal to K_sp, [Ag⁺] must fall, so less AgCl dissolves.",
+    "difficulty": "easy",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "short",
+    "questionText": "Balance the following equation in basic medium by the ion-electron (half-reaction) method: MnO₄⁻(aq) + I⁻(aq) → MnO₂(s) + I₂(s) [3 marks]",
+    "correctAnswer": "Oxidation half: 2I⁻ → I₂ + 2e⁻ [0.5 mark]. Reduction half (basic): MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻ [1 mark]. Multiply oxidation by 3 and reduction by 2 to equalise electrons (6e⁻) [0.5 mark]. Overall: 2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻ [1 mark].",
+    "solution": "Step 1: Oxidation: 2I⁻ → I₂ + 2e⁻. Step 2: Reduction: Mn goes from +7 to +4 (3e⁻). MnO₄⁻ + 3e⁻ → MnO₂; balance O by adding 2H₂O on the left and 4OH⁻ on the right: MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻. Step 3: LCM of 2 and 3 is 6: multiply the first by 3, the second by 2 and add. Step 4: 2MnO₄⁻ + 6I⁻ + 4H₂O → 2MnO₂ + 3I₂ + 8OH⁻. Check: Mn 2 = 2, I 6 = 6, O 12 = 12, H 8 = 8, charge −8 = −8.",
+    "difficulty": "hard",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "short",
+    "questionText": "Explain why the tert-butyl carbocation, (CH₃)₃C⁺, is more stable than the ethyl carbocation, CH₃CH₂⁺. [2 marks]",
+    "correctAnswer": "Inductive effect: the three methyl groups in (CH₃)₃C⁺ push electron density (+I) towards the positive carbon, spreading the charge; ethyl cation has only one such group [1 mark]. Hyperconjugation: (CH₃)₃C⁺ has 9 α-C–H bonds that can delocalise into the empty p orbital, while CH₃CH₂⁺ has only 3, so the tertiary cation has more hyperconjugative structures and is more stable [1 mark].",
+    "solution": "Step 1: A carbocation is stabilised by anything that spreads out its positive charge. Step 2: +I effect of alkyl groups: 3 groups in the tertiary ion versus 1 in the ethyl ion. Step 3: Hyperconjugation: count α-hydrogens — 9 in (CH₃)₃C⁺ and 3 in CH₃CH₂⁺. More α-H means more delocalisation and greater stability.",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "short",
+    "questionText": "Write the products, with names, of: (a) ozonolysis of but-2-ene (O₃ followed by Zn/H₂O); (b) hydration of propyne with dilute H₂SO₄ in the presence of HgSO₄. [2 marks]",
+    "correctAnswer": "(a) CH₃CH=CHCH₃ → 2 CH₃CHO, ethanal (two molecules) [1 mark]. (b) CH₃C≡CH + H₂O → [CH₃C(OH)=CH₂, enol] → CH₃COCH₃, propanone [1 mark].",
+    "solution": "Step 1: Ozonolysis splits the C=C bond and puts C=O on each carbon. But-2-ene is symmetrical, so both halves give CH₃CHO. Step 2: Hg²⁺-catalysed hydration of an alkyne follows Markovnikov's rule: OH goes to the internal carbon, giving the enol CH₃C(OH)=CH₂. Step 3: The enol tautomerises to the more stable keto form, propanone.",
+    "difficulty": "medium",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "short",
+    "questionText": "What is the greenhouse effect? Name any two greenhouse gases and state one consequence of an increase in their concentration. [2 marks]",
+    "correctAnswer": "The greenhouse effect is the trapping of heat (infrared radiation emitted by the Earth's surface) by certain gases in the atmosphere, which keeps the Earth warm [1 mark]. Greenhouse gases: CO₂, CH₄ (also N₂O, CFCs, O₃, water vapour); an increase causes global warming, e.g. melting of polar ice and rise in sea level [1 mark].",
+    "solution": "Step 1: Sunlight warms the Earth; the warm surface emits infrared radiation. Step 2: Gases like CO₂ and CH₄ absorb this infrared and re-radiate part of it back, trapping heat. Step 3: More of these gases means more heat is trapped (global warming), leading to melting glaciers, rising sea levels and changing weather patterns.",
+    "difficulty": "easy",
+    "chapterName": "Environmental Chemistry"
+  },
+  {
+    "kind": "short",
+    "questionText": "What are azeotropes? Give one example each of a minimum-boiling and a maximum-boiling azeotrope, and state the type of deviation from Raoult's law shown by each. [3 marks]",
+    "correctAnswer": "Azeotropes are binary liquid mixtures that boil at a constant temperature and have the same composition in the liquid and vapour phases, so they cannot be separated by fractional distillation [1 mark]. Minimum-boiling azeotrope: ethanol–water (about 95% ethanol), shows positive deviation [1 mark]. Maximum-boiling azeotrope: nitric acid–water (about 68% HNO₃), shows negative deviation [1 mark].",
+    "solution": "Step 1: Define azeotrope (constant boiling, same composition in liquid and vapour). Step 2: Positive deviation means higher vapour pressure than ideal, so the mixture boils at a minimum temperature — e.g. ethanol + water. Step 3: Negative deviation means lower vapour pressure than ideal, so the mixture boils at a maximum temperature — e.g. HNO₃ + water.",
+    "difficulty": "medium",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "short",
+    "questionText": "Calculate the osmotic pressure at 300 K of a solution made by dissolving 6.0 g of urea (molar mass 60 g mol⁻¹) in water to make 1.0 L of solution. (R = 0.0821 L atm K⁻¹ mol⁻¹) [2 marks]",
+    "correctAnswer": "Moles of urea = 6.0/60 = 0.1 mol, so C = 0.1 mol L⁻¹ [1 mark]. π = CRT = 0.1 × 0.0821 × 300 = 2.463 atm [1 mark].",
+    "solution": "Step 1: n = 6.0/60 = 0.10 mol in 1.0 L, so C = 0.10 M. Step 2: Urea does not ionise (i = 1). Step 3: π = CRT = 0.10 × 0.0821 × 300 = 2.463 atm ≈ 2.46 atm.",
+    "difficulty": "easy",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "short",
+    "questionText": "State Kohlrausch's law of independent migration of ions. Calculate Λ°m for acetic acid given λ°(H⁺) = 349.8 S cm² mol⁻¹ and λ°(CH₃COO⁻) = 40.9 S cm² mol⁻¹. [2 marks]",
+    "correctAnswer": "Kohlrausch's law: at infinite dilution, the limiting molar conductivity of an electrolyte equals the sum of the limiting molar conductivities of its cation and anion (each multiplied by its number in the formula) [1 mark]. Λ°m(CH₃COOH) = λ°(H⁺) + λ°(CH₃COO⁻) = 349.8 + 40.9 = 390.7 S cm² mol⁻¹ [1 mark].",
+    "solution": "Step 1: At infinite dilution ions move independently, so Λ°m = ν₊λ°₊ + ν₋λ°₋. Step 2: CH₃COOH → H⁺ + CH₃COO⁻ (one each). Step 3: Λ°m = 349.8 + 40.9 = 390.7 S cm² mol⁻¹. (This is how Λ°m of a weak electrolyte is found, since it cannot be extrapolated from a graph.)",
+    "difficulty": "medium",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "short",
+    "questionText": "A current of 2.0 A is passed through an aqueous CuSO₄ solution for 965 s. Calculate the mass of copper deposited at the cathode. (Cu = 63.5 g mol⁻¹, F = 96500 C mol⁻¹) [2 marks]",
+    "correctAnswer": "Q = I × t = 2.0 × 965 = 1930 C = 1930/96500 = 0.02 mol of electrons [1 mark]. Cu²⁺ + 2e⁻ → Cu, so moles Cu = 0.02/2 = 0.01 mol; mass = 0.01 × 63.5 = 0.635 g [1 mark].",
+    "solution": "Step 1: Charge passed = 2.0 A × 965 s = 1930 C. Step 2: Moles of electrons = 1930/96500 = 0.020 mol. Step 3: Each Cu²⁺ needs 2 electrons, so Cu deposited = 0.010 mol. Step 4: Mass = 0.010 × 63.5 = 0.635 g.",
+    "difficulty": "easy",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "short",
+    "questionText": "The rate constant of a first-order reaction is 2.303 × 10⁻² s⁻¹. Calculate the time required for the concentration of the reactant to fall to one-tenth of its initial value. [2 marks]",
+    "correctAnswer": "For first order: t = (2.303/k) log([A]₀/[A]) [1 mark]. t = (2.303/2.303 × 10⁻²) × log 10 = 100 × 1 = 100 s [1 mark].",
+    "solution": "Step 1: Integrated first-order equation: t = (2.303/k) log([A]₀/[A]). Step 2: [A] = [A]₀/10, so [A]₀/[A] = 10 and log 10 = 1. Step 3: t = 2.303/(2.303 × 10⁻²) = 100 s.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "short",
+    "questionText": "Give three points of difference between the order and the molecularity of a reaction. [3 marks]",
+    "correctAnswer": "(1) Order is the sum of the powers of concentration terms in the experimental rate law; molecularity is the number of reacting species colliding in an elementary step [1 mark]. (2) Order is found experimentally and can be zero or fractional; molecularity is always a whole number (1, 2 or rarely 3) and never zero [1 mark]. (3) Order applies to the overall reaction (simple or complex); molecularity is defined only for elementary reactions — for a complex reaction it applies to each step, and the slowest step decides the rate [1 mark].",
+    "solution": "Step 1: Recall definitions: order from rate law, molecularity from the mechanism. Step 2: Compare how each is obtained (experiment vs theory) and the values allowed (any value vs whole numbers only). Step 3: Compare where they apply (overall reaction vs elementary steps).",
+    "difficulty": "easy",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "short",
+    "questionText": "Explain the following: (a) Transition metals show variable oxidation states. (b) Salts of Zn²⁺ are colourless while those of Cu²⁺ are coloured. [2 marks]",
+    "correctAnswer": "(a) The (n − 1)d and ns orbitals are very close in energy, so different numbers of d and s electrons can be lost or shared, giving several oxidation states [1 mark]. (b) Zn²⁺ is 3d¹⁰ (completely filled) so no d–d transition is possible and it is colourless; Cu²⁺ is 3d⁹ with one unpaired electron, so a d–d transition absorbs visible light and the salt is coloured (blue) [1 mark].",
+    "solution": "Step 1: For (a), small energy gap between (n−1)d and ns electrons → many ways to lose electrons → variable oxidation states (e.g. Mn shows +2 to +7). Step 2: For (b), colour in transition metal ions comes from d–d transitions of electrons into vacant/partly filled d orbitals. Step 3: d¹⁰ (Zn²⁺) has no vacancy, so no transition and no colour; d⁹ (Cu²⁺) has a vacancy.",
+    "difficulty": "medium",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "short",
+    "questionText": "Using valence bond theory, predict the hybridisation, geometry and magnetic behaviour of [CoF₆]³⁻. (Co, Z = 27) [3 marks]",
+    "correctAnswer": "Co³⁺ is 3d⁶; F⁻ is a weak-field ligand, so the 3d electrons do not pair (4 unpaired electrons) [1 mark]. The six ligand pairs use the outer 4s, 4p and 4d orbitals → sp³d² hybridisation, octahedral geometry (outer-orbital / high-spin complex) [1 mark]. With 4 unpaired electrons it is paramagnetic, μ = √24 ≈ 4.90 BM [1 mark].",
+    "solution": "Step 1: Co = [Ar] 3d⁷ 4s²; Co³⁺ = [Ar] 3d⁶ (oxidation state: x + 6(−1) = −3 → x = +3). Step 2: F⁻ does not force pairing, so 3d⁶ keeps 4 unpaired electrons and no 3d orbital is free. Step 3: Six vacant orbitals 4s, 4p (×3), 4d (×2) hybridise → sp³d², octahedral. Step 4: 4 unpaired electrons → paramagnetic.",
+    "difficulty": "hard",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "short",
+    "questionText": "Write the IUPAC names of the following coordination compounds: (a) K₃[Fe(CN)₆] (b) [Cu(NH₃)₄]SO₄ [2 marks]",
+    "correctAnswer": "(a) Potassium hexacyanidoferrate(III) [1 mark]. (b) Tetraamminecopper(II) sulfate [1 mark].",
+    "solution": "Step 1: (a) Oxidation state of Fe: x + 6(−1) = −3 → +3. The complex is an anion, so the metal name ends in '-ate' and the Latin root is used: ferrate. Name: potassium hexacyanidoferrate(III). Step 2: (b) Oxidation state of Cu: x + 0 = +2. Cationic complex, NH₃ is 'ammine'. Name: tetraamminecopper(II) sulfate.",
+    "difficulty": "easy",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "short",
+    "questionText": "Give two reasons why chlorobenzene is much less reactive than chloroethane towards nucleophilic substitution. [2 marks]",
+    "correctAnswer": "(1) Resonance: the lone pair on Cl is delocalised into the benzene ring, giving the C–Cl bond partial double-bond character, so it is stronger and harder to break [1 mark]. (2) The carbon attached to Cl in chlorobenzene is sp² hybridised (more s-character, more electronegative), which holds the bond electrons more tightly and makes the bond shorter than the sp³ C–Cl bond; also the phenyl cation is very unstable (no SN1) and the electron-rich ring repels the incoming nucleophile [1 mark].",
+    "solution": "Step 1: Draw resonance of chlorobenzene: Cl lone pair forms C=Cl⁺ in some structures → partial double bond. Step 2: Compare hybridisation: sp² carbon in C₆H₅Cl vs sp³ in C₂H₅Cl → shorter, stronger bond in chlorobenzene. Step 3: Any one more reason (phenyl cation instability, repulsion by π-electrons) is also acceptable.",
+    "difficulty": "medium",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "short",
+    "questionText": "Phenol (pKa ≈ 10) is a much stronger acid than ethanol (pKa ≈ 16). Explain. [2 marks]",
+    "correctAnswer": "Phenoxide ion formed on losing H⁺ is stabilised by resonance: its negative charge is delocalised over the ortho and para carbons of the ring [1 mark]. Ethoxide ion has no resonance, and the +I effect of the ethyl group concentrates negative charge on oxygen, destabilising it; so phenol loses H⁺ more readily [1 mark].",
+    "solution": "Step 1: Acid strength depends on the stability of the conjugate base. Step 2: C₆H₅O⁻ has several resonance structures that spread the charge into the ring. Step 3: C₂H₅O⁻ has the charge localised on O and the alkyl group's +I effect makes it worse. Hence phenol is more acidic.",
+    "difficulty": "medium",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "short",
+    "questionText": "Give one chemical test each to distinguish between: (a) propanal and propanone; (b) acetophenone (C₆H₅COCH₃) and benzophenone (C₆H₅COC₆H₅). Write what is observed. [2 marks]",
+    "correctAnswer": "(a) Tollens' test (or Fehling's test): propanal gives a silver mirror (or red precipitate of Cu₂O with Fehling's); propanone does not [1 mark]. (b) Iodoform test (I₂/NaOH, warm): acetophenone has a CH₃CO– group and gives a yellow precipitate of CHI₃; benzophenone does not [1 mark].",
+    "solution": "Step 1: Aldehydes are easily oxidised; ketones are not, so a mild oxidant (Tollens' or Fehling's) separates propanal from propanone. Step 2: Both acetophenone and benzophenone are ketones, but only acetophenone has a methyl ketone group, so only it gives iodoform.",
+    "difficulty": "medium",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "short",
+    "questionText": "How will you carry out the following conversions? Give reagents and conditions. (a) Benzamide to aniline (b) Aniline to chlorobenzene [2 marks]",
+    "correctAnswer": "(a) Hoffmann bromamide degradation: C₆H₅CONH₂ + Br₂ + 4NaOH → C₆H₅NH₂ + Na₂CO₃ + 2NaBr + 2H₂O [1 mark]. (b) Diazotisation with NaNO₂ + HCl at 273–278 K gives C₆H₅N₂⁺Cl⁻, then Sandmeyer reaction with CuCl/HCl gives C₆H₅Cl + N₂ [1 mark].",
+    "solution": "Step 1: (a) Hoffmann bromamide reaction removes the C=O carbon and gives an amine with one carbon less: benzamide (7 C) → aniline (6 C). Step 2: (b) Aniline is first converted to benzenediazonium chloride at 0–5 °C (cold, because diazonium salts decompose on warming). Step 3: Treating with Cu₂Cl₂/HCl replaces –N₂⁺ by –Cl, releasing N₂ gas.",
+    "difficulty": "medium",
+    "chapterName": "Amines"
+  },
+  {
+    "kind": "short",
+    "questionText": "Distinguish between fibrous and globular proteins, giving one example of each. What is meant by denaturation of a protein? [3 marks]",
+    "correctAnswer": "Fibrous proteins: polypeptide chains run parallel and are held by H-bonds and disulfide bonds into fibre-like structures; usually insoluble in water; e.g. keratin (hair, wool) or myosin [1 mark]. Globular proteins: chains coil into a spherical shape; usually water-soluble; e.g. insulin or albumin [1 mark]. Denaturation: loss of the secondary and tertiary structure (and biological activity) of a protein due to heat, change in pH etc., while the primary structure stays intact, e.g. coagulation of egg white on boiling [1 mark].",
+    "solution": "Step 1: Compare shape (fibre vs sphere) and solubility (insoluble vs soluble) with an example of each. Step 2: Denaturation breaks H-bonds and other weak forces that hold the 3D shape, but not the peptide bonds, so the amino acid sequence is unchanged.",
+    "difficulty": "easy",
+    "chapterName": "Biomolecules"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) 0.90 g of an organic compound containing C, H and O on complete combustion gave 1.32 g of CO₂ and 0.54 g of H₂O. Find its empirical formula. (b) If the molar mass of the compound is 180 g mol⁻¹, find its molecular formula. (c) How many moles of O₂ are needed to burn one mole of this compound completely? (C = 12, H = 1, O = 16) [5 marks]",
+    "correctAnswer": "(a) Mass of C = 1.32 × 12/44 = 0.36 g; mass of H = 0.54 × 2/18 = 0.06 g [1 mark]; mass of O = 0.90 − (0.36 + 0.06) = 0.48 g [0.5 mark]. Moles: C = 0.03, H = 0.06, O = 0.03 → ratio 1 : 2 : 1, empirical formula CH₂O [1.5 marks]. (b) Empirical formula mass = 30; n = 180/30 = 6; molecular formula C₆H₁₂O₆ [1 mark]. (c) C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O, so 6 mol O₂ [1 mark].",
+    "solution": "Step 1: All C goes to CO₂: C = (12/44) × 1.32 = 0.36 g. Step 2: All H goes to H₂O: H = (2/18) × 0.54 = 0.06 g. Step 3: O is found by difference: 0.90 − 0.42 = 0.48 g. Step 4: Moles: C 0.36/12 = 0.03; H 0.06/1 = 0.06; O 0.48/16 = 0.03 → divide by 0.03 → 1 : 2 : 1 → CH₂O. Step 5: n = 180/30 = 6 → C₆H₁₂O₆. Step 6: Balance combustion: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (O: 6 + 12 = 18 = 12 + 6 ✓) → 6 mol O₂.",
+    "difficulty": "medium",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) The energy of the electron in the nth orbit of a hydrogen atom is Eₙ = −2.18 × 10⁻¹⁸/n² J. Calculate the energy needed to remove an electron completely from the n = 2 orbit. (b) Calculate the de Broglie wavelength of an electron moving with a velocity of 2.0 × 10⁶ m s⁻¹. (mₑ = 9.1 × 10⁻³¹ kg, h = 6.626 × 10⁻³⁴ J s) (c) State Heisenberg's uncertainty principle and write its mathematical form. [5 marks]",
+    "correctAnswer": "(a) E₂ = −2.18 × 10⁻¹⁸/4 = −5.45 × 10⁻¹⁹ J; energy needed = E∞ − E₂ = 0 − (−5.45 × 10⁻¹⁹) = 5.45 × 10⁻¹⁹ J [2 marks]. (b) λ = h/mv = 6.626 × 10⁻³⁴/(9.1 × 10⁻³¹ × 2.0 × 10⁶) = 6.626 × 10⁻³⁴/1.82 × 10⁻²⁴ = 3.64 × 10⁻¹⁰ m (364 pm) [2 marks]. (c) It is impossible to determine simultaneously and exactly both the position and the momentum (or velocity) of a microscopic particle such as an electron; Δx · Δp ≥ h/4π [1 mark].",
+    "solution": "Step 1: Energy at n = 2: E₂ = −2.18 × 10⁻¹⁸/2² = −5.45 × 10⁻¹⁹ J. Removing the electron means taking it to n = ∞ (E = 0), so ΔE = +5.45 × 10⁻¹⁹ J. Step 2: Momentum mv = 9.1 × 10⁻³¹ × 2.0 × 10⁶ = 1.82 × 10⁻²⁴ kg m s⁻¹. Step 3: λ = 6.626 × 10⁻³⁴/1.82 × 10⁻²⁴ = 3.64 × 10⁻¹⁰ m. Step 4: Write the uncertainty principle with Δx·Δp ≥ h/(4π).",
+    "difficulty": "medium",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Write the molecular orbital electronic configuration of O₂. Calculate its bond order and predict its magnetic behaviour. (b) Calculate the bond orders of O₂⁺, O₂⁻ and O₂²⁻, and arrange O₂, O₂⁺, O₂⁻ and O₂²⁻ in increasing order of bond length. [5 marks]",
+    "correctAnswer": "(a) O₂ (16 electrons): σ1s² σ*1s² σ2s² σ*2s² σ2p_z² π2pₓ² π2p_y² π*2pₓ¹ π*2p_y¹ [1.5 marks]. Bond order = (N_b − N_a)/2 = (10 − 6)/2 = 2 [1 mark]. Two unpaired electrons in π* orbitals → paramagnetic [0.5 mark]. (b) O₂⁺ (15 e⁻): (10 − 5)/2 = 2.5; O₂⁻ (17 e⁻): (10 − 7)/2 = 1.5; O₂²⁻ (18 e⁻): (10 − 8)/2 = 1 [1.5 marks]. Bond length is inversely related to bond order: O₂⁺ < O₂ < O₂⁻ < O₂²⁻ [0.5 mark].",
+    "solution": "Step 1: For O₂ the σ2p_z orbital lies below π2p (as for O₂, F₂). Fill 16 electrons in order. Step 2: Bonding electrons = 2 (σ1s) + 2 (σ2s) + 2 (σ2p_z) + 4 (π2p) = 10; antibonding = 2 (σ*1s) + 2 (σ*2s) + 2 (π*2p) = 6. Bond order = 2. Step 3: Hund's rule places one electron in each π* orbital → 2 unpaired → paramagnetic. Step 4: Removing an electron (O₂⁺) takes it from π*, raising bond order to 2.5; adding electrons (O₂⁻, O₂²⁻) fills π*, lowering it to 1.5 and 1. Step 5: Higher bond order → shorter bond.",
+    "difficulty": "hard",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) State Hess's law of constant heat summation. (b) Calculate the standard enthalpy of formation of methane from the following data: ΔcH°(CH₄, g) = −890.3 kJ mol⁻¹; ΔfH°(CO₂, g) = −393.5 kJ mol⁻¹; ΔfH°(H₂O, l) = −285.8 kJ mol⁻¹. (c) Calculate the work done when 2 mol of an ideal gas expands isothermally and reversibly at 300 K from 10 L to 100 L. (R = 8.314 J K⁻¹ mol⁻¹) [5 marks]",
+    "correctAnswer": "(a) The total enthalpy change of a reaction is the same whether it takes place in one step or in several steps, as enthalpy is a state function [1 mark]. (b) CH₄ + 2O₂ → CO₂ + 2H₂O: ΔcH° = [ΔfH°(CO₂) + 2ΔfH°(H₂O)] − [ΔfH°(CH₄) + 0] [1 mark]; −890.3 = (−393.5 − 571.6) − ΔfH°(CH₄) → ΔfH°(CH₄) = −965.1 + 890.3 = −74.8 kJ mol⁻¹ [1 mark]. (c) w = −2.303 nRT log(V₂/V₁) [1 mark] = −2.303 × 2 × 8.314 × 300 × log 10 = −11 488 J ≈ −11.49 kJ (work done by the gas) [1 mark].",
+    "solution": "Step 1: State Hess's law. Step 2: Write the combustion: CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l). ΔrH = ΣΔfH(products) − ΣΔfH(reactants), with ΔfH(O₂) = 0. Step 3: −890.3 = [−393.5 + 2(−285.8)] − ΔfH(CH₄) = −965.1 − ΔfH(CH₄), so ΔfH(CH₄) = −74.8 kJ mol⁻¹. Step 4: Reversible isothermal work: w = −2.303nRT log(V₂/V₁) = −2.303 × 2 × 8.314 × 300 × log(100/10). Step 5: 2.303 × 2 × 8.314 × 300 = 11 488 J; log 10 = 1; w = −11 488 J ≈ −11.5 kJ (negative because the system does work on the surroundings).",
+    "difficulty": "hard",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) State Le Chatelier's principle. (b) 1.0 mol of H₂ and 1.0 mol of I₂ are heated in a closed 1.0 L flask until the equilibrium H₂(g) + I₂(g) ⇌ 2HI(g) is reached. K_c at this temperature is 64. Calculate the equilibrium concentrations of H₂, I₂ and HI. (c) What is the effect on this equilibrium of (i) increasing the total pressure and (ii) adding argon at constant volume? Give reasons. [5 marks]",
+    "correctAnswer": "(a) If a system at equilibrium is disturbed by a change in concentration, pressure or temperature, the equilibrium shifts in the direction that tends to undo the change [1 mark]. (b) Let x mol/L of H₂ react: [H₂] = [I₂] = 1 − x, [HI] = 2x; K_c = (2x)²/(1 − x)² = 64 → 2x/(1 − x) = 8 → x = 0.8 [1.5 marks]. [H₂] = [I₂] = 0.2 M, [HI] = 1.6 M [1 mark]. (c)(i) No effect, because Δn_g = 2 − 2 = 0 [0.75 mark]. (ii) No effect, because the concentrations (partial pressures) of the reacting gases do not change at constant volume [0.75 mark].",
+    "solution": "Step 1: State the principle. Step 2: ICE table — initial: H₂ 1.0, I₂ 1.0, HI 0; change: −x, −x, +2x; equilibrium: 1 − x, 1 − x, 2x. Step 3: K_c = (2x)²/[(1 − x)(1 − x)] = 64. Taking square roots: 2x/(1 − x) = 8 → 2x = 8 − 8x → 10x = 8 → x = 0.8. Step 4: [HI] = 1.6 M, [H₂] = [I₂] = 0.2 M. Check: 1.6²/(0.2 × 0.2) = 2.56/0.04 = 64 ✓. Step 5: Equal moles of gas on both sides → pressure has no effect; inert gas at constant volume does not change any concentration → no effect.",
+    "difficulty": "medium",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Balance the following redox reaction in acidic medium by the half-reaction method: Cr₂O₇²⁻(aq) + SO₂(g) → Cr³⁺(aq) + SO₄²⁻(aq). (b) Identify the oxidising agent and the reducing agent. (c) Find the average oxidation number of iron in Fe₃O₄ and explain why it is fractional. [5 marks]",
+    "correctAnswer": "(a) Reduction: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O [1 mark]. Oxidation: SO₂ + 2H₂O → SO₄²⁻ + 4H⁺ + 2e⁻ (×3) [1 mark]. Overall: Cr₂O₇²⁻ + 3SO₂ + 2H⁺ → 2Cr³⁺ + 3SO₄²⁻ + H₂O [1 mark]. (b) Oxidising agent: Cr₂O₇²⁻ (Cr +6 → +3); reducing agent: SO₂ (S +4 → +6) [1 mark]. (c) 3x + 4(−2) = 0 → x = +8/3; it is an average because Fe₃O₄ is FeO·Fe₂O₃, containing one Fe²⁺ and two Fe³⁺ [1 mark].",
+    "solution": "Step 1: Reduction half: Cr₂O₇²⁻ → 2Cr³⁺; balance O with 7H₂O, H with 14H⁺, charge with 6e⁻. Step 2: Oxidation half: SO₂ → SO₄²⁻; add 2H₂O on the left, 4H⁺ on the right, and 2e⁻ on the right. Step 3: Multiply the oxidation half by 3 (6e⁻) and add: Cr₂O₇²⁻ + 14H⁺ + 3SO₂ + 6H₂O → 2Cr³⁺ + 7H₂O + 3SO₄²⁻ + 12H⁺. Step 4: Cancel 12H⁺ and 6H₂O → Cr₂O₇²⁻ + 3SO₂ + 2H⁺ → 2Cr³⁺ + 3SO₄²⁻ + H₂O. Check: O 13 = 13, H 2 = 2, charge 0 = 0. Step 5: Fe₃O₄: 3x = 8 → x = 8/3 ≈ +2.67 — an average of (+2 + 3 + 3)/3.",
+    "difficulty": "hard",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) In Kjeldahl's method, the ammonia evolved from 0.70 g of an organic compound was absorbed in 25 mL of 0.5 M H₂SO₄ and exactly neutralised it. Calculate the percentage of nitrogen in the compound. (N = 14) (b) Name one type of compound for which Kjeldahl's method cannot be used. (c) Distinguish between homolytic and heterolytic cleavage of a covalent bond, giving the intermediate formed in each. [5 marks]",
+    "correctAnswer": "(a) Moles H₂SO₄ = 0.5 × 25/1000 = 0.0125 mol [0.5 mark]; 2NH₃ + H₂SO₄ → (NH₄)₂SO₄, so moles NH₃ = 0.025 mol [1 mark]; mass of N = 0.025 × 14 = 0.35 g; %N = (0.35/0.70) × 100 = 50% [1 mark]. (b) Compounds with nitrogen in nitro (–NO₂) or azo (–N=N–) groups, or nitrogen in a ring such as pyridine [0.5 mark]. (c) Homolytic: the shared pair is split equally, each atom keeps one electron → free radicals (e.g. Cl–Cl → 2Cl• in light) [1 mark]. Heterolytic: the more electronegative atom takes both electrons → ions, i.e. carbocations or carbanions (e.g. (CH₃)₃C–Br → (CH₃)₃C⁺ + Br⁻) [1 mark].",
+    "solution": "Step 1: Moles of acid = 0.5 mol L⁻¹ × 0.025 L = 0.0125 mol. Step 2: Each mole of H₂SO₄ neutralises 2 mol NH₃ → 0.025 mol NH₃ → 0.025 mol N. Step 3: Mass N = 0.35 g; %N = 0.35/0.70 × 100 = 50%. Step 4: Kjeldahl fails where N is not converted to (NH₄)₂SO₄ on digestion (nitro, azo, ring N). Step 5: Compare bond fission: equal split (radicals) vs unequal split (ions).",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Explain, with mechanism, the addition of HBr to propene in the absence of peroxide. Name the rule followed. (b) What happens when the same reaction is carried out in the presence of benzoyl peroxide? Explain why this effect is not shown by HCl and HI. [5 marks]",
+    "correctAnswer": "(a) Step 1: H⁺ (electrophile) adds to the terminal CH₂, giving the more stable secondary carbocation CH₃C⁺HCH₃ rather than the primary CH₃CH₂CH₂⁺ [1.5 marks]. Step 2: Br⁻ attacks the carbocation → CH₃CHBrCH₃ (2-bromopropane) [1 mark]. Rule: Markovnikov's rule — the negative part of the reagent goes to the carbon with fewer hydrogens [0.5 mark]. (b) In the presence of peroxide, addition occurs by a free-radical chain mechanism and the anti-Markovnikov product CH₃CH₂CH₂Br (1-bromopropane) forms (peroxide/Kharasch effect) [1 mark]. HCl: the H–Cl bond is too strong for homolysis by the radicals; HI: the H–I bond breaks easily but I• radicals combine to form I₂ instead of adding to the double bond [1 mark].",
+    "solution": "Step 1: Electrophilic addition: H⁺ attacks the π bond; two possible carbocations — secondary (more stable by +I and hyperconjugation) is preferred. Step 2: Br⁻ adds to the cationic carbon → 2-bromopropane. Step 3: With peroxide, (C₆H₅CO)₂O₂ → 2C₆H₅• + 2CO₂; C₆H₅• + HBr → C₆H₆ + Br•; Br• adds to CH₂ end to give the more stable secondary radical CH₃ĊHCH₂Br; this takes H from HBr → CH₃CH₂CH₂Br + Br•. Step 4: Explain why only HBr shows the peroxide effect.",
+    "difficulty": "hard",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) State Raoult's law for a solution of a non-volatile solute in a volatile solvent. (b) A solution of 5.0 g of a non-volatile, non-electrolyte solute in 100 g of benzene boils 1.265 K higher than pure benzene. Calculate the molar mass of the solute. (K_b for benzene = 2.53 K kg mol⁻¹) (c) What is meant by abnormal molar mass? Explain why the molar mass of ethanoic acid found from colligative properties in benzene is nearly double its true value, and give the approximate value of i. [5 marks]",
+    "correctAnswer": "(a) The relative lowering of vapour pressure of the solvent equals the mole fraction of the solute: (p° − p)/p° = x₂ [1 mark]. (b) M₂ = (K_b × w₂ × 1000)/(ΔT_b × w₁) [1 mark] = (2.53 × 5.0 × 1000)/(1.265 × 100) = 100 g mol⁻¹ [1 mark]. (c) A molar mass from colligative measurement that differs from the true value because the solute associates or dissociates in solution [1 mark]. In benzene, ethanoic acid forms H-bonded dimers, (CH₃COOH)₂, halving the number of particles, so the observed molar mass is about 120 g mol⁻¹ (twice 60) and i ≈ 0.5 [1 mark].",
+    "solution": "Step 1: State Raoult's law. Step 2: ΔT_b = K_b × m, where m = (w₂/M₂)/(w₁/1000). Rearranging: M₂ = K_b × w₂ × 1000/(ΔT_b × w₁). Step 3: Numerator = 2.53 × 5.0 × 1000 = 12 650; denominator = 1.265 × 100 = 126.5; M₂ = 100 g mol⁻¹. Step 4: Association (dimerisation) reduces the particle count → colligative effect halves → calculated molar mass doubles → i ≈ 1/2.",
+    "difficulty": "medium",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Write the Nernst equation for the cell Mg(s) | Mg²⁺(0.01 M) || Cu²⁺(0.1 M) | Cu(s) and calculate its EMF at 298 K. (b) Calculate ΔG° for the cell reaction. (c) How do the conductivity and the molar conductivity of a solution change on dilution? Give reasons. (E°(Mg²⁺/Mg) = −2.37 V, E°(Cu²⁺/Cu) = +0.34 V, F = 96500 C mol⁻¹, 2.303RT/F = 0.059 V) [5 marks]",
+    "correctAnswer": "(a) Cell reaction: Mg + Cu²⁺ → Mg²⁺ + Cu, n = 2; E°cell = 0.34 − (−2.37) = 2.71 V [1 mark]. E = E° − (0.059/2) log([Mg²⁺]/[Cu²⁺]) = 2.71 − 0.0295 log(0.01/0.1) = 2.71 + 0.0295 = 2.74 V (2.7395 V) [1.5 marks]. (b) ΔG° = −nFE° = −2 × 96500 × 2.71 = −523 030 J = −523.0 kJ mol⁻¹ [1 mark]. (c) Conductivity (κ) decreases on dilution because the number of ions per unit volume falls; molar conductivity (Λm) increases because the total volume containing one mole of electrolyte increases (and for weak electrolytes, the degree of dissociation also rises) [1.5 marks].",
+    "solution": "Step 1: E°cell = E°(cathode) − E°(anode) = 0.34 − (−2.37) = 2.71 V. Step 2: Q = [Mg²⁺]/[Cu²⁺] = 0.01/0.1 = 0.1; log Q = −1. Step 3: E = 2.71 − (0.059/2)(−1) = 2.71 + 0.0295 = 2.7395 ≈ 2.74 V. Step 4: ΔG° = −2 × 96500 × 2.71 J = −523 030 J ≈ −523 kJ mol⁻¹ (negative → spontaneous). Step 5: Explain κ (per unit volume) vs Λm = κ/C (per mole).",
+    "difficulty": "hard",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) The rate constant of a reaction doubles when the temperature is raised from 300 K to 310 K. Calculate the activation energy of the reaction. (R = 8.314 J K⁻¹ mol⁻¹, log 2 = 0.3010) (b) Show that the half-life of a first-order reaction is independent of the initial concentration. (c) What is a pseudo first-order reaction? Give one example. [5 marks]",
+    "correctAnswer": "(a) log(k₂/k₁) = (Eₐ/2.303R)[(T₂ − T₁)/(T₁T₂)] [1 mark]; 0.3010 = (Eₐ/(2.303 × 8.314)) × (10/(300 × 310)) [0.5 mark]; Eₐ = 0.3010 × 2.303 × 8.314 × 9300 = 53 600 J mol⁻¹ ≈ 53.6 kJ mol⁻¹ [1 mark]. (b) k = (2.303/t) log([A]₀/[A]); at t = t½, [A] = [A]₀/2, so t½ = (2.303/k) log 2 = 0.693/k, which contains no concentration term [1.5 marks]. (c) A reaction that is truly of higher order but behaves as first order because one reactant is in large excess, e.g. acid hydrolysis of ethyl acetate: CH₃COOC₂H₅ + H₂O → CH₃COOH + C₂H₅OH (H⁺), where water is in excess (or inversion of cane sugar) [1 mark].",
+    "solution": "Step 1: Arrhenius two-temperature form with k₂/k₁ = 2. Step 2: T₁T₂/(T₂ − T₁) = (300 × 310)/10 = 9300 K. Step 3: Eₐ = 2.303 × 8.314 × 0.3010 × 9300 = 19.147 × 0.3010 × 9300 ≈ 5.763 × 9300 ≈ 53 600 J mol⁻¹. Step 4: Derive t½ = 0.693/k from the integrated rate law. Step 5: Define pseudo first-order with an example where one reactant's concentration hardly changes.",
+    "difficulty": "hard",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Describe the preparation of potassium dichromate from chromite ore (FeCr₂O₄), giving balanced equations for each step. (b) Write balanced ionic equations for the reaction of acidified potassium dichromate with (i) Fe²⁺ ions and (ii) iodide ions. [5 marks]",
+    "correctAnswer": "(a) Step 1: Fusion of chromite with Na₂CO₃ in air: 4FeCr₂O₄ + 8Na₂CO₃ + 7O₂ → 8Na₂CrO₄ + 2Fe₂O₃ + 8CO₂ [1 mark]. Step 2: Acidification of the yellow sodium chromate solution: 2Na₂CrO₄ + 2H⁺ → Na₂Cr₂O₇ + 2Na⁺ + H₂O (orange dichromate) [1 mark]. Step 3: Treatment with KCl: Na₂Cr₂O₇ + 2KCl → K₂Cr₂O₇ + 2NaCl; K₂Cr₂O₇, being less soluble, crystallises out [1 mark]. (b)(i) Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O [1 mark]. (ii) Cr₂O₇²⁻ + 14H⁺ + 6I⁻ → 2Cr³⁺ + 3I₂ + 7H₂O [1 mark].",
+    "solution": "Step 1: Chromite is oxidised in air in molten Na₂CO₃ to soluble chromate. Check balance: Fe 4 = 4, Cr 8 = 8, Na 16 = 16, C 8 = 8, O 16 + 24 + 14 = 54 = 32 + 6 + 16. Step 2: Chromate → dichromate in acid (2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O). Step 3: Metathesis with KCl. Step 4: Dichromate half-reaction: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O; combine with 6Fe²⁺ → 6Fe³⁺ + 6e⁻ and 6I⁻ → 3I₂ + 6e⁻. Charges balance: +24 = +24 and +6 = +6.",
+    "difficulty": "medium",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "long",
+    "questionText": "Fe³⁺ forms two octahedral complexes: [Fe(CN)₆]³⁻ and [FeF₆]³⁻. (a) Using crystal field theory, write the d-electron arrangement (t₂g/e_g) for each and state which is high spin and which is low spin. (b) Calculate the spin-only magnetic moment of each. (c) Give the type of hybridisation of each according to valence bond theory. (d) Why is [Ni(CO)₄] tetrahedral and diamagnetic? (Fe: Z = 26, Ni: Z = 28) [5 marks]",
+    "correctAnswer": "(a) Fe³⁺ is 3d⁵. CN⁻ is a strong-field ligand (Δₒ > P): t₂g⁵ e_g⁰, low spin. F⁻ is a weak-field ligand (Δₒ < P): t₂g³ e_g², high spin [2 marks]. (b) [Fe(CN)₆]³⁻: 1 unpaired electron, μ = √3 = 1.73 BM; [FeF₆]³⁻: 5 unpaired, μ = √35 = 5.92 BM [1 mark]. (c) [Fe(CN)₆]³⁻: d²sp³ (inner orbital); [FeF₆]³⁻: sp³d² (outer orbital) [1 mark]. (d) In [Ni(CO)₄], Ni is in the 0 state (3d⁸ 4s²); strong-field CO pushes the 4s electrons into 3d giving 3d¹⁰; the empty 4s and three 4p orbitals form sp³ hybrids → tetrahedral, with all electrons paired → diamagnetic [1 mark].",
+    "solution": "Step 1: Oxidation state: x + 6(−1) = −3 → Fe³⁺, 3d⁵. Step 2: Strong field (CN⁻) → all 5 electrons in t₂g (paired as far as possible) → 1 unpaired. Weak field (F⁻) → electrons spread over t₂g and e_g → 5 unpaired. Step 3: μ = √[n(n+2)]: n = 1 → 1.73 BM; n = 5 → 5.92 BM. Step 4: Inner (n−1)d orbitals free for CN⁻ case → d²sp³; outer nd used for F⁻ → sp³d². Step 5: Ni(0) with CO → 3d¹⁰ 4s⁰ → sp³.",
+    "difficulty": "hard",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "long",
+    "questionText": "Compare the SN1 and SN2 mechanisms of nucleophilic substitution in alkyl halides under the following heads: (a) number of steps and rate law, (b) stereochemistry of the product, (c) order of reactivity of alkyl halides, (d) effect of the solvent. Give one example of each mechanism. [5 marks]",
+    "correctAnswer": "(a) SN2: one step, nucleophile attacks as the halide leaves, Rate = k[RX][Nu⁻] (second order); SN1: two steps, slow ionisation to a carbocation then fast attack, Rate = k[RX] (first order) [1 mark]. (b) SN2: inversion of configuration (Walden inversion) by back-side attack; SN1: racemisation, because the planar carbocation is attacked from both sides [1 mark]. (c) SN2: CH₃X > 1° > 2° > 3° (steric hindrance); SN1: 3° > 2° > 1° > CH₃X (carbocation stability) [1 mark]. (d) SN1 is favoured by polar protic solvents (water, alcohols) that stabilise the ions; SN2 is favoured by polar aprotic solvents (acetone, DMSO) [1 mark]. Examples: SN2 — CH₃Cl + OH⁻ → CH₃OH + Cl⁻; SN1 — (CH₃)₃CBr + H₂O → (CH₃)₃COH + HBr [1 mark].",
+    "solution": "Step 1: Describe each mechanism as a sequence of bond-making/breaking. Step 2: Relate the rate law to which species appear in the slow step. Step 3: Stereochemistry follows from the shape of the transition state (SN2) or intermediate (SN1). Step 4: Reactivity: SN2 limited by crowding, SN1 by carbocation stability. Step 5: Solvent effect and examples.",
+    "difficulty": "medium",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "long",
+    "questionText": "(a) Write the mechanism of the acid-catalysed dehydration of ethanol to ethene at 443 K. (b) Williamson's synthesis: 2-methoxy-2-methylpropane can be made either from sodium methoxide + 2-bromo-2-methylpropane or from sodium 2-methylpropan-2-olate (sodium tert-butoxide) + bromomethane. Which pair should be used? Explain, writing the equation for the correct route. [5 marks]",
+    "correctAnswer": "(a) Step 1: Protonation of the alcohol: CH₃CH₂OH + H⁺ → CH₃CH₂O⁺H₂ (fast) [1 mark]. Step 2: Loss of water to form the carbocation: CH₃CH₂O⁺H₂ → CH₃CH₂⁺ + H₂O (slow) [1 mark]. Step 3: Loss of a β-proton: CH₃CH₂⁺ → CH₂=CH₂ + H⁺ [1 mark]. (b) Use sodium tert-butoxide + bromomethane: (CH₃)₃CONa + CH₃Br → (CH₃)₃COCH₃ + NaBr [1 mark]. Williamson synthesis is SN2; a primary halide (CH₃Br) undergoes substitution, but a tertiary halide with a strong base (CH₃O⁻) undergoes elimination to give 2-methylpropene instead of the ether [1 mark].",
+    "solution": "Step 1: Conc. H₂SO₄ at 443 K protonates –OH, turning it into a good leaving group (H₂O). Step 2: The protonated alcohol loses water (rate-determining). Step 3: A base (HSO₄⁻ or H₂O) removes a proton from the β-carbon to form the C=C bond, regenerating H⁺. Step 4: For Williamson, the halide must be primary for SN2; with (CH₃)₃CBr, CH₃O⁻ acts as a base and E2 gives (CH₃)₂C=CH₂.",
+    "difficulty": "hard",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "long",
+    "questionText": "An organic compound A (C₂H₄O) reduces Tollens' reagent and also gives a yellow precipitate when warmed with I₂ and NaOH. When A is treated with dilute NaOH it forms B (C₄H₈O₂), which on heating loses water to give C (C₄H₆O). Identify A, B and C, and write the equations for all the reactions involved. [5 marks]",
+    "correctAnswer": "A = ethanal, CH₃CHO (aldehyde, since it reduces Tollens'; has CH₃CO– group, so gives iodoform) [1 mark]. Tollens': CH₃CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → CH₃COO⁻ + 2Ag + 4NH₃ + 2H₂O [1 mark]. Iodoform: CH₃CHO + 3I₂ + 4NaOH → CHI₃ + HCOONa + 3NaI + 3H₂O [1 mark]. B = 3-hydroxybutanal (aldol): 2CH₃CHO → (dil. NaOH) CH₃CH(OH)CH₂CHO [1 mark]. C = but-2-enal: CH₃CH(OH)CH₂CHO → (heat) CH₃CH=CHCHO + H₂O [1 mark].",
+    "solution": "Step 1: C₂H₄O that reduces Tollens' must be an aldehyde → CH₃CHO. Step 2: It has a CH₃–C=O group, so iodoform test is positive. Step 3: Having α-H, ethanal undergoes aldol addition with dil. NaOH: two molecules join → CH₃CH(OH)CH₂CHO (C₄H₈O₂) ✓. Step 4: On heating, the β-hydroxy aldehyde dehydrates → CH₃CH=CHCHO (C₄H₆O) ✓. Check the iodoform equation: C 2 = 1 + 1, H 4 + 4 = 1 + 1 + 6, I 6 = 3 + 3, Na 4 = 1 + 3, O 1 + 4 = 2 + 3.",
+    "difficulty": "hard",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. Ammonia is made industrially by the Haber process: N₂(g) + 3H₂(g) ⇌ 2NH₃(g), ΔH = −92.4 kJ mol⁻¹. The reaction is carried out at about 700 K and 200 atm in the presence of an iron catalyst, with small amounts of K₂O and Al₂O₃ added as promoters. A lower temperature would give a higher equilibrium yield, but the reaction would then be too slow. Ammonia is removed from the mixture by cooling it into a liquid, and the unreacted gases are recycled. The plant is designed as a compromise between yield, rate and cost.",
+    "correctAnswer": "(1) K_c = [NH₃]²/([N₂][H₂]³) (2) Yield increases; 4 mol of gas form 2 mol, so higher pressure shifts equilibrium to the side with fewer gas moles (forward). (3) At low temperature the rate is too slow, so equilibrium is reached too slowly to be economical. (4) No effect on K_c (or yield); it only lets equilibrium be reached faster by lowering activation energy for both directions.",
+    "solution": "(1) Products over reactants with stoichiometric powers: K_c = [NH₃]²/[N₂][H₂]³. (2) Δn_g = 2 − 4 = −2, so by Le Chatelier's principle an increase in pressure favours the forward reaction. (3) Although lower T favours an exothermic forward reaction, the rate falls sharply, so a moderate temperature (~700 K) is chosen. (4) A catalyst speeds up forward and backward reactions equally; K depends only on temperature.",
+    "difficulty": "medium",
+    "chapterName": "Equilibrium",
+    "subParts": [
+      {
+        "questionText": "Write the expression for K_c for the formation of ammonia.",
+        "correctAnswer": "K_c = [NH₃]²/([N₂][H₂]³)",
+        "marks": 1
+      },
+      {
+        "questionText": "How does increasing the pressure affect the yield of ammonia? Why?",
+        "correctAnswer": "Yield increases; 4 mol of gas form 2 mol, so higher pressure shifts equilibrium to the side with fewer gas moles (forward).",
+        "marks": 1
+      },
+      {
+        "questionText": "Why is the reaction not carried out at a very low temperature even though it is exothermic?",
+        "correctAnswer": "At low temperature the rate is too slow, so equilibrium is reached too slowly to be economical.",
+        "marks": 1
+      },
+      {
+        "questionText": "What is the effect of the iron catalyst on the equilibrium constant and on the time to reach equilibrium?",
+        "correctAnswer": "No effect on K_c (or yield); it only lets equilibrium be reached faster by lowering activation energy for both directions.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. A student builds ball-and-stick models of BeCl₂, BF₃, CH₄, PCl₅ and SF₆ to test VSEPR theory. She finds that each molecule takes a shape that keeps the electron pairs around the central atom as far apart as possible. In PCl₅ she notices two kinds of P–Cl bonds: three lie in one plane at 120° to each other, and two lie above and below that plane. Measurements from the literature show that the two vertical bonds are longer than the three in the plane. She concludes that hybridisation and electron-pair repulsion together explain the shapes.",
+    "correctAnswer": "(1) sp² (2) Trigonal bipyramidal (3) Each axial bond pair is at 90° to three equatorial bond pairs and suffers more repulsion, so axial bonds are pushed out and are longer (weaker). (4) 180° (linear, sp hybridised Be)",
+    "solution": "(1) B has 3 bond pairs and no lone pair → sp², trigonal planar. (2) P has 5 bond pairs → sp³d → trigonal bipyramidal. (3) Axial pairs have three 90° interactions with equatorial pairs; equatorial pairs have only two 90° interactions, so axial bonds feel more repulsion and lengthen. (4) Be has 2 bond pairs → sp → linear, 180°.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Bonding and Molecular Structure",
+    "subParts": [
+      {
+        "questionText": "What is the hybridisation of boron in BF₃?",
+        "correctAnswer": "sp²",
+        "marks": 1
+      },
+      {
+        "questionText": "Name the shape of the PCl₅ molecule.",
+        "correctAnswer": "Trigonal bipyramidal",
+        "marks": 1
+      },
+      {
+        "questionText": "Why are the two axial P–Cl bonds longer than the three equatorial bonds?",
+        "correctAnswer": "Each axial bond pair is at 90° to three equatorial bond pairs and suffers more repulsion, so axial bonds are pushed out and are longer (weaker).",
+        "marks": 1
+      },
+      {
+        "questionText": "What is the Cl–Be–Cl bond angle in BeCl₂?",
+        "correctAnswer": "180° (linear, sp hybridised Be)",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. When hydrogen gas is excited by an electric discharge, it emits light that, on passing through a prism, gives a line spectrum rather than a continuous one. Each line corresponds to an electron jumping from a higher orbit to a lower one, as explained by Bohr's model. Lines ending at n = 1 form the Lyman series, those ending at n = 2 form the Balmer series, and those ending at n = 3 form the Paschen series. The energy of the electron in the nth orbit is Eₙ = −13.6/n² eV. A sample of hydrogen atoms excited to n = 4 is observed in a laboratory.",
+    "correctAnswer": "(1) Balmer series (2) 6 (= n(n − 1)/2 = 4 × 3/2) (3) Ultraviolet region (4) 13.6 eV (E∞ − E₁ = 0 − (−13.6))",
+    "solution": "(1) Transitions ending at n = 2 have energies in the visible range (e.g. 656 nm red line). (2) Possible jumps: 4→3, 4→2, 4→1, 3→2, 3→1, 2→1 = 6 lines. (3) Jumps to n = 1 release the most energy → UV. (4) Ground state E₁ = −13.6 eV; removing the electron needs +13.6 eV.",
+    "difficulty": "easy",
+    "chapterName": "Structure of Atom",
+    "subParts": [
+      {
+        "questionText": "Which spectral series of hydrogen lies in the visible region?",
+        "correctAnswer": "Balmer series",
+        "marks": 1
+      },
+      {
+        "questionText": "What is the maximum number of spectral lines that can be emitted when electrons in a sample of hydrogen atoms return from n = 4 to n = 1?",
+        "correctAnswer": "6 (= n(n − 1)/2 = 4 × 3/2)",
+        "marks": 1
+      },
+      {
+        "questionText": "In which region of the electromagnetic spectrum does the Lyman series lie?",
+        "correctAnswer": "Ultraviolet region",
+        "marks": 1
+      },
+      {
+        "questionText": "What is the ionisation energy of a hydrogen atom in its ground state?",
+        "correctAnswer": "13.6 eV (E∞ − E₁ = 0 − (−13.6))",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. In a school laboratory, a student is asked to purify and identify organic compounds using different methods. She separates a mixture of two coloured dyes by paper chromatography; one dye moves 3.0 cm while the solvent front moves 7.5 cm from the starting line. She then purifies a sample of aniline, which is immiscible with water and decomposes near its boiling point, by passing steam through it. Next, she separates a mixture of two miscible liquids whose boiling points differ by only about 10 K. Finally, she purifies a sample of camphor that changes directly from solid to vapour on heating.",
+    "correctAnswer": "(1) R_f = 3.0/7.5 = 0.4 (2) Steam distillation (3) Fractional distillation (4) Sublimation",
+    "solution": "(1) R_f = distance moved by substance/distance moved by solvent front = 3.0/7.5 = 0.40. (2) Steam distillation suits steam-volatile, water-immiscible liquids that decompose at their boiling point, because the mixture boils below 373 K. (3) Small boiling-point difference → repeated vaporisation-condensation in a fractionating column. (4) Solids that sublime are purified by sublimation.",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques",
+    "subParts": [
+      {
+        "questionText": "Calculate the R_f value of the dye that moved 3.0 cm.",
+        "correctAnswer": "R_f = 3.0/7.5 = 0.4",
+        "marks": 1
+      },
+      {
+        "questionText": "Name the method used to purify aniline.",
+        "correctAnswer": "Steam distillation",
+        "marks": 1
+      },
+      {
+        "questionText": "Which method should be used for the two miscible liquids with close boiling points?",
+        "correctAnswer": "Fractional distillation",
+        "marks": 1
+      },
+      {
+        "questionText": "Name the technique used to purify camphor.",
+        "correctAnswer": "Sublimation",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. A student follows the decomposition of a compound A in solution at constant temperature by measuring its concentration at regular intervals. She records [A] = 0.80 M at t = 0, 0.40 M at t = 10 min, and 0.20 M at t = 20 min. She notices that the time taken for the concentration to halve stays the same throughout the experiment. From this she decides the order of the reaction and calculates its rate constant. She then predicts the concentration of A at later times without measuring it.",
+    "correctAnswer": "(1) First order, because the half-life is constant (independent of concentration). (2) 10 min (3) k = 0.693/t½ = 0.693/10 = 0.0693 min⁻¹ (4) 0.05 M (four half-lives: 0.80 → 0.40 → 0.20 → 0.10 → 0.05)",
+    "solution": "(1) [A] halves every 10 min regardless of its value → constant t½ → first order. (2) 0.80 → 0.40 takes 10 min. (3) For first order, k = 0.693/t½ = 0.0693 min⁻¹. (4) 40 min = 4 half-lives → [A] = 0.80/2⁴ = 0.05 M.",
+    "difficulty": "medium",
+    "chapterName": "Chemical Kinetics",
+    "subParts": [
+      {
+        "questionText": "What is the order of the reaction? Give a reason.",
+        "correctAnswer": "First order, because the half-life is constant (independent of concentration).",
+        "marks": 1
+      },
+      {
+        "questionText": "What is the half-life of the reaction?",
+        "correctAnswer": "10 min",
+        "marks": 1
+      },
+      {
+        "questionText": "Calculate the rate constant.",
+        "correctAnswer": "k = 0.693/t½ = 0.693/10 = 0.0693 min⁻¹",
+        "marks": 1
+      },
+      {
+        "questionText": "What will be the concentration of A after 40 min?",
+        "correctAnswer": "0.05 M (four half-lives: 0.80 → 0.40 → 0.20 → 0.10 → 0.05)",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. A Daniell cell is set up by dipping a zinc rod into 1 M ZnSO₄ solution and a copper rod into 1 M CuSO₄ solution. The two solutions are connected by a salt bridge made of KCl in agar-agar, and the rods are joined through a voltmeter. The voltmeter shows a reading close to 1.10 V. Over time, the zinc rod becomes thinner and a reddish-brown deposit builds up on the copper rod. (E°(Zn²⁺/Zn) = −0.76 V, E°(Cu²⁺/Cu) = +0.34 V)",
+    "correctAnswer": "(1) The zinc electrode (Zn → Zn²⁺ + 2e⁻) (2) Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s) (3) It completes the inner circuit and keeps both solutions electrically neutral (prevents charge build-up). (4) From the zinc rod to the copper rod (anode to cathode)",
+    "solution": "(1) Zn has the lower reduction potential, so it is oxidised → anode (rod thins). (2) Add half-reactions: Zn → Zn²⁺ + 2e⁻ and Cu²⁺ + 2e⁻ → Cu. (3) Ions from the salt bridge migrate to balance charge in each half-cell. (4) Electrons released at Zn travel through the wire to Cu, where Cu²⁺ is reduced. E°cell = 0.34 − (−0.76) = 1.10 V.",
+    "difficulty": "easy",
+    "chapterName": "Electrochemistry",
+    "subParts": [
+      {
+        "questionText": "Which electrode acts as the anode?",
+        "correctAnswer": "The zinc electrode (Zn → Zn²⁺ + 2e⁻)",
+        "marks": 1
+      },
+      {
+        "questionText": "Write the overall cell reaction.",
+        "correctAnswer": "Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)",
+        "marks": 1
+      },
+      {
+        "questionText": "State one function of the salt bridge.",
+        "correctAnswer": "It completes the inner circuit and keeps both solutions electrically neutral (prevents charge build-up).",
+        "marks": 1
+      },
+      {
+        "questionText": "In which direction do electrons flow in the external circuit?",
+        "correctAnswer": "From the zinc rod to the copper rod (anode to cathode)",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. Glucose, C₆H₁₂O₆, is the most common monosaccharide. Its open-chain structure was worked out from several reactions. On prolonged heating with HI it gives n-hexane, and with bromine water it is oxidised to gluconic acid. With acetic anhydride it forms a pentaacetate. However, glucose does not give Schiff's test and does not form an addition product with NaHSO₃, which led chemists to propose a cyclic (ring) structure as well.",
+    "correctAnswer": "(1) All six carbon atoms are joined in a straight (unbranched) chain. (2) An aldehyde (–CHO) group (3) The presence of five –OH groups (on different carbon atoms). (4) Glucose does not give Schiff's test / does not react with NaHSO₃ (no free –CHO), explained by the cyclic hemiacetal structure.",
+    "solution": "(1) Complete reduction to CH₃(CH₂)₄CH₃ shows a straight C₆ chain. (2) Bromine water, a mild oxidant, converts –CHO to –COOH without changing the carbon count. (3) Acetylation of each –OH gives five acetate groups → five –OH. (4) A free aldehyde should react with Schiff's reagent and NaHSO₃; it doesn't, because in solution glucose exists mainly as a six-membered ring in which C1 forms a hemiacetal with the C5 –OH.",
+    "difficulty": "medium",
+    "chapterName": "Biomolecules",
+    "subParts": [
+      {
+        "questionText": "What does the formation of n-hexane with HI show about glucose?",
+        "correctAnswer": "All six carbon atoms are joined in a straight (unbranched) chain.",
+        "marks": 1
+      },
+      {
+        "questionText": "Which functional group is indicated by oxidation to gluconic acid with bromine water?",
+        "correctAnswer": "An aldehyde (–CHO) group",
+        "marks": 1
+      },
+      {
+        "questionText": "What does the formation of a pentaacetate indicate?",
+        "correctAnswer": "The presence of five –OH groups (on different carbon atoms).",
+        "marks": 1
+      },
+      {
+        "questionText": "Which observation could not be explained by the open-chain structure?",
+        "correctAnswer": "Glucose does not give Schiff's test / does not react with NaHSO₃ (no free –CHO), explained by the cyclic hemiacetal structure.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "case",
+    "questionText": "Read the passage and answer the questions that follow. Amines are organic derivatives of ammonia and behave as Lewis bases because of the lone pair on nitrogen. Aromatic amines such as aniline are much weaker bases than aliphatic amines like methylamine. Aniline reacts with nitrous acid, made in situ from NaNO₂ and HCl, in the cold to give benzenediazonium chloride. This salt is very useful in synthesis: for example, it couples with phenol in alkaline solution to give a brightly coloured azo dye. Primary aliphatic amines can be made by Gabriel phthalimide synthesis, but this method fails for aromatic amines.",
+    "correctAnswer": "(1) In aniline the N lone pair is delocalised into the benzene ring by resonance, so it is less available to accept a proton; in methylamine the +I effect of CH₃ increases electron density on N. (2) 273–278 K (0–5 °C) (3) 4-Hydroxyazobenzene (p-hydroxyazobenzene), an orange dye (4) Aryl halides do not undergo nucleophilic substitution with the phthalimide anion.",
+    "solution": "(1) Resonance delocalisation of the lone pair lowers basicity of aniline. (2) Diazonium salts decompose above about 5 °C, so the reaction is done in ice. (3) The diazonium ion attacks the para position of the phenoxide ion: C₆H₅N₂⁺Cl⁻ + C₆H₅OH + OH⁻ → p-HOC₆H₄N=NC₆H₅ + Cl⁻ + H₂O. (4) The C–X bond in aryl halides has partial double-bond character, so SN2 by the phthalimide anion does not occur.",
+    "difficulty": "medium",
+    "chapterName": "Amines",
+    "subParts": [
+      {
+        "questionText": "Why is aniline a weaker base than methylamine?",
+        "correctAnswer": "In aniline the N lone pair is delocalised into the benzene ring by resonance, so it is less available to accept a proton; in methylamine the +I effect of CH₃ increases electron density on N.",
+        "marks": 1
+      },
+      {
+        "questionText": "State the temperature condition for preparing benzenediazonium chloride.",
+        "correctAnswer": "273–278 K (0–5 °C)",
+        "marks": 1
+      },
+      {
+        "questionText": "Name the product formed when benzenediazonium chloride couples with phenol in basic medium.",
+        "correctAnswer": "4-Hydroxyazobenzene (p-hydroxyazobenzene), an orange dye",
+        "marks": 1
+      },
+      {
+        "questionText": "Why can aniline not be prepared by Gabriel phthalimide synthesis?",
+        "correctAnswer": "Aryl halides do not undergo nucleophilic substitution with the phthalimide anion.",
+        "marks": 1
+      }
+    ]
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many structural (chain) isomers are possible for the alkane C₅H₁₂?",
+    "correctAnswer": "3",
+    "solution": "Step 1: Straight chain: pentane, CH₃CH₂CH₂CH₂CH₃. Step 2: One branch: 2-methylbutane, (CH₃)₂CHCH₂CH₃. Step 3: Two branches on one carbon: 2,2-dimethylpropane, C(CH₃)₄. Total = 3.",
+    "difficulty": "easy",
+    "chapterName": "Hydrocarbons"
+  },
+  {
+    "kind": "integer",
+    "questionText": "What is the maximum number of electrons that can be present in the shell with principal quantum number n = 3?",
+    "correctAnswer": "18",
+    "solution": "Step 1: Maximum electrons in a shell = 2n². Step 2: For n = 3, 2 × 3² = 18 (3s: 2, 3p: 6, 3d: 10).",
+    "difficulty": "easy",
+    "chapterName": "Structure of Atom"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many moles of O₂ are required for the complete combustion of 2 mol of propane (C₃H₈)?",
+    "correctAnswer": "10",
+    "solution": "Step 1: Balanced equation: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O (O: 10 = 6 + 4 ✓). Step 2: 1 mol propane needs 5 mol O₂, so 2 mol needs 10 mol O₂.",
+    "difficulty": "easy",
+    "chapterName": "Some Basic Concepts of Chemistry"
+  },
+  {
+    "kind": "integer",
+    "questionText": "50 mL of 0.2 M HCl is mixed with 50 mL of 0.18 M NaOH at 298 K. What is the pH of the resulting solution?",
+    "correctAnswer": "2",
+    "solution": "Step 1: mmol HCl = 50 × 0.2 = 10; mmol NaOH = 50 × 0.18 = 9. Step 2: Excess H⁺ = 10 − 9 = 1 mmol in a total volume of 100 mL. Step 3: [H⁺] = 1/100 = 0.01 M. Step 4: pH = −log(10⁻²) = 2.",
+    "difficulty": "medium",
+    "chapterName": "Equilibrium"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many lone pairs of electrons are present on the central xenon atom in XeF₂?",
+    "correctAnswer": "3",
+    "solution": "Step 1: Xe has 8 valence electrons. Step 2: Two Xe–F bonds use 2 of Xe's electrons. Step 3: Remaining 6 electrons = 3 lone pairs (5 pairs in all → sp³d, linear molecule with lone pairs equatorial).",
+    "difficulty": "medium",
+    "chapterName": "Chemical Bonding and Molecular Structure"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many σ bonds are present in one molecule of but-1-en-3-yne (CH₂=CH–C≡CH)?",
+    "correctAnswer": "7",
+    "solution": "Step 1: C–H bonds: CH₂ (2) + CH (1) + ≡CH (1) = 4 σ bonds. Step 2: C–C linkages: C1=C2, C2–C3, C3≡C4, each containing exactly one σ bond = 3 σ bonds. Step 3: Total σ = 4 + 3 = 7 (plus 3 π bonds).",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "integer",
+    "questionText": "In neutral or faintly alkaline solution, MnO₄⁻ is reduced to MnO₂. How many electrons are gained per MnO₄⁻ ion?",
+    "correctAnswer": "3",
+    "solution": "Step 1: Oxidation state of Mn in MnO₄⁻: x + 4(−2) = −1 → x = +7. Step 2: In MnO₂: x + 2(−2) = 0 → x = +4. Step 3: Electrons gained = 7 − 4 = 3. (MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻.)",
+    "difficulty": "medium",
+    "chapterName": "Redox Reactions"
+  },
+  {
+    "kind": "integer",
+    "questionText": "A system absorbs 50 J of heat and does 20 J of work on the surroundings. What is the change in its internal energy (in J)?",
+    "correctAnswer": "30",
+    "solution": "Step 1: First law: ΔU = q + w (IUPAC sign convention). Step 2: Heat absorbed → q = +50 J; work done by the system → w = −20 J. Step 3: ΔU = 50 − 20 = +30 J.",
+    "difficulty": "easy",
+    "chapterName": "Thermodynamics"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many α-hydrogen atoms are available for hyperconjugation in the isopropyl carbocation, (CH₃)₂CH⁺?",
+    "correctAnswer": "6",
+    "solution": "Step 1: α-Hydrogens are those on carbon atoms directly attached to the positively charged carbon. Step 2: The cationic carbon is bonded to two CH₃ groups. Step 3: 2 × 3 = 6 α-hydrogens. (The H on the cationic carbon itself does not count.)",
+    "difficulty": "medium",
+    "chapterName": "Organic Chemistry – Some Basic Principles and Techniques"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many elements are present in the sixth period of the modern periodic table?",
+    "correctAnswer": "32",
+    "solution": "Step 1: Period 6 fills 6s, 4f, 5d and 6p orbitals. Step 2: Orbitals: 1 (6s) + 7 (4f) + 5 (5d) + 3 (6p) = 16 orbitals. Step 3: Each holds 2 electrons → 32 elements (Cs, Z = 55 to Rn, Z = 86).",
+    "difficulty": "medium",
+    "chapterName": "Classification of Elements and Periodicity in Properties"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many geometrical isomers are possible for the octahedral complex [Co(NH₃)₃Cl₃]?",
+    "correctAnswer": "2",
+    "solution": "Step 1: An octahedral MA₃B₃ complex can have the three identical ligands on one triangular face (facial, fac) or around a meridian (meridional, mer). Step 2: So there are 2 geometrical isomers. (Neither is optically active.)",
+    "difficulty": "medium",
+    "chapterName": "Coordination Compounds"
+  },
+  {
+    "kind": "integer",
+    "questionText": "What is the van't Hoff factor (i) of Al₂(SO₄)₃ in a very dilute aqueous solution, assuming complete dissociation?",
+    "correctAnswer": "5",
+    "solution": "Step 1: Al₂(SO₄)₃ → 2Al³⁺ + 3SO₄²⁻. Step 2: Particles per formula unit = 2 + 3 = 5, so i = 5.",
+    "difficulty": "easy",
+    "chapterName": "Solutions"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many faradays of charge are needed to reduce 1 mol of Cr₂O₇²⁻ ions to Cr³⁺ ions?",
+    "correctAnswer": "6",
+    "solution": "Step 1: Cr in Cr₂O₇²⁻: 2x + 7(−2) = −2 → x = +6. Step 2: Each Cr goes from +6 to +3 → gains 3e⁻; two Cr atoms gain 6e⁻. Step 3: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O, so 6 F per mole.",
+    "difficulty": "medium",
+    "chapterName": "Electrochemistry"
+  },
+  {
+    "kind": "integer",
+    "questionText": "The half-life of a first-order reaction is 15 min. How long (in minutes) will it take for 75% of the reactant to be consumed?",
+    "correctAnswer": "30",
+    "solution": "Step 1: 75% consumed means 25% = 1/4 remains. Step 2: 1 → 1/2 → 1/4 is two half-lives. Step 3: Time = 2 × 15 = 30 min. (Check: t = (2.303/k) log 4 = 2 × 0.693/k = 2t½.)",
+    "difficulty": "medium",
+    "chapterName": "Chemical Kinetics"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many unpaired electrons are present in the Mn²⁺ ion? (Mn, Z = 25)",
+    "correctAnswer": "5",
+    "solution": "Step 1: Mn = [Ar] 3d⁵ 4s². Step 2: Mn²⁺ loses both 4s electrons → [Ar] 3d⁵. Step 3: By Hund's rule, the five 3d electrons occupy the five d orbitals singly → 5 unpaired.",
+    "difficulty": "easy",
+    "chapterName": "d and f Block Elements"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many stereoisomers are possible for 2,3-dichlorobutane (CH₃CHClCHClCH₃)?",
+    "correctAnswer": "3",
+    "solution": "Step 1: C2 and C3 are both stereocentres, so up to 2² = 4 configurations: (2R,3R), (2S,3S), (2R,3S), (2S,3R). Step 2: The molecule has two identical halves, so (2R,3S) and (2S,3R) are the same compound — a meso form with an internal plane of symmetry. Step 3: Stereoisomers = one pair of enantiomers + one meso = 3.",
+    "difficulty": "hard",
+    "chapterName": "Haloalkanes and Haloarenes"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many structurally isomeric alcohols have the molecular formula C₄H₁₀O?",
+    "correctAnswer": "4",
+    "solution": "Step 1: Butane chain: butan-1-ol (CH₃CH₂CH₂CH₂OH) and butan-2-ol (CH₃CH(OH)CH₂CH₃). Step 2: Isobutane chain: 2-methylpropan-1-ol ((CH₃)₂CHCH₂OH) and 2-methylpropan-2-ol ((CH₃)₃COH). Step 3: Total = 4 alcohols (ethers of C₄H₁₀O are not counted).",
+    "difficulty": "medium",
+    "chapterName": "Alcohols Phenols and Ethers"
+  },
+  {
+    "kind": "integer",
+    "questionText": "A mixture of ethanal and propanal is treated with dilute NaOH. Ignoring stereoisomers, how many different β-hydroxy aldehydes (aldol products) can form?",
+    "correctAnswer": "4",
+    "solution": "Step 1: Both aldehydes have α-hydrogens, so each can act as the nucleophile (enolate) and each as the electrophile (carbonyl). Step 2: Products: ethanal + ethanal → CH₃CH(OH)CH₂CHO; propanal + propanal → CH₃CH₂CH(OH)CH(CH₃)CHO; ethanal enolate + propanal → CH₃CH₂CH(OH)CH₂CHO; propanal enolate + ethanal → CH₃CH(OH)CH(CH₃)CHO. Step 3: Total = 2 self + 2 cross = 4.",
+    "difficulty": "hard",
+    "chapterName": "Aldehydes Ketones and Carboxylic Acids"
+  },
+  {
+    "kind": "integer",
+    "questionText": "Ethanamine (C₂H₅NH₂) is treated with excess iodomethane until a quaternary ammonium salt is formed. How many molecules of CH₃I react with one molecule of ethanamine?",
+    "correctAnswer": "3",
+    "solution": "Step 1: Each CH₃I replaces one N–H hydrogen (or adds a methyl to the lone pair). Step 2: C₂H₅NH₂ → C₂H₅NHCH₃ → C₂H₅N(CH₃)₂ uses 2 CH₃I (2 H replaced). Step 3: The tertiary amine adds one more CH₃I to give C₂H₅N(CH₃)₃⁺ I⁻. Total = 3.",
+    "difficulty": "medium",
+    "chapterName": "Amines"
+  },
+  {
+    "kind": "integer",
+    "questionText": "How many chiral (asymmetric) carbon atoms are present in the open-chain form of D-glucose?",
+    "correctAnswer": "4",
+    "solution": "Step 1: Open-chain glucose: CHO–CH(OH)–CH(OH)–CH(OH)–CH(OH)–CH₂OH. Step 2: C1 (CHO) and C6 (CH₂OH) are not chiral. Step 3: C2, C3, C4 and C5 each carry four different groups → 4 chiral carbons (giving 2⁴ = 16 aldohexose stereoisomers).",
+    "difficulty": "medium",
+    "chapterName": "Biomolecules"
+  }
+]

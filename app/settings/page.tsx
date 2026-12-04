@@ -52,7 +52,7 @@ export default function SettingsPage() {
       </SiteHeader>
 
       <main className="container mx-auto max-w-xl px-4 py-12 space-y-6">
-        <Card className="rounded-2xl shadow-soft">
+        <Card>
           <CardHeader>
             <CardTitle>Admin status</CardTitle>
             <p className="text-sm text-muted-foreground">
@@ -70,14 +70,14 @@ export default function SettingsPage() {
                 value={token}
                 onChange={(e) => setToken(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && token && load()}
-                className="mt-1 h-11"
+                className="mt-1.5"
               />
             </div>
-            <Button onClick={load} disabled={!token || loading} className="h-11 w-full rounded-full">
+            <Button onClick={load} disabled={!token || loading} className="w-full">
               {loading ? "Checking…" : "Show status"}
             </Button>
             {error && (
-              <p role="alert" className="flex items-center gap-2 rounded-xl border border-tone-coral-border bg-tone-coral-soft p-3 text-sm text-tone-coral-fg">
+              <p role="alert" className="flex items-center gap-2 rounded-2xl border border-tone-coral-border bg-tone-coral-soft p-3 text-sm text-tone-coral-fg">
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
                 {error}
               </p>
@@ -86,7 +86,7 @@ export default function SettingsPage() {
         </Card>
 
         {status && (
-          <Card className="rounded-2xl shadow-soft">
+          <Card>
             <CardContent className="space-y-4 pt-6 text-sm">
               <div>
                 <p className="font-medium mb-1">AI providers (in fallback order)</p>

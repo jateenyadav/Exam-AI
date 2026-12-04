@@ -28,7 +28,10 @@ export const POST = route(async (req) => {
   // Idempotent: a retried request doesn't add the section twice.
   const existing = await prisma.question.count({ where: { sessionId, section: plan.section.code } });
   if (existing === 0) {
-    const questions = await generateSectionQuestions(session.mode as ExamMode, session.subject, chapters, plan.section, plan.startNumber, SECTION_BUDGET_MS);
+    // Questions the paper already has, so a bank fallback picks different ones.
+    const sofar = await prisma.question.findMany({ where: { sessionId }, select: { questionText: true } });
+    const used = new Set(sofar.map((q) => q.questionText));
+    const questions = await generateSectionQuestions(session.mode as ExamMode, session.subject, chapters, plan.section, plan.startNumber, SECTION_BUDGET_MS, used);
     await prisma.question.createMany({ data: questions.map((q) => ({ ...q, sessionId })) });
   }
   return NextResponse.json({ index, ready: true });

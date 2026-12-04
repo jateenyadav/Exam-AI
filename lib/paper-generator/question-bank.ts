@@ -1,4 +1,8 @@
 import { ExamMode, SectionPattern, getChaptersForSubject } from "@/lib/syllabus";
+import physicsBank from "./bank/physics.json";
+import chemistryBank from "./bank/chemistry.json";
+import mathematicsBank from "./bank/mathematics.json";
+import englishBank from "./bank/english.json";
 
 interface Q {
   questionText: string;
@@ -8,6 +12,8 @@ interface Q {
   difficulty: "easy" | "medium" | "hard";
   chapterName: string;
   hasSubParts?: boolean;
+  /** Set when the chapter name exists in both classes (e.g. maths "Probability"). */
+  classLevel?: 11 | 12;
   subParts?: { questionText: string; correctAnswer: string; marks: number }[];
 }
 
@@ -157,6 +163,39 @@ const banks: Record<string, Q[]> = {
   integer: integerType,
 };
 
+// The large written bank (lib/paper-generator/bank/*.json), merged into the pools above.
+type BankItem = Q & { kind: "mcq" | "short" | "long" | "case" | "integer"; options?: string[] };
+for (const [subject, items] of [
+  ["physics", physicsBank],
+  ["chemistry", chemistryBank],
+  ["mathematics", mathematicsBank],
+  ["english", englishBank],
+] as [string, BankItem[]][]) {
+  for (const { kind, ...q } of items) {
+    const key = kind === "integer" ? "integer" : `${subject}_${kind}`;
+    // english_long / english_case start out pointing at the same small array: copy before adding.
+    banks[key] = [...(banks[key] ?? []), q as Q];
+  }
+}
+banks.english_case = banks.english_long;
+
+/** English sections ask for different skills: match the bank item to the section, not just its type. */
+function englishSkill(chapterName: string): "reading" | "writing" | "grammar" | "literature" {
+  const c = chapterName.toLowerCase();
+  if (c.includes("reading") || c.includes("note making")) return "reading";
+  if (c.includes("writing")) return "writing";
+  if (c.includes("grammar") || c.includes("vocabulary")) return "grammar";
+  return "literature";
+}
+function sectionSkill(section: SectionPattern): ReturnType<typeof englishSkill> | null {
+  const n = section.name.toLowerCase();
+  if (n.includes("reading")) return "reading";
+  if (n.includes("writing")) return "writing";
+  if (n.includes("grammar")) return "grammar";
+  if (n.includes("literature")) return "literature";
+  return null;
+}
+
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -204,7 +243,9 @@ export function getLocalQuestions(
   mode: ExamMode,
   subject: string,
   chapters: string[],
-  section: SectionPattern
+  section: SectionPattern,
+  /** Question texts already used in this paper. Sections that share a pool skip them while they can, and new picks are added. */
+  used?: Set<string>
 ): Q[] {
   const subj = sectionSubject(subject, section);
   const type = section.type;
@@ -224,22 +265,34 @@ export function getLocalQuestions(
       if (pool.length) break;
     }
   }
+  if (subj === "english") {
+    const skill = sectionSkill(section);
+    if (skill) {
+      const all = [...(banks.english_short ?? []), ...(banks.english_long ?? []), ...(type === "mcq" ? banks.english_mcq ?? [] : [])];
+      const match = Array.from(new Set(all)).filter((q) => englishSkill(q.chapterName) === skill && (skill !== "reading" || q.subParts?.length));
+      if (match.length) pool = match;
+    }
+  }
   if (!pool.length) {
     // Last resort: any of this subject's MCQs/short answers.
     pool = [...(banks[`${subj}_mcq`] ?? []), ...(banks[`${subj}_short`] ?? [])];
   }
-  if (type === "multiple_correct") {
-    pool = pool.map((q) => ({
-      ...q,
-      questionText: q.questionText.replace("Which of the following", "Which of the following (one or more correct)"),
-    }));
+  // CBSE papers: keep to this class's chapters when the bank has enough of them.
+  if (mode === "class11" || mode === "class12") {
+    const level = mode === "class11" ? 11 : 12;
+    const own = pool.filter((q) => subjectChapters.has(q.chapterName) && (!q.classLevel || q.classLevel === level));
+    if (own.length >= Math.min(section.questionCount, pool.length)) pool = own;
+    else if (own.length) pool = [...own, ...pool.filter((q) => !own.includes(q))];
   }
   // Prefer questions from the chapters the student picked.
   const picked = new Set(chapters);
   pool = [...pool].sort((a, b) => Number(picked.has(b.chapterName)) - Number(picked.has(a.chapterName)));
 
   // Shuffle within "picked chapter" and "other chapter" groups, keeping picked ones first.
-  const shuffled = [...shuffle(pool.filter((q) => picked.has(q.chapterName))), ...shuffle(pool.filter((q) => !picked.has(q.chapterName)))];
+  // Questions not yet used in this paper come before any repeats.
+  const fresh = (q: Q) => !used?.has(q.questionText);
+  const ordered = (qs: Q[]) => [...shuffle(qs.filter((q) => picked.has(q.chapterName))), ...shuffle(qs.filter((q) => !picked.has(q.chapterName)))];
+  const shuffled = [...ordered(pool.filter(fresh)), ...ordered(pool.filter((q) => !fresh(q)))];
   const result: Q[] = [];
 
   for (let i = 0; i < section.questionCount; i++) {
@@ -263,5 +316,12 @@ export function getLocalQuestions(
     });
   }
 
+  if (used) for (const q of result) used.add(q.questionText);
+  if (type === "multiple_correct") {
+    return result.map((q) => ({
+      ...q,
+      questionText: q.questionText.replace("Which of the following", "Which of the following (one or more correct)"),
+    }));
+  }
   return result;
 }

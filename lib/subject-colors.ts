@@ -41,11 +41,11 @@ const STYLES: Record<string, SubjectStyle> = {
   mathematics: {
     label: "Mathematics",
     icon: Sigma,
-    chip: "bg-tone-violet-soft text-tone-violet-fg border-tone-violet-border",
-    tile: "bg-tone-violet-soft text-tone-violet-fg",
-    bar: "bg-tone-violet",
-    text: "text-tone-violet-fg",
-    ring: "border-tone-violet ring-tone-violet/25",
+    chip: "bg-tone-lemon-soft text-tone-lemon-fg border-tone-lemon-border",
+    tile: "bg-tone-lemon-soft text-tone-lemon-fg",
+    bar: "bg-tone-lemon",
+    text: "text-tone-lemon-fg",
+    ring: "border-tone-lemon ring-tone-lemon/25",
   },
   english: {
     label: "English",

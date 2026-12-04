@@ -49,6 +49,40 @@ describe("AI provider fallback", () => {
     expect(callOpenRouter).toHaveBeenCalledOnce();
   });
 
+  it("tries the same provider once more when it is busy (503), before moving on", async () => {
+    delete process.env.OPENROUTER_API_KEY;
+    vi.mocked(callGemini).mockReset();
+    vi.mocked(callGemini)
+      .mockRejectedValueOnce(new Error('{"error":{"code":503,"message":"This model is currently experiencing high demand."}}'))
+      .mockResolvedValueOnce('{"answer":7}');
+    await expect(generateJson(schema, { prompt: "p", system: "s" }, "busy")).resolves.toEqual({ answer: 7 });
+    expect(callGemini).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries Gemini on its fallback model after a busy or quota error", async () => {
+    delete process.env.OPENROUTER_API_KEY;
+    vi.mocked(callGemini).mockReset();
+    vi.mocked(callGemini).mockRejectedValueOnce(new Error("429 quota exceeded")).mockResolvedValueOnce('{"answer":3}');
+    await expect(generateJson(schema, { prompt: "p", system: "s" }, "quota")).resolves.toEqual({ answer: 3 });
+    expect(vi.mocked(callGemini).mock.calls.map((c) => c[2])).toEqual(["gemini-flash-lite-latest", "gemini-3.1-flash-lite"]);
+  });
+
+  it("does not retry a quota error on a provider without a second model", async () => {
+    process.env.GROQ_API_KEY = "test-groq";
+    process.env.AI_PROVIDER = "groq";
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.OPENROUTER_API_KEY;
+    try {
+      vi.mocked(callGroq).mockReset();
+      vi.mocked(callGroq).mockRejectedValue(new Error("429 rate limit"));
+      await expect(generateJson(schema, { prompt: "p", system: "s" }, "quota")).rejects.toThrow(/All AI providers failed/);
+      expect(callGroq).toHaveBeenCalledOnce();
+    } finally {
+      delete process.env.GROQ_API_KEY;
+      delete process.env.AI_PROVIDER;
+    }
+  });
+
   it("throws a clear error when every provider fails", async () => {
     vi.mocked(callGemini).mockRejectedValue(new Error("quota"));
     vi.mocked(callOpenRouter).mockRejectedValue(new Error("429"));

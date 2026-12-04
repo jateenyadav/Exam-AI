@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { scoreBand } from "@/lib/score-band";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +25,12 @@ export function ScoreRing({
   className?: string;
 }) {
   const pct = Math.max(0, Math.min(100, value));
+  // Start empty and fill on mount, so the ring sweeps round.
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setShown(pct));
+    return () => cancelAnimationFrame(id);
+  }, [pct]);
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
@@ -37,12 +46,12 @@ export function ScoreRing({
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
-          strokeDashoffset={c - (pct / 100) * c}
-          style={{ transition: "stroke-dashoffset 600ms ease-out" }}
+          strokeDashoffset={c - (shown / 100) * c}
+          style={{ transition: "stroke-dashoffset 1200ms cubic-bezier(.22,1,.36,1)", filter: "drop-shadow(0 3px 0 hsl(var(--foreground) / 0.12))" }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-bold leading-none tabular-nums">{label ?? `${Math.round(pct)}%`}</span>
+        <span className="font-display font-extrabold leading-none tabular-nums">{label ?? `${Math.round(pct)}%`}</span>
         {sublabel && <span className="mt-1 text-xs text-muted-foreground">{sublabel}</span>}
       </div>
     </div>
