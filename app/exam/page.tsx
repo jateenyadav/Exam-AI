@@ -86,11 +86,11 @@ export default function ExamPage() {
   useEffect(() => {
     if (!hydrated) return;
     if (isSubmitted && sessionId) {
-      router.push("/results?sessionId=" + sessionId);
+      router.replace("/results?sessionId=" + sessionId);
       return;
     }
     if (!sessionId) {
-      router.push("/setup");
+      router.replace("/setup");
       return;
     }
     if (questions.length > 0 || restoring) return;
@@ -105,7 +105,7 @@ export default function ExamPage() {
           if (!local) throw new Error("missing");
           const left = (new Date(local.startTime).getTime() + local.duration * 1000 - Date.now()) / 1000;
           if (local.status !== "active" || left <= 0) {
-            router.push("/results?sessionId=" + sessionId);
+            router.replace("/results?sessionId=" + sessionId);
             return;
           }
           store.resumeExam(sessionId, toExamQuestions(local), left, local.duration, await loadPhotos(sessionId));
@@ -116,7 +116,7 @@ export default function ExamPage() {
         if (!res.ok) throw new Error(String(res.status));
         const { session } = await res.json();
         if (session.status !== "active" || new Date(session.deadline).getTime() <= Date.now()) {
-          router.push("/results?sessionId=" + sessionId);
+          router.replace("/results?sessionId=" + sessionId);
           return;
         }
         const photos = await loadPhotos(sessionId);
@@ -125,7 +125,7 @@ export default function ExamPage() {
         store.resumeExam(sessionId, session.questions, secondsLeft, session.duration, photos);
         toast({ title: "Exam restored", description: "Your answers were kept. The timer kept running." });
       } catch {
-        router.push("/setup");
+        router.replace("/setup");
       } finally {
         setRestoring(false);
       }
@@ -268,7 +268,7 @@ export default function ExamPage() {
         // Device paper: keep the answers here; photos stay in IndexedDB until the results page marks them.
         device.updateSession(sessionId!, { answers, photoIds: Object.keys(answerImages), status: "submitted", autoSubmitted: auto });
         store.submitExam();
-        router.push("/results?sessionId=" + sessionId);
+        router.replace("/results?sessionId=" + sessionId);
         return;
       }
 
@@ -325,7 +325,7 @@ export default function ExamPage() {
 
       store.submitExam();
       void clearPhotosKeepingHeldBack();
-      router.push("/results?sessionId=" + sessionId);
+      router.replace("/results?sessionId=" + sessionId);
     } catch (error) {
       console.error("Submit error:", error);
       toast({ title: "Submission failed", description: "Please tap Submit again.", variant: "destructive" });

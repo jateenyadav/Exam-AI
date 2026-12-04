@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -27,17 +27,68 @@ import { XpBar } from "@/components/clay/xp-bar";
 
 const steps = ["Exam", "Subject", "Chapters", "You"];
 
+/** True when setup was reached by moving around inside ExamAce, so going back stays in the app.
+ *  Opened directly (new tab, outside link, refresh), there is no ExamAce page behind it. */
+function cameFromInsideApp(): boolean {
+  const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  if (!nav) return false;
+  return new URL(nav.name).pathname !== "/setup";
+}
+
 export default function SetupPage() {
   const router = useRouter();
   const { toast } = useToast();
   const store = useExamStore();
   const [step, setStep] = useState(0);
-  // "Practice weak topics" from the dashboard pre-selects mode, subject and chapters:
-  // jump straight to the chapter step so the student can review the picks.
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("practice") && store.mode && store.subject && store.selectedChapters.length) {
-      setStep(2);
+  // Each step gets its own browser history entry, so the phone/browser back button goes to the
+  // previous step instead of leaving setup. `depth` counts the step entries pushed on this visit.
+  const depthRef = useRef(0);
+  function saveStep(n: number, depth: number, push: boolean) {
+    const state = { ...window.history.state, setupStep: n, setupDepth: depth };
+    if (push) window.history.pushState(state, "");
+    else window.history.replaceState(state, "");
+    depthRef.current = depth;
+  }
+  function goForward() {
+    const next = step + 1;
+    saveStep(next, depthRef.current + 1, true);
+    setStep(next);
+  }
+  function goBack() {
+    if (depthRef.current > 0) {
+      window.history.back(); // the popstate listener below sets the step
+    } else if (step > 0) {
+      saveStep(step - 1, 0, false);
+      setStep(step - 1);
+    } else if (cameFromInsideApp()) {
+      router.back();
+    } else {
+      router.push("/");
     }
+  }
+  useEffect(() => {
+    // Furthest step the in-memory picks allow (they are lost on a hard reload).
+    const reachable = !store.mode ? 0 : !store.subject ? 1 : !store.selectedChapters.length ? 2 : 3;
+    const saved = window.history.state?.setupStep;
+    let start = 0;
+    if (typeof saved === "number") {
+      // Came back here from the exam or results: reopen the step this entry was on.
+      start = Math.min(saved, reachable);
+      depthRef.current = start === saved ? window.history.state?.setupDepth ?? 0 : 0;
+    } else if (new URLSearchParams(window.location.search).get("practice") && reachable >= 2) {
+      // "Practice weak topics" from the dashboard pre-selects mode, subject and chapters:
+      // jump straight to the chapter step so the student can review the picks.
+      start = 2;
+    }
+    if (start !== saved) saveStep(start, depthRef.current, false);
+    setStep(start);
+    const onPop = (e: PopStateEvent) => {
+      if (typeof e.state?.setupStep !== "number") return;
+      depthRef.current = e.state.setupDepth ?? 0;
+      setStep(e.state.setupStep);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [isLoading, setIsLoading] = useState(false);
@@ -504,15 +555,14 @@ export default function SetupPage() {
             variant="outline"
             size="lg"
             className="px-6"
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-            disabled={step === 0}
+            onClick={goBack}
           >
             <ArrowLeft aria-hidden />
             Back
           </Button>
 
           {step < 3 ? (
-            <Button size="lg" className="px-8" onClick={() => setStep((s) => s + 1)} disabled={!canProceed()}>
+            <Button size="lg" className="px-8" onClick={goForward} disabled={!canProceed()}>
               Next
               <ArrowRight aria-hidden />
             </Button>
