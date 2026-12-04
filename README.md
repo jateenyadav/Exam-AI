@@ -5,7 +5,7 @@
 
 **Live:** https://exam-ai-tau-bay.vercel.app
 
-[![ExamAce demo: generate a paper, sit the exam, get handwritten answers graded](docs/demo.gif)](docs/demo.mp4)
+[![ExamAce demo: pick an exam and chapters, sit a timed Quick 10, get marks, XP and an AI explanation](docs/demo.gif)](docs/demo.mp4)
 
 ▶ [Watch the full 20-second demo with sound](docs/demo.mp4)
 
