@@ -59,7 +59,7 @@ function DashNav({ onSignOut }: { onSignOut?: () => void }) {
         <TransitionLink
           href="/"
           aria-label="ExamAce home"
-          className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-10 min-w-10 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <LogoMark />
           <Wordmark className="hidden min-[380px]:inline" />

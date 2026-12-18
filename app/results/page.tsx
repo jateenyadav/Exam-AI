@@ -571,7 +571,7 @@ function ResultsContent() {
 
                   {!isCorrect && q.solution && (
                     <details className="group mt-3">
-                      <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 rounded font-mono text-[11px] uppercase tracking-[0.14em] text-primary hover:underline">
+                      <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded font-mono text-[11px] uppercase tracking-[0.14em] text-primary hover:underline">
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-open:rotate-90" aria-hidden />
                         See the full solution
                       </summary>

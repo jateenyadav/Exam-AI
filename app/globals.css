@@ -436,3 +436,15 @@
   background: radial-gradient(circle, hsl(205 96% 67%) 0 45%, transparent 47%);
   box-shadow: 0 0 24px hsl(205 96% 67% / 0.4);
 }
+
+/* Phones: no text under 12px. The mono micro-labels (9-11px) read too small on a handset. */
+@media (max-width: 639px) {
+  html .text-\[9px\],
+  html .text-\[10px\],
+  html .text-\[11px\],
+  html .eyebrow,
+  html .pp-stamp,
+  html .omr {
+    font-size: 12px;
+  }
+}

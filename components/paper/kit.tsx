@@ -45,7 +45,7 @@ export function AppBar({
         <TransitionLink
           href="/"
           aria-label="ExamAce home"
-          className="group flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex min-h-10 min-w-10 shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <LogoMark />
           <Wordmark className={cn(wordmark === "sm" && "hidden min-[380px]:inline")} />

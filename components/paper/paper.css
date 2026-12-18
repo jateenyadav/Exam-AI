@@ -167,6 +167,7 @@
   width: 100%;
   aspect-ratio: 1;
   max-width: 44px;
+  min-width: 40px;
   border-radius: 999px;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 12px;

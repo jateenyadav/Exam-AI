@@ -160,9 +160,9 @@
 /* ---------- Score chart ---------- */
 .chart-dot {
   position: absolute;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
   border-radius: 999px;
   display: grid;
   place-items: center;

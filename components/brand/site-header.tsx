@@ -41,7 +41,7 @@ export function SiteHeader({
   return (
     <header className={cn("z-50 px-3 pt-3 sm:px-4", sticky && "sticky top-0", className)}>
       <div className="container mx-auto flex h-14 items-center justify-between gap-2 rounded-full border border-border/80 bg-background/70 pl-3 pr-1.5 shadow-[0_10px_30px_-20px_hsl(var(--clay-drop)/0.6)] backdrop-blur-xl sm:pl-4">
-        <Link href="/" aria-label="ExamAce home" className="group flex shrink-0 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <Link href="/" aria-label="ExamAce home" className="group flex min-h-10 min-w-10 shrink-0 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <LogoMark />
           <Wordmark className={cn(compact && "hidden min-[400px]:inline")} />
         </Link>

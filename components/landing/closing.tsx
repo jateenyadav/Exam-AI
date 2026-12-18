@@ -87,7 +87,7 @@ export function Closing() {
 
         <div className="mt-28 grid gap-10 border-t border-border/70 pt-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <a href="#top" className="group inline-flex items-center gap-2.5" aria-label="ExamAce, back to top">
+            <a href="#top" className="group inline-flex min-h-10 items-center gap-2.5" aria-label="ExamAce, back to top">
               <LogoMark />
               <Wordmark />
             </a>

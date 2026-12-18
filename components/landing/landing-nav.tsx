@@ -48,7 +48,7 @@ export function LandingNav() {
           solid ? "border-border/80 bg-background/70 shadow-[0_10px_30px_-20px_hsl(var(--clay-drop)/0.7)] backdrop-blur-xl" : "border-transparent",
         )}
       >
-        <a href="#top" aria-label="ExamAce, back to top" className="group flex shrink-0 items-center gap-2.5 rounded-full pr-1">
+        <a href="#top" aria-label="ExamAce, back to top" className="group flex min-h-10 shrink-0 items-center gap-2.5 rounded-full pr-1">
           <LogoMark />
           <Wordmark className="hidden min-[360px]:inline" />
         </a>
