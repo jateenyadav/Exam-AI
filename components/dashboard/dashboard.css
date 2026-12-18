@@ -1,0 +1,369 @@
+/* Dashboard: a progress ledger. Paper sheets, red pen, OMR bubbles, one giant numeral. */
+
+.db-band {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 80% at 85% 0%, hsl(var(--glow) / 0.16), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, hsl(var(--pen) / 0.07), transparent 70%);
+}
+.db-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 39px, hsl(var(--foreground) / 0.045) 39px 40px);
+  mask-image: linear-gradient(to bottom, black, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 92%);
+}
+
+/* ---------- Entrance: everything inside [data-seen] plays once ---------- */
+.db-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+[data-seen="true"] .db-in,
+.db-in[data-seen="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Giant level numeral: outline, filled from the bottom by level progress ---------- */
+.lvl-num {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(9rem, 26vw, 21rem);
+  line-height: 0.78;
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+}
+.lvl-num .lvl-ghost {
+  color: hsl(var(--foreground) / 0.035);
+  -webkit-text-stroke: 1.5px hsl(var(--foreground) / 0.5);
+}
+.lvl-num .lvl-fill {
+  position: absolute;
+  inset: 0;
+  color: hsl(var(--primary));
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1600ms var(--ease-out) 350ms;
+}
+[data-seen="true"] .lvl-num .lvl-fill {
+  clip-path: inset(calc(100% - var(--fill, 0%)) 0 0 0);
+}
+.lvl-num .lvl-fill::after {
+  /* the waterline */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  top: calc(100% - var(--fill, 0%));
+  background: hsl(var(--primary));
+  box-shadow: 0 0 18px hsl(var(--glow) / 0.8);
+}
+
+/* XP rule with ticks */
+.xp-rule {
+  position: relative;
+  height: 14px;
+  background-image: repeating-linear-gradient(to right, hsl(var(--foreground) / 0.25) 0 1px, transparent 1px 10%);
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+.xp-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: hsl(var(--foreground) / 0.25);
+}
+.xp-rule > i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: hsl(var(--primary));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1400ms var(--ease-out) 500ms;
+  box-shadow: 0 0 14px hsl(var(--glow) / 0.7);
+}
+[data-seen="true"] .xp-rule > i {
+  transform: scaleX(var(--w, 0));
+}
+
+/* ---------- 14-day OMR streak sheet ---------- */
+.omr {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.22);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: hsl(var(--muted-foreground));
+  position: relative;
+}
+.omr[data-on="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: hsl(var(--foreground));
+  transform: scale(0);
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--d, 0) * 1ms + 400ms);
+}
+[data-seen="true"] .omr[data-on="true"]::before {
+  transform: scale(1);
+}
+.omr > span {
+  position: relative;
+}
+[data-seen="true"] .omr[data-on="true"] > span {
+  color: hsl(var(--background));
+  font-weight: 600;
+  transition: color 300ms;
+  transition-delay: calc(var(--d, 0) * 1ms + 500ms);
+}
+.omr[data-today="true"] {
+  box-shadow: inset 0 0 0 2px hsl(var(--pen));
+}
+
+/* ---------- Stat strip sparklines ---------- */
+.spark-bar {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  transition: transform 700ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 300ms);
+}
+[data-seen="true"] .spark-bar {
+  transform: scaleY(1);
+}
+.draw-x {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1500ms var(--ease-out) 300ms;
+}
+[data-seen="true"] .draw-x {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------- Score chart ---------- */
+.chart-dot {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 400ms, transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--d, 0) * 1ms + 600ms);
+}
+[data-seen="true"] .chart-dot {
+  opacity: 1;
+  transform: none;
+}
+.chart-dot > i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: hsl(var(--card));
+  box-shadow: 0 0 0 2.5px var(--c);
+  transition: transform 200ms var(--ease-out);
+}
+.chart-dot:hover > i,
+.chart-dot:focus-visible > i,
+.chart-dot[data-active="true"] > i {
+  transform: scale(1.5);
+  background: var(--c);
+}
+.chart-tip {
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 18px));
+  white-space: nowrap;
+  animation: tip-in 220ms var(--ease-out);
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 10px));
+  }
+}
+
+/* Subject bars */
+.sub-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1200ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 200ms);
+}
+[data-seen="true"] .sub-bar {
+  transform: scaleX(var(--w, 0));
+}
+
+/* ---------- Marked paper sheets ---------- */
+.sheet {
+  position: relative;
+  background: hsl(45 30% 97%);
+  color: hsl(225 30% 10%);
+  box-shadow: 0 0 0 1px hsl(45 12% 84%), 0 24px 50px -30px hsl(225 40% 5% / 0.6);
+  background-image:
+    linear-gradient(to right, transparent 2.6rem, hsl(4 74% 50% / 0.45) 2.6rem, hsl(4 74% 50% / 0.45) calc(2.6rem + 1px), transparent calc(2.6rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 27px, hsl(214 60% 50% / 0.14) 27px 28px);
+  background-position: 0 0, 0 64px;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sheet:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow: 0 0 0 1px hsl(45 12% 80%), 0 34px 60px -30px hsl(225 40% 5% / 0.7);
+  }
+}
+.sheet .muted {
+  color: hsl(222 10% 38%);
+}
+.pen {
+  color: hsl(4 74% 46%);
+}
+.pen-ring path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 500ms);
+}
+[data-seen="true"] .pen-ring path {
+  stroke-dashoffset: 0;
+}
+.xp-mark {
+  background: linear-gradient(transparent 45%, hsl(48 100% 62% / 0.9) 45% 90%, transparent 90%);
+}
+
+/* ---------- Badge stamps ---------- */
+.stamp-badge {
+  transition: transform 400ms var(--ease-out);
+}
+.stamp-badge[data-earned="true"] .stamp-ring {
+  box-shadow: inset 0 0 0 2px hsl(var(--pen)), inset 0 0 0 6px hsl(var(--card)), inset 0 0 0 7px hsl(var(--pen) / 0.6);
+  color: hsl(var(--pen));
+  transform: rotate(-8deg);
+}
+.stamp-badge[data-earned="false"] .stamp-ring {
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.2);
+  background-image: radial-gradient(circle, hsl(var(--foreground) / 0.06) 1px, transparent 1.5px);
+  background-size: 6px 6px;
+  color: hsl(var(--muted-foreground));
+}
+@media (hover: hover) and (pointer: fine) {
+  .stamp-badge:hover {
+    transform: translateY(-4px);
+  }
+  .stamp-badge[data-earned="true"]:hover .stamp-ring {
+    transform: rotate(0deg) scale(1.04);
+  }
+}
+.stamp-ring {
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stamp-thump {
+  opacity: 0;
+  transform: scale(1.6) rotate(-14deg);
+  transition: opacity 300ms, transform 500ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  transition-delay: calc(var(--d, 0) * 1ms + 200ms);
+}
+[data-seen="true"] .stamp-thump {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Blank answer sheet (empty state) ---------- */
+.blank-sheet {
+  background: hsl(45 30% 97%);
+  color: hsl(225 30% 10%);
+  box-shadow: 0 0 0 1px hsl(45 12% 84%), 0 40px 80px -40px hsl(225 40% 5% / 0.7);
+}
+.blank-sheet .bub {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.25px hsl(225 20% 30% / 0.45);
+}
+.blank-sheet .bub-hint {
+  animation: bub-hint 2.8s var(--ease-out) infinite;
+}
+@keyframes bub-hint {
+  0%,
+  40% {
+    background: transparent;
+  }
+  55%,
+  85% {
+    background: hsl(225 30% 12%);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-in,
+  .spark-bar,
+  .sub-bar,
+  .chart-dot,
+  .stamp-thump,
+  .draw-x,
+  .lvl-num .lvl-fill,
+  .xp-rule > i,
+  .omr[data-on="true"]::before,
+  .pen-ring path {
+    transition: none !important;
+  }
+  .db-in,
+  .chart-dot,
+  .stamp-thump {
+    opacity: 1;
+    transform: none;
+  }
+  .spark-bar {
+    transform: none;
+  }
+  .sub-bar {
+    transform: scaleX(var(--w, 0));
+  }
+  .draw-x {
+    clip-path: none;
+  }
+  .lvl-num .lvl-fill {
+    clip-path: inset(calc(100% - var(--fill, 0%)) 0 0 0);
+  }
+  .xp-rule > i {
+    transform: scaleX(var(--w, 0));
+  }
+  .omr[data-on="true"]::before {
+    transform: scale(1);
+  }
+  .omr[data-on="true"] > span {
+    color: hsl(var(--background));
+  }
+  .pen-ring path {
+    stroke-dashoffset: 0;
+  }
+  .blank-sheet .bub-hint {
+    animation: none;
+    background: hsl(225 30% 12%);
+  }
+}

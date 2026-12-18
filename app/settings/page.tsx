@@ -3,11 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
-import { SiteHeader } from "@/components/brand/site-header";
+import { AppBar, Eyebrow } from "@/components/paper/kit";
+import "@/components/paper/paper.css";
 import { AlertCircle } from "lucide-react";
 
 interface Status {
@@ -44,82 +43,90 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen">
-      <SiteHeader sticky={false}>
-        <Link href="/">
-          <Button variant="ghost" size="sm" className="h-10">Home</Button>
-        </Link>
-      </SiteHeader>
+    <div className="flex min-h-[100svh] flex-col">
+      <AppBar sticky={false}>
+        <Button asChild variant="ghost" size="sm" className="h-10">
+          <Link href="/">Home</Link>
+        </Button>
+      </AppBar>
 
-      <main className="container mx-auto max-w-xl px-4 py-12 space-y-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Admin status</CardTitle>
-            <p className="text-sm text-muted-foreground">
-              Configuration lives in environment variables (<code>GEMINI_API_KEY</code>, <code>OPENROUTER_API_KEY</code>,{" "}
-              <code>EMAIL_SMTP_*</code>…). This page only shows what is active. Enter the <code>ADMIN_TOKEN</code> to view it.
+      <main className="pp-band flex-1">
+        <div className="mx-auto w-full max-w-[640px] px-5 py-14 sm:px-8 sm:py-20">
+          <div className="pp-rise">
+            <Eyebrow>Admin</Eyebrow>
+            <h1 className="mt-4 text-[clamp(2.5rem,8vw,4rem)] font-semibold leading-[0.95] tracking-[-0.045em]">
+              Admin <span className="font-serif-i font-normal">status</span>
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Configuration lives in environment variables (<code className="font-mono text-foreground">GEMINI_API_KEY</code>, <code className="font-mono text-foreground">OPENROUTER_API_KEY</code>,{" "}
+              <code className="font-mono text-foreground">EMAIL_SMTP_*</code>…). This page only shows what is active. Enter the <code className="font-mono text-foreground">ADMIN_TOKEN</code> to view it.
             </p>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div>
-              <Label htmlFor="token">Admin token</Label>
-              <Input
-                id="token"
-                type="password"
-                autoComplete="off"
-                value={token}
-                onChange={(e) => setToken(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && token && load()}
-                className="mt-1.5"
-              />
-            </div>
-            <Button onClick={load} disabled={!token || loading} className="w-full">
+          </div>
+
+          <div className="pp-rise mt-10 rounded-2xl border pp-hair bg-background/60 p-5 backdrop-blur sm:p-7" style={{ ["--d" as string]: 120 }}>
+            <Label htmlFor="token" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              Admin token
+            </Label>
+            <Input
+              id="token"
+              type="password"
+              autoComplete="off"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && token && load()}
+              className="mt-2 h-12"
+            />
+            <Button onClick={load} disabled={!token || loading} className="mt-4 h-12 w-full">
               {loading ? "Checking…" : "Show status"}
             </Button>
             {error && (
-              <p role="alert" className="flex items-center gap-2 rounded-2xl border border-tone-coral-border bg-tone-coral-soft p-3 text-sm text-tone-coral-fg">
-                <AlertCircle className="h-4 w-4 shrink-0" aria-hidden />
+              <p role="alert" className="mt-4 flex items-center gap-2 rounded-xl border border-[hsl(var(--pen)/0.5)] bg-[hsl(var(--pen)/0.07)] p-3 text-sm">
+                <AlertCircle className="h-4 w-4 shrink-0 pen-ink" aria-hidden />
                 {error}
               </p>
             )}
-          </CardContent>
-        </Card>
+          </div>
 
-        {status && (
-          <Card>
-            <CardContent className="space-y-4 pt-6 text-sm">
-              <div>
-                <p className="font-medium mb-1">AI providers (in fallback order)</p>
-                {status.ai.providers.length ? (
-                  <div className="flex gap-2 flex-wrap">
-                    {status.ai.providers.map((p) => (
-                      <Badge key={p}>{p}</Badge>
+          {status && (
+            <dl className="pp-rise mt-8 divide-y divide-foreground/10 border-y pp-hair text-sm">
+              <div className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr]">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">AI providers (in fallback order)</dt>
+                <dd>
+                  {status.ai.providers.length ? (
+                    <div className="flex flex-wrap gap-2">
+                      {status.ai.providers.map((p) => (
+                        <span key={p} className="rounded-full border pp-hair px-2.5 py-0.5 font-mono text-xs">
+                          {p}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="pen-ink">None configured — set GEMINI_API_KEY (free in Google AI Studio).</p>
+                  )}
+                  <p className="mt-2 text-muted-foreground">
+                    Gemini model: {status.ai.geminiModel ?? "—"} · OpenRouter model: {status.ai.openrouterModel ?? "—"}
+                  </p>
+                </dd>
+              </div>
+              <div className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr]">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">E-mail reports</dt>
+                <dd className="text-muted-foreground">{status.email.configured ? `Enabled — from ${status.email.from}` : "Disabled (SMTP not configured)"}</dd>
+              </div>
+              <div className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr]">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Limits</dt>
+                <dd>
+                  <ul className="space-y-0.5 font-mono text-xs text-muted-foreground">
+                    {Object.entries(status.limits).map(([k, v]) => (
+                      <li key={k}>
+                        {k}: {v}
+                      </li>
                     ))}
-                  </div>
-                ) : (
-                  <p className="text-tone-coral-fg">None configured — set GEMINI_API_KEY (free in Google AI Studio).</p>
-                )}
-                <p className="text-muted-foreground mt-1">
-                  Gemini model: {status.ai.geminiModel ?? "—"} · OpenRouter model: {status.ai.openrouterModel ?? "—"}
-                </p>
+                  </ul>
+                </dd>
               </div>
-              <div>
-                <p className="font-medium mb-1">E-mail reports</p>
-                <p className="text-muted-foreground">{status.email.configured ? `Enabled — from ${status.email.from}` : "Disabled (SMTP not configured)"}</p>
-              </div>
-              <div>
-                <p className="font-medium mb-1">Limits</p>
-                <ul className="text-muted-foreground space-y-0.5">
-                  {Object.entries(status.limits).map(([k, v]) => (
-                    <li key={k}>
-                      {k}: {v}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        )}
+            </dl>
+          )}
+        </div>
       </main>
     </div>
   );

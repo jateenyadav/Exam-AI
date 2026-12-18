@@ -36,7 +36,7 @@ export function ScoreRing({
   return (
     <div className={cn("relative inline-flex shrink-0 items-center justify-center", className)} style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="hsl(var(--muted))" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="hsl(var(--foreground) / 0.1)" strokeWidth={Math.max(1, stroke / 3)} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -47,7 +47,7 @@ export function ScoreRing({
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c - (shown / 100) * c}
-          style={{ transition: "stroke-dashoffset 1200ms cubic-bezier(.22,1,.36,1)", filter: "drop-shadow(0 3px 0 hsl(var(--foreground) / 0.12))" }}
+          style={{ transition: "stroke-dashoffset 1600ms cubic-bezier(.22,1,.36,1)", filter: `drop-shadow(0 0 6px ${color ?? scoreBand(pct).stroke})` }}
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">

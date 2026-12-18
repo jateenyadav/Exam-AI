@@ -1,0 +1,523 @@
+/* Landing page only. Ink & Paper: blue ballpoint, red pen, a yellow marker, on graphite or paper. */
+
+.ink-fallback {
+  background:
+    radial-gradient(60% 70% at 78% 40%, hsl(var(--glow) / 0.22), transparent 70%),
+    radial-gradient(40% 50% at 20% 90%, hsl(var(--glow) / 0.1), transparent 70%),
+    hsl(var(--background));
+}
+
+/* Faint ruled lines of an answer sheet, fading out to the edges. */
+.ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 39px, hsl(var(--foreground) / 0.045) 39px 40px);
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+.ruled::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(1rem, 7vw, 6rem);
+  width: 1px;
+  background: hsl(var(--pen) / 0.25);
+}
+
+/* ---------- Hero entrance (runs once; the gate in layout.tsx holds it until the fonts are in) ---------- */
+.hl-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+html.ea-enter .hl-char {
+  opacity: 0;
+  transform: translateY(0.55em) rotate(4deg);
+  filter: blur(6px);
+}
+html.ea-enter.ea-ready .hl-char,
+html.ea-enter.ea-enter-done .hl-char {
+  animation: hl-in 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 22ms + 80ms);
+}
+@keyframes hl-in {
+  from { opacity: 0; transform: translateY(0.55em) rotate(4deg); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+html.ea-enter [data-enter] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+html.ea-enter.ea-ready [data-enter],
+html.ea-enter.ea-enter-done [data-enter] {
+  animation: enter-up 900ms var(--ease-out) both;
+  animation-delay: var(--d, 600ms);
+}
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The highlighter stroke draws itself behind the serif words. */
+.hl-mark {
+  position: relative;
+  white-space: nowrap;
+}
+.hl-mark::before {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.08em;
+  bottom: 0.02em;
+  height: 0.86em;
+  background: hsl(var(--marker) / 0.85);
+  border-radius: 0.1em 0.3em 0.2em 0.35em;
+  transform-origin: left center;
+  transform: scaleX(1) skewX(-8deg);
+  z-index: -1;
+  mix-blend-mode: normal;
+}
+.dark .hl-mark::before {
+  background: hsl(var(--marker) / 0.9);
+}
+.hl-mark .hl-char {
+  color: hsl(var(--ink));
+}
+html.ea-enter .hl-mark::before {
+  transform: scaleX(0) skewX(-8deg);
+}
+html.ea-enter.ea-ready .hl-mark::before,
+html.ea-enter.ea-enter-done .hl-mark::before {
+  animation: mark-draw 700ms var(--ease-out) 1050ms both;
+}
+@keyframes mark-draw {
+  from { transform: scaleX(0) skewX(-8deg); }
+  to { transform: scaleX(1) skewX(-8deg); }
+}
+
+/* ---------- App frame ---------- */
+.app-frame {
+  border-radius: 1.25rem;
+  background: hsl(var(--card) / 0.86);
+  box-shadow:
+    0 0 0 1px hsl(var(--border)),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05),
+    0 40px 80px -40px hsl(var(--clay-drop) / 0.7),
+    0 0 120px -40px hsl(var(--glow) / 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* The question itself sits on paper, in both themes. */
+.paper {
+  background: hsl(45 30% 97%);
+  color: hsl(225 30% 10%);
+  box-shadow: 0 0 0 1px hsl(45 12% 84%), 0 18px 40px -26px hsl(225 40% 5% / 0.55);
+}
+.paper .paper-muted {
+  color: hsl(222 10% 38%);
+}
+.opt {
+  transition: background-color 220ms, box-shadow 220ms, color 220ms;
+}
+.opt[data-state="picked"] {
+  box-shadow: inset 0 0 0 1.5px hsl(214 78% 46%);
+  background: hsl(214 90% 96%);
+}
+.opt[data-state="wrong"] {
+  box-shadow: inset 0 0 0 1.5px hsl(4 74% 50% / 0.7);
+  background: hsl(4 90% 97%);
+}
+.opt[data-state="right"] {
+  box-shadow: inset 0 0 0 1.5px hsl(150 55% 38%);
+  background: hsl(145 55% 95%);
+}
+.pen-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 420ms var(--ease-out);
+}
+.pen-stroke[data-on="true"] {
+  stroke-dashoffset: 0;
+}
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: hsl(var(--primary));
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* ---------- Statement (words light up with the scroll) ---------- */
+.st-word {
+  color: hsl(var(--foreground) / 0.16);
+  transition: color 300ms;
+}
+.st-word[data-on="true"] {
+  color: hsl(var(--foreground));
+}
+.st-word.st-serif[data-on="true"] {
+  color: hsl(var(--primary));
+}
+.st-word.st-pen[data-on="true"] {
+  color: hsl(var(--pen));
+}
+
+.scan-line {
+  animation: scan 2.8s var(--ease-out) infinite;
+}
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(var(--scan, 120px)); opacity: 0; }
+}
+
+/* ---------- Odometer ---------- */
+.odo-col {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+.odo-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+/* ---------- Exam cards: an underline draws on hover ---------- */
+.draw-line {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size 400ms var(--ease-out);
+}
+.group:hover .draw-line,
+.group:focus-visible .draw-line {
+  background-size: 100% 1px;
+}
+
+/* ---------- Footer wordmark ---------- */
+.giant-word {
+  font-size: clamp(4.5rem, 21vw, 22rem);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  background: linear-gradient(180deg, hsl(var(--foreground) / 0.14), hsl(var(--foreground) / 0.02) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Cursor ring (desktop, fine pointer, landing only; the system cursor stays) ---------- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 80;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--foreground) / 0.4);
+  pointer-events: none;
+  transition: width 260ms var(--ease-out), height 260ms var(--ease-out), margin 260ms var(--ease-out), background-color 260ms, border-color 260ms, opacity 300ms;
+  mix-blend-mode: difference;
+}
+.cursor-ring[data-hover="true"] {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: hsl(0 0% 100% / 0.08);
+  border-color: hsl(0 0% 100% / 0.6);
+}
+.cursor-ring[data-hidden="true"] {
+  opacity: 0;
+}
+
+.hl-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hair {
+  border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+/* Hero stage settles from a slight zoom as the curtain lifts. */
+html.ea-enter [data-hero-ground] > :first-child {
+  transform: scale(1.12);
+}
+html.ea-enter.ea-ready [data-hero-ground] > :first-child,
+html.ea-enter.ea-enter-done [data-hero-ground] > :first-child {
+  transform: none;
+  transition: transform 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--foreground));
+  animation: cue 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* ---------- Preloader ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: hsl(228 18% 5%);
+  color: hsl(220 20% 94%);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 900ms cubic-bezier(0.76, 0, 0.24, 1);
+  animation: pre-safety 0s linear 4.5s forwards;
+}
+.preloader.is-out {
+  clip-path: inset(0 0 100% 0);
+}
+html:not(.ea-enter) .preloader,
+html.ea-nopre .preloader {
+  display: none;
+}
+@keyframes pre-safety {
+  to { visibility: hidden; }
+}
+.pre-count {
+  font-size: clamp(5rem, 18vw, 15rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+}
+.pre-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: hsl(205 96% 67%);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+.pre-bubble {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid hsl(0 0% 100% / 0.4);
+  background: radial-gradient(circle, hsl(205 96% 67%) 0 55%, transparent 58%) center / 0 0 no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+.preloader[style*="--p"] .pre-bubble {
+  background-size: calc(clamp(0, (var(--p) * 5 - var(--b)) * 100, 100) * 1%) calc(clamp(0, (var(--p) * 5 - var(--b)) * 100, 100) * 1%);
+}
+
+/* OMR bubble between marquee words */
+.omr-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: max(2px, 0.045em) solid hsl(var(--foreground) / 0.45);
+  background: radial-gradient(circle, hsl(var(--primary)) 0 40%, transparent 43%);
+}
+
+/* ---------- Stacking cards: tones ---------- */
+.tone-graphite {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  box-shadow: var(--shadow-soft);
+}
+.tone-paper {
+  background: hsl(45 30% 95%);
+  color: hsl(225 30% 9%);
+  box-shadow: 0 0 0 1px hsl(45 12% 84%);
+}
+.tone-ink {
+  background: radial-gradient(90% 90% at 100% 0%, hsl(214 80% 32%), hsl(222 60% 12%));
+  color: hsl(0 0% 100%);
+}
+.tone-marker {
+  background: hsl(48 96% 60%);
+  color: hsl(var(--ink));
+}
+.stack-visual {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent);
+}
+.tone-paper .stack-visual,
+.tone-marker .stack-visual {
+  --foreground: 225 30% 9%;
+}
+.tone-ink .stack-visual {
+  --foreground: 0 0% 100%;
+}
+
+/* Tutor: question, typing, answer, follow-up, on a 4 s loop. */
+.tutor-typing { animation: tutor-typing 4s infinite; }
+.tutor-typing span { animation: dot 0.9s ease-in-out infinite; }
+.tutor-typing span:nth-child(2) { animation-delay: 0.15s; }
+.tutor-typing span:nth-child(3) { animation-delay: 0.3s; }
+.tutor-reply { animation: tutor-reply 4s var(--ease-out) infinite; }
+.tutor-follow { animation: tutor-follow 4s var(--ease-out) infinite; }
+@keyframes dot { 50% { transform: translateY(-3px); opacity: 0.5; } }
+@keyframes tutor-typing {
+  0%, 8% { opacity: 0; height: 0; padding-block: 0; }
+  12%, 28% { opacity: 1; height: 2.1rem; padding-block: 0.75rem; }
+  32%, 100% { opacity: 0; height: 0; padding-block: 0; margin: 0; }
+}
+@keyframes tutor-reply {
+  0%, 30% { opacity: 0; transform: translateY(10px); }
+  38%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes tutor-follow {
+  0%, 58% { opacity: 0; transform: translateY(10px); }
+  66%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+/* Flashcard flips on a 4 s loop. */
+.flash-card { animation: flash-flip 4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes flash-flip {
+  0%, 35% { transform: rotateY(0); }
+  50%, 85% { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
+.flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Photo answer: the scan passes, then the red tick draws. */
+.photo-tick path {
+  stroke-dasharray: 1;
+  animation: tick-draw 2.8s var(--ease-out) infinite;
+}
+@keyframes tick-draw {
+  0%, 70% { stroke-dashoffset: 1; }
+  85%, 100% { stroke-dashoffset: 0; }
+}
+
+/* Chapter bars grow when the card arrives. */
+.bar {
+  transform: scaleX(var(--w));
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bars:not([data-in="true"]) .bar {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars .bar { transform: scaleX(var(--w)) !important; }
+}
+
+/* Exam hall: keys get pressed in turn, the restore note pops in. */
+.hall-key { animation: key-press 2.7s ease-in-out infinite; }
+@keyframes key-press {
+  0%, 8% { transform: translateY(0); box-shadow: 0 3px 0 hsl(var(--ink) / 0.25); background: hsl(0 0% 100% / 0.5); }
+  4% { transform: translateY(3px); box-shadow: 0 0 0 hsl(var(--ink) / 0.25); background: hsl(var(--ink)); color: hsl(48 96% 60%); }
+  12%, 100% { transform: translateY(0); }
+}
+.hall-toast { animation: toast-in 4s var(--ease-out) infinite; }
+@keyframes toast-in {
+  0%, 20% { opacity: 0; transform: translateY(12px) scale(0.98); }
+  30%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Catalogue tones ---------- */
+.cat-card { transition: transform 500ms var(--ease-out), box-shadow 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .cat-card:hover { transform: translateY(-6px); }
+}
+.cat-blue { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.cat-pen { background: hsl(6 78% 54%); color: hsl(0 0% 100%); }
+.cat-paper { background: hsl(45 30% 95%); color: hsl(225 30% 9%); }
+.cat-graphite { background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: var(--shadow-soft); }
+.cat-marker { background: hsl(48 96% 60%); color: hsl(var(--ink)); }
+
+.stamp { animation: stamp-in 600ms var(--ease-out) both; }
+@keyframes stamp-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } }
+
+.cursor-ring {
+  align-items: center;
+  justify-content: center;
+}
+.cursor-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.cursor-ring[data-label="true"] {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: hsl(0 0% 100% / 0.12);
+}
+.cursor-ring[data-label="true"] .cursor-label {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.ea-enter .hl-char,
+  html.ea-enter [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  html.ea-enter .hl-mark::before {
+    transform: scaleX(1) skewX(-8deg) !important;
+  }
+  .scan-line,
+  .caret::after {
+    animation: none !important;
+  }
+  .st-word {
+    color: hsl(var(--foreground)) !important;
+  }
+  .st-word.st-serif {
+    color: hsl(var(--primary)) !important;
+  }
+  .st-word.st-pen {
+    color: hsl(var(--pen)) !important;
+  }
+  .preloader { display: none !important; }
+  .stack-card { position: relative !important; top: auto !important; }
+  .tutor-typing { display: none; }
+  .tutor-reply, .tutor-follow, .hall-toast { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .flash-card, .hall-key, .scroll-cue::after { animation: none !important; }
+  .photo-tick path { animation: none !important; stroke-dashoffset: 0; }
+  html.ea-enter [data-hero-ground] > :first-child { transform: none !important; }
+}
+
+/* Text that sits over the live ink: muted copy is lifted (dark) or deepened (paper) so the shader's guard
+   vignettes can stay light and soft while every line keeps 4.5:1. */
+.ink-hero {
+  --muted-foreground: 222 16% 23%;
+}
+.dark .ink-hero {
+  --muted-foreground: 220 16% 80%;
+}
+.ink-nav-link {
+  color: hsl(222 18% 18%);
+}
+.dark .ink-nav-link {
+  color: hsl(220 18% 85%);
+}
+.ink-nav-link:hover {
+  color: hsl(var(--foreground));
+}

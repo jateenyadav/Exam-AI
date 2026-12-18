@@ -1,10 +1,11 @@
 "use client";
 
+import "@/components/paper/paper.css";
+import "@/components/dashboard/dashboard.css";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -20,10 +21,10 @@ import { getExamPattern } from "@/lib/syllabus";
 import { quickPattern, formatDuration } from "@/lib/quick";
 import { buildDevicePaper, toExamQuestions } from "@/lib/device/paper";
 import { device } from "@/lib/device/store";
-import { SiteHeader } from "@/components/brand/site-header";
 import { subjectStyle } from "@/lib/subject-colors";
-import { ArrowLeft, ArrowRight, Atom, Check, GraduationCap, Rocket, Star, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
-import { XpBar } from "@/components/clay/xp-bar";
+import { ArrowLeft, ArrowRight, Atom, Check, GraduationCap, Rocket, Timer, Trophy, Zap, type LucideIcon } from "lucide-react";
+import { AppBar, Eyebrow, InkLoader, WRAP } from "@/components/paper/kit";
+import { cn } from "@/lib/utils";
 
 const steps = ["Exam", "Subject", "Chapters", "You"];
 
@@ -108,11 +109,11 @@ export default function SetupPage() {
   const [localEmail, setLocalEmail] = useState(store.studentEmail);
   const [localParentEmail, setLocalParentEmail] = useState(store.parentEmail);
 
-  const modes: { key: ExamMode; label: string; desc: string; icon: LucideIcon; tile: string }[] = [
-    { key: "class11", label: "Class 11 CBSE", desc: "Board pattern", icon: GraduationCap, tile: "bg-tone-sky shadow-[0_5px_0_hsl(var(--sky-fg))]" },
-    { key: "class12", label: "Class 12 CBSE", desc: "Board pattern", icon: Atom, tile: "bg-tone-teal shadow-[0_5px_0_hsl(var(--teal-fg))]" },
-    { key: "jee_mains", label: "JEE Mains", desc: "NTA pattern", icon: Rocket, tile: "bg-tone-pink shadow-[0_5px_0_hsl(var(--pink-fg))]" },
-    { key: "jee_advanced", label: "JEE Advanced", desc: "Advanced pattern", icon: Trophy, tile: "bg-tone-amber shadow-[0_5px_0_hsl(var(--amber-fg))]" },
+  const modes: { key: ExamMode; label: string; desc: string; icon: LucideIcon }[] = [
+    { key: "class11", label: "Class 11 CBSE", desc: "Board pattern", icon: GraduationCap },
+    { key: "class12", label: "Class 12 CBSE", desc: "Board pattern", icon: Atom },
+    { key: "jee_mains", label: "JEE Mains", desc: "NTA pattern", icon: Rocket },
+    { key: "jee_advanced", label: "JEE Advanced", desc: "Advanced pattern", icon: Trophy },
   ];
 
   const subjects = store.mode
@@ -262,80 +263,114 @@ export default function SetupPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full mx-4"
-        >
-          <Card>
-            <CardContent className="p-8 text-center" aria-live="polite">
-              <div aria-hidden className="mb-6 flex items-end justify-center gap-2">
-                {["bg-tone-sky", "bg-tone-pink", "bg-tone-lemon", "bg-tone-green"].map((c, i) => (
-                  <span key={c} className={`h-5 w-5 animate-bounce rounded-lg ${c} shadow-[inset_0_2px_0_hsl(0_0%_100%/0.4)]`} style={{ animationDelay: `${i * 0.12}s` }} />
-                ))}
-              </div>
-              <h2 className="mb-2 text-2xl font-extrabold">Building your paper</h2>
-              <p className="mb-6 text-sm text-muted-foreground">{loadingMessage}</p>
-              <XpBar pct={loadingProgress} label="Paper building progress" />
-              <p className="mt-3 text-sm font-semibold text-muted-foreground">{loadingProgress}%</p>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
+      <InkLoader
+        eyebrow={format === "quick" ? "Quick 10" : "New paper"}
+        title={
+          <>
+            Building <span className="font-serif-i font-normal">your paper</span>
+          </>
+        }
+        message={loadingMessage}
+        pct={loadingProgress}
+        label="Paper building progress"
+      />
     );
   }
 
+  const heads: React.ReactNode[] = [
+    <>
+      Which exam are you <span className="font-serif-i font-normal">prepping for?</span>
+    </>,
+    <>
+      Pick a <span className="font-serif-i font-normal">subject.</span>
+    </>,
+    <>
+      Choose your <span className="font-serif-i font-normal">chapters.</span>
+    </>,
+    <>
+      Last thing: <span className="font-serif-i font-normal">who&apos;s writing?</span>
+    </>,
+  ];
+  const subs = [
+    "You can switch any time.",
+    `For ${store.mode ? syllabusData[store.mode].label : "your exam"}.`,
+    "Only what you pick goes in the paper.",
+    "Your name goes on the report. Email is optional.",
+  ];
+  const tile = (on: boolean) =>
+    cn(
+      "group relative flex w-full overflow-hidden rounded-2xl border text-left transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[.99]",
+      on
+        ? "border-primary/70 bg-primary/[0.07] shadow-[0_24px_60px_-34px_hsl(var(--glow)/0.9)]"
+        : "pp-hair bg-card/50 hover:-translate-y-0.5 hover:border-foreground/30",
+    );
+  const bubble = (on: boolean) => (
+    <span
+      aria-hidden
+      data-state={on ? "checked" : "unchecked"}
+      className="omr-fill grid h-7 w-7 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.35)] data-[state=checked]:shadow-[inset_0_0_0_1.5px_hsl(var(--primary))]"
+    >
+      <Check className={cn("h-3.5 w-3.5 text-primary-foreground transition-transform duration-300", on ? "scale-100" : "scale-0")} strokeWidth={3} />
+    </span>
+  );
+
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
+    <div className="flex min-h-[100svh] flex-col">
+      <AppBar />
 
-      <div className="container mx-auto max-w-3xl px-4 py-8">
-        <nav aria-label="Setup steps" className="clay mb-8 p-4 sm:p-5">
-          <ol className="relative grid grid-cols-4">
-            <span aria-hidden className="clay-well absolute left-[12.5%] right-[12.5%] top-[18px] h-2 rounded-full" />
-            <motion.span
-              aria-hidden
-              className="absolute left-[12.5%] top-[18px] h-2 rounded-full bg-tone-green"
-              animate={{ width: `${(step / (steps.length - 1)) * 75}%` }}
-              transition={{ type: "spring", stiffness: 120, damping: 18 }}
-            />
-            {steps.map((s, i) => (
-              <li key={s} className="relative flex flex-col items-center gap-1.5">
-                <motion.span
-                  aria-current={i === step ? "step" : undefined}
-                  animate={{ scale: i === step ? 1.12 : 1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                  className={`flex h-11 w-11 items-center justify-center rounded-full font-display font-extrabold ${
-                    i < step
-                      ? "bg-tone-green text-ink shadow-[0_3px_0_hsl(var(--green-fg))]"
-                      : i === step
-                        ? "bg-primary text-primary-foreground shadow-[0_3px_0_hsl(var(--primary-edge))] ring-4 ring-primary/20"
-                        : "bg-card text-muted-foreground shadow-[0_3px_0_hsl(var(--clay-edge))] ring-2 ring-border"
-                  }`}
-                >
-                  {i < step ? <Check className="h-5 w-5" strokeWidth={3} aria-hidden /> : i + 1}
-                </motion.span>
-                <span className={`text-xs font-bold sm:text-sm ${i === step ? "text-foreground" : "text-muted-foreground"}`}>{s}</span>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      <div className="pp-band flex-1">
+        <div className={cn(WRAP, "max-w-[1080px] pb-12 pt-10 sm:pt-14")}>
+          <nav aria-label="Setup steps">
+            <ol className="flex items-start">
+              {steps.map((s, i) => (
+                <li key={s} className={cn("flex items-start", i < steps.length - 1 && "flex-1")}>
+                  <span className="flex flex-col items-center gap-2">
+                    <span
+                      aria-current={i === step ? "step" : undefined}
+                      className={cn(
+                        "relative grid h-9 w-9 place-items-center rounded-full font-mono text-xs tabular-nums transition-[background-color,box-shadow,color] duration-500",
+                        i < step
+                          ? "bg-foreground text-background"
+                          : i === step
+                            ? "text-primary shadow-[inset_0_0_0_1.5px_hsl(var(--primary)),0_0_0_4px_hsl(var(--primary)/0.15),0_0_24px_hsl(var(--glow)/0.45)]"
+                            : "text-muted-foreground shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.2)]",
+                      )}
+                    >
+                      {i < step ? <Check className="h-4 w-4" strokeWidth={3} aria-hidden /> : `0${i + 1}`}
+                    </span>
+                    <span className={cn("font-mono text-[10px] uppercase tracking-[0.14em] sm:text-[11px]", i === step ? "text-foreground" : "text-muted-foreground")}>{s}</span>
+                  </span>
+                  {i < steps.length - 1 && (
+                    <span aria-hidden className="relative mx-2 mt-[18px] h-px flex-1 bg-foreground/15 sm:mx-3">
+                      <span
+                        className="absolute inset-0 origin-left bg-primary transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)]"
+                        style={{ transform: `scaleX(${i < step ? 1 : 0})` }}
+                      />
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, x: 30, scale: 0.98 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -30, scale: 0.98 }}
-            transition={{ type: "spring", stiffness: 220, damping: 24 }}
-          >
-            {step === 0 && (
-              <div>
-                <h1 className="mb-1 text-3xl font-extrabold">Which exam are you prepping for?</h1>
-                <p className="mb-6 text-muted-foreground">You can switch any time.</p>
-                <div role="radiogroup" aria-label="Exam" className="grid gap-4 sm:grid-cols-2">
-                  {modes.map((m) => {
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step}
+              initial={{ opacity: 0, x: 28 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -28 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-12 sm:mt-16"
+            >
+              <Eyebrow n={`0${step + 1}`}>
+                Step {step + 1} of {steps.length}
+              </Eyebrow>
+              <h1 className="mt-4 max-w-[18ch] text-balance text-[2.5rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl">{heads[step]}</h1>
+              <p className="mt-4 text-muted-foreground">{subs[step]}</p>
+
+              {step === 0 && (
+                <div role="radiogroup" aria-label="Exam" className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4">
+                  {modes.map((m, i) => {
                     const on = store.mode === m.key;
                     return (
                       <button
@@ -344,43 +379,37 @@ export default function SetupPage() {
                         aria-checked={on}
                         key={m.key}
                         onClick={() => store.setMode(m.key)}
-                        className={`group relative flex items-center gap-4 rounded-[1.6rem] p-5 text-left text-ink transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring active:translate-y-1 ${m.tile} ${on ? "ring-4 ring-foreground/80 ring-offset-2 ring-offset-background" : ""}`}
+                        className={cn(tile(on), "min-h-[9rem] flex-col justify-between gap-6 p-5 sm:min-h-[11rem] sm:p-6")}
                       >
-                        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/25 shadow-[inset_0_2px_0_hsl(0_0%_100%/0.35)]">
-                          <m.icon className="wiggle h-7 w-7" strokeWidth={2.2} aria-hidden />
+                        <span className="flex w-full items-start justify-between">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">0{i + 1}</span>
+                          {bubble(on)}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-display text-xl font-extrabold">{m.label}</span>
-                          <span className="block text-sm font-semibold opacity-80">{m.desc}</span>
-                        </span>
-                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-card text-foreground transition-transform duration-300 ${on ? "scale-100" : "scale-0"}`} aria-hidden>
-                          <Check className="h-4 w-4" strokeWidth={3} />
+                        <span className="flex items-end gap-4">
+                          <m.icon className={cn("h-7 w-7 shrink-0 transition-colors duration-300", on ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} strokeWidth={1.6} aria-hidden />
+                          <span className="min-w-0">
+                            <span className="block text-2xl font-semibold tracking-[-0.03em] sm:text-[1.7rem]">{m.label}</span>
+                            <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">{m.desc}</span>
+                          </span>
                         </span>
                       </button>
                     );
                   })}
                 </div>
-              </div>
-            )}
+              )}
 
-            {step === 1 && (
-              <div>
-                <h1 className="mb-1 text-3xl font-extrabold">Pick a subject</h1>
-                <p className="mb-6 text-muted-foreground">
-                  For {store.mode && syllabusData[store.mode].label}
-                </p>
-                <div role="radiogroup" aria-label="Subject" className="grid gap-4 sm:grid-cols-2">
-                  {subjects.map((s) => {
+              {step === 1 && (
+                <div role="radiogroup" aria-label="Subject" className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4">
+                  {subjects.map((s, i) => {
                     const st = subjectStyle(s.key);
+                    const on = store.subject === s.key;
                     return (
-                      <Card
+                      <div
                         key={s.key}
                         role="radio"
-                        aria-checked={store.subject === s.key}
+                        aria-checked={on}
                         tabIndex={0}
-                        className={`lift group cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring ${
-                          store.subject === s.key ? `border-2 ring-4 ${st.ring}` : "border-2 border-transparent"
-                        }`}
+                        className={cn(tile(on), "cursor-pointer items-center gap-4 p-5")}
                         onClick={() => store.setSubject(s.key)}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
@@ -389,174 +418,154 @@ export default function SetupPage() {
                           }
                         }}
                       >
-                        <CardContent className="flex items-center gap-4 p-5">
-                          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${st.tile}`}>
-                            <st.icon className="wiggle h-6 w-6" aria-hidden />
-                          </span>
-                          <h3 className="min-w-0 flex-1 text-xl font-extrabold">{s.name}</h3>
-                          {store.subject === s.key && (
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground" aria-label="Selected">
-                              <Check className="h-3.5 w-3.5" aria-hidden />
-                            </span>
-                          )}
-                        </CardContent>
-                      </Card>
+                        <span className="w-6 shrink-0 font-mono text-[11px] text-muted-foreground">0{i + 1}</span>
+                        <st.icon className={cn("h-6 w-6 shrink-0", st.text)} strokeWidth={1.7} aria-hidden />
+                        <h3 className="min-w-0 flex-1 text-xl font-semibold tracking-[-0.02em]">{s.name}</h3>
+                        {bubble(on)}
+                      </div>
                     );
                   })}
                 </div>
-              </div>
-            )}
+              )}
 
-            {step === 2 && (
-              <div>
-                <h1 className="mb-1 text-3xl font-extrabold">Choose your chapters</h1>
-                <p className="mb-5 text-muted-foreground">Only what you pick goes in the paper.</p>
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <span className="rounded-full bg-foreground px-3.5 py-1.5 text-sm font-bold text-background">
-                    {store.selectedChapters.length} of {chapters.length} picked
-                  </span>
-                  <Button variant="outline" size="sm" onClick={toggleSelectAll}>
-                    {allSelected ? "Clear all" : "Pick all"}
-                  </Button>
-                </div>
-                <Card>
-                  <CardContent className="flex max-h-[26rem] flex-wrap gap-2.5 overflow-y-auto p-4 sm:p-5">
+              {step === 2 && (
+                <div className="mt-10">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                      <span className="text-base font-semibold tracking-normal text-foreground tabular-nums">{store.selectedChapters.length}</span> of {chapters.length} picked
+                    </p>
+                    <Button variant="outline" size="sm" onClick={toggleSelectAll}>
+                      {allSelected ? "Clear all" : "Pick all"}
+                    </Button>
+                  </div>
+                  <div className="flex max-h-[28rem] flex-wrap gap-2 overflow-y-auto rounded-2xl border pp-hair bg-card/40 p-3 sm:gap-2.5 sm:p-5">
                     {chapters.map((ch) => {
                       const on = store.selectedChapters.includes(ch.name);
                       return (
                         <label
                           key={ch.id}
-                          className={`inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:scale-95 ${
-                            on ? "border-primary bg-secondary text-secondary-foreground" : "border-border bg-background hover:border-input"
-                          }`}
+                          className={cn(
+                            "inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2 text-sm transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:scale-95",
+                            on ? "border-primary/70 bg-primary/[0.09] text-foreground" : "pp-hair bg-background/60 text-foreground/85 hover:border-foreground/30",
+                          )}
                         >
-                          <Checkbox checked={on} onCheckedChange={() => store.toggleChapter(ch.name)} />
+                          <Checkbox
+                            checked={on}
+                            onCheckedChange={() => store.toggleChapter(ch.name)}
+                            className="h-[18px] w-[18px] rounded-full border-[1.5px] border-foreground/35 bg-transparent data-[state=checked]:scale-100"
+                          />
                           {ch.name}
                         </label>
                       );
                     })}
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-
-            {step === 3 && (
-              <div>
-                <h1 className="mb-1 text-3xl font-extrabold">Last thing: who&apos;s playing?</h1>
-                <p className="mb-6 text-muted-foreground">
-                  Your name goes on the report. Email is optional.
-                </p>
-                <div role="radiogroup" aria-label="Paper type" className="mb-4 grid gap-3 sm:grid-cols-2">
-                  {[
-                    { key: "full" as const, icon: Timer, title: "Full paper", text: "The real pattern and timer", tile: "bg-tone-sky" },
-                    { key: "quick" as const, icon: Zap, title: "Quick 10", text: "10 MCQs in 10 minutes", tile: "bg-tone-pink" },
-                  ].map((f) => (
-                    <button
-                      key={f.key}
-                      type="button"
-                      role="radio"
-                      aria-checked={format === f.key}
-                      onClick={() => setFormat(f.key)}
-                      className={`lift group flex items-center gap-3 rounded-[1.4rem] border-2 bg-card p-4 text-left shadow-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring ${format === f.key ? "border-primary ring-4 ring-primary/15" : "border-transparent"}`}
-                    >
-                      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-ink ${f.tile}`}>
-                        <f.icon className="wiggle h-5 w-5" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-display text-lg font-extrabold">{f.title}</span>
-                        <span className="block text-sm text-muted-foreground">{f.text}</span>
-                      </span>
-                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform ${format === f.key ? "scale-100" : "scale-0"}`} aria-hidden>
-                        <Check className="h-4 w-4" strokeWidth={3} />
-                      </span>
-                    </button>
-                  ))}
+                  </div>
                 </div>
-                <Card>
-                  <CardContent className="p-6 space-y-4">
-                    <div>
-                      <Label htmlFor="name" className="font-bold">Your name *</Label>
-                      <Input
-                        id="name"
-                        value={localName}
-                        onChange={(e) => setLocalName(e.target.value)}
-                        placeholder="e.g. Aarav Sharma"
-                        className="mt-1.5"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="email" className="font-bold">Email (optional, for your report)</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        value={localEmail}
-                        onChange={(e) => setLocalEmail(e.target.value)}
-                        placeholder="your.email@example.com"
-                        className="mt-1.5"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="parentEmail" className="font-bold">Parent or teacher email (optional)</Label>
-                      <Input
-                        id="parentEmail"
-                        type="email"
-                        value={localParentEmail}
-                        onChange={(e) => setLocalParentEmail(e.target.value)}
-                        placeholder="parent.email@example.com"
-                        className="mt-1.5"
-                      />
-                      <p className="text-xs text-muted-foreground mt-1">
-                        They get a copy of the results too.
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
+              )}
 
-                <Card className="mt-4 bg-[linear-gradient(150deg,hsl(var(--card))_40%,hsl(var(--lemon-soft)))]">
-                  <CardHeader className="flex-row items-center justify-between space-y-0">
-                    <CardTitle className="text-xl">Your paper</CardTitle>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-tone-lemon px-3 py-1 text-sm font-bold text-ink">
-                      <Star className="h-3.5 w-3.5 fill-current" aria-hidden />
-                      50–200 XP
-                    </span>
-                  </CardHeader>
-                  <CardContent className="text-sm space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Mode</span>
-                      <span className="font-medium">{store.mode && syllabusData[store.mode].label}</span>
+              {step === 3 && (
+                <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_380px] lg:gap-10">
+                  <div>
+                    <div role="radiogroup" aria-label="Paper type" className="mb-6 grid gap-3 sm:grid-cols-2">
+                      {[
+                        { key: "full" as const, icon: Timer, title: "Full paper", text: "The real pattern and timer" },
+                        { key: "quick" as const, icon: Zap, title: "Quick 10", text: "10 MCQs in 10 minutes" },
+                      ].map((f) => (
+                        <button
+                          key={f.key}
+                          type="button"
+                          role="radio"
+                          aria-checked={format === f.key}
+                          onClick={() => setFormat(f.key)}
+                          className={cn(tile(format === f.key), "items-center gap-3 p-4")}
+                        >
+                          <f.icon className={cn("h-5 w-5 shrink-0", format === f.key ? "text-primary" : "text-muted-foreground")} strokeWidth={1.8} aria-hidden />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-lg font-semibold tracking-[-0.02em]">{f.title}</span>
+                            <span className="block text-sm text-muted-foreground">{f.text}</span>
+                          </span>
+                          {bubble(format === f.key)}
+                        </button>
+                      ))}
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Subject</span>
-                      <span className="font-medium">
-                        {store.mode && store.subject && syllabusData[store.mode].subjects[store.subject]?.name}
-                      </span>
+                    <div className="space-y-6 rounded-2xl border pp-hair bg-card/40 p-5 sm:p-6">
+                      <div>
+                        <Label htmlFor="name" className="font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-muted-foreground">
+                          Your name *
+                        </Label>
+                        <Input
+                          id="name"
+                          value={localName}
+                          onChange={(e) => setLocalName(e.target.value)}
+                          placeholder="e.g. Aarav Sharma"
+                          className="mt-2 h-12 text-base"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="email" className="font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-muted-foreground">
+                          Email (optional, for your report)
+                        </Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          value={localEmail}
+                          onChange={(e) => setLocalEmail(e.target.value)}
+                          placeholder="your.email@example.com"
+                          className="mt-2 h-12 text-base"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="parentEmail" className="font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-muted-foreground">
+                          Parent or teacher email (optional)
+                        </Label>
+                        <Input
+                          id="parentEmail"
+                          type="email"
+                          value={localParentEmail}
+                          onChange={(e) => setLocalParentEmail(e.target.value)}
+                          placeholder="parent.email@example.com"
+                          className="mt-2 h-12 text-base"
+                        />
+                        <p className="mt-2 text-xs text-muted-foreground">They get a copy of the results too.</p>
+                      </div>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Chapters</span>
-                      <span className="font-medium">{store.selectedChapters.length} selected</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Questions</span>
-                      <span className="font-medium">{pattern ? pattern.sections.reduce((n, x) => n + x.questionCount, 0) : "–"}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Time</span>
-                      <span className="font-medium">{pattern ? formatDuration(pattern.duration) : "–"}</span>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+                  </div>
 
-        <div className="mt-8 flex items-center justify-between">
-          <Button
-            variant="outline"
-            size="lg"
-            className="px-6"
-            onClick={goBack}
-          >
+                  <aside className="sheet self-start rounded-[6px] p-6 pl-16" style={{ ["--r" as string]: "1deg" }} aria-label="Your paper">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="muted font-mono text-[10px] uppercase tracking-[0.16em]">Your paper</p>
+                      <span className="xp-mark px-1 font-mono text-xs font-medium">50–200 XP</span>
+                    </div>
+                    <p className="mt-3 font-serif-i text-[2rem] leading-tight">
+                      {store.mode && store.subject ? syllabusData[store.mode].subjects[store.subject]?.name : "Your subject"}
+                    </p>
+                    <dl className="mt-6 space-y-3 text-sm">
+                      {[
+                        ["Mode", store.mode ? syllabusData[store.mode].label : "–"],
+                        ["Chapters", `${store.selectedChapters.length} selected`],
+                        ["Questions", pattern ? String(pattern.sections.reduce((n, x) => n + x.questionCount, 0)) : "–"],
+                        ["Time", pattern ? formatDuration(pattern.duration) : "–"],
+                      ].map(([k, v]) => (
+                        <div key={k} className="flex items-baseline gap-2">
+                          <dt className="muted shrink-0">{k}</dt>
+                          <span aria-hidden className="mb-1 flex-1 border-b border-dotted border-[hsl(225_20%_30%/0.35)]" />
+                          <dd className="text-right font-medium">{v}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="muted mt-6 border-t border-dashed border-[hsl(45_12%_80%)] pt-3 font-mono text-[10px] uppercase tracking-[0.14em]">
+                      {format === "quick" ? "Quick 10 · marked on this device" : "Full paper · marked by the red pen"}
+                    </p>
+                  </aside>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      <div className="sticky bottom-0 z-30 border-t pp-hair bg-background/80 backdrop-blur-xl">
+        <div className={cn(WRAP, "flex max-w-[1080px] items-center justify-between gap-3 py-3 sm:py-4")}>
+          <Button variant="outline" size="lg" className="px-5 sm:px-6" onClick={goBack}>
             <ArrowLeft aria-hidden />
             Back
           </Button>

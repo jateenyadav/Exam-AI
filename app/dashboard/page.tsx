@@ -1,24 +1,35 @@
 "use client";
 
+import "@/components/dashboard/dashboard.css";
 import { useEffect, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { ArrowRight, ClipboardList, Flame, Gauge, LogOut, Plus, Smartphone, Star, Trophy, Zap } from "lucide-react";
+import { ArrowRight, LogOut, Plus, Trophy, Zap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import Link from "next/link";
 import { useExamStore } from "@/lib/store/exam-store";
 import { StudyPanel } from "@/components/dashboard/study-panel";
-import { SiteHeader } from "@/components/brand/site-header";
-import { MODE_LABELS, subjectStyle } from "@/lib/subject-colors";
-import { scoreBand } from "@/lib/score-band";
+import { LogoMark, Wordmark } from "@/components/brand/site-header";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { progressionFor, xpForExam } from "@/lib/progress";
-import { LevelTower } from "@/components/clay/level-tower";
-import { XpBar } from "@/components/clay/xp-bar";
-import { CountUp } from "@/components/clay/count-up";
-import { BadgeShelf, BADGE_LOOK } from "@/components/clay/badges";
+import { CountUp, Magnetic } from "@/components/motion";
+import { TransitionLink } from "@/components/motion/transition-link";
+import { BADGE_LOOK } from "@/components/clay/badges";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { loadHistory, type HistorySession } from "@/lib/device/history";
 import { device } from "@/lib/device/store";
+import { cn } from "@/lib/utils";
+import { useSeen } from "@/components/dashboard/use-seen";
+import {
+  BadgeStamps,
+  BlankSheet,
+  LevelNumeral,
+  PaperSheet,
+  ScoreChart,
+  SparkBars,
+  SparkLine,
+  StreakSheet,
+  SubjectBars,
+  XpRule,
+  lastDays,
+} from "@/components/dashboard/ledger";
 
 type SessionData = HistorySession;
 
@@ -29,33 +40,61 @@ interface StudentData {
   sessions: SessionData[];
 }
 
-const modeLabels = MODE_LABELS;
+const WRAP = "mx-auto w-full max-w-[1280px] px-5 sm:px-8";
 
-/** Small chip with the subject's colour and icon. */
-function SubjectChip({ subject }: { subject: string }) {
-  const st = subjectStyle(subject);
+function Eyebrow({ n, children }: { n?: string; children: React.ReactNode }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${st.chip}`}>
-      <st.icon className="h-3.5 w-3.5" aria-hidden />
-      {st.label}
-    </span>
+    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+      {n && <span className="mr-2 text-primary">{n}</span>}
+      {children}
+    </p>
   );
 }
 
-/** Score with its band word, e.g. "0/100 · Needs work". */
-function ScoreBadge({ percentage, children }: { percentage: number; children: React.ReactNode }) {
-  const band = scoreBand(percentage);
+/** Top bar: logo back home, a new paper, theme, and sign out for cloud accounts. */
+function DashNav({ onSignOut }: { onSignOut?: () => void }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-sm font-bold tabular-nums ${band.chip}`}>
-      {children}
-      <span className="text-xs font-semibold opacity-90">· {band.word}</span>
-    </span>
+    <header className="absolute inset-x-0 top-0 z-40">
+      <div className={cn(WRAP, "flex h-20 items-center justify-between gap-2")}>
+        <TransitionLink
+          href="/"
+          aria-label="ExamAce home"
+          className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <LogoMark />
+          <Wordmark className="hidden min-[380px]:inline" />
+        </TransitionLink>
+        <nav
+          className="flex items-center gap-1 sm:gap-1.5"
+          aria-label="Dashboard"
+        >
+          <TransitionLink
+            href="/setup"
+            className={cn(buttonVariants({ size: "sm" }), "h-10 px-4")}
+          >
+            <Plus className="hidden sm:block" aria-hidden />
+            New paper
+          </TransitionLink>
+          {onSignOut && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-10"
+              onClick={onSignOut}
+            >
+              <LogOut className="hidden sm:block" aria-hidden />
+              Sign out
+            </Button>
+          )}
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
   );
 }
 
 export default function DashboardPage() {
   const { toast } = useToast();
-  const reduce = useReducedMotion();
   const [student, setStudent] = useState<StudentData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
@@ -69,10 +108,17 @@ export default function DashboardPage() {
         const h = await loadHistory();
         if (cancelled) return;
         if (h.student || h.sessions.length) {
-          setStudent({ name: h.student?.name || device.profile()?.name || "there", server: Boolean(h.student), sessions: h.sessions });
+          setStudent({
+            name: h.student?.name || device.profile()?.name || "there",
+            server: Boolean(h.student),
+            sessions: h.sessions,
+          });
         } else setSignedOut(true);
       } catch {
-        toast({ title: "Couldn't load your dashboard", variant: "destructive" });
+        toast({
+          title: "Couldn't load your dashboard",
+          variant: "destructive",
+        });
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -82,316 +128,634 @@ export default function DashboardPage() {
     };
   }, [toast]);
 
-  const completedSessions = useMemo(() => student?.sessions.filter((s) => s.result) || [], [student]);
-  const subjectStats = getSubjectStats(completedSessions);
-  const recentExams = completedSessions.slice(0, 10);
+  const completedSessions = useMemo(
+    () => student?.sessions.filter((s) => s.result) || [],
+    [student],
+  );
   const prog = useMemo(
     () =>
       progressionFor(
-        completedSessions.map((s) => ({ id: s.id, subject: s.subject, mode: s.mode, createdAt: s.createdAt, percentage: s.result!.percentage })),
+        completedSessions.map((s) => ({
+          id: s.id,
+          subject: s.subject,
+          mode: s.mode,
+          createdAt: s.createdAt,
+          percentage: s.result!.percentage,
+        })),
       ),
     [completedSessions],
   );
 
-  const enter = (delay: number) => ({
-    initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 140, damping: 18, delay },
-  });
-
-  if (!student) {
+  if (!student)
     return (
-      <div className="min-h-screen">
-        <SiteHeader sticky={false}>
-          <Link href="/setup">
-            <Button size="sm" className="h-10 px-5">Start a test</Button>
-          </Link>
-        </SiteHeader>
-
-        <div className="container mx-auto max-w-md px-4 py-14">
-          <motion.div {...enter(0)} className="clay overflow-hidden" aria-live="polite">
-            <LevelTower level={1} progress={0} className="h-64 w-full bg-[linear-gradient(160deg,hsl(var(--sky-soft)),hsl(var(--card))_50%,hsl(var(--pink-soft)))]" />
-            <div className="p-6 text-center">
-              <h1 className="text-2xl font-extrabold">Your level lives here</h1>
-              <p className="mt-2 text-muted-foreground">
-                {isLoading
-                  ? "Loading your progress…"
-                  : signedOut
-                    ? "No papers on this device yet. Finish one and you'll start climbing from Level 1."
-                    : "Something went wrong loading your history."}
-              </p>
-              <Link href="/setup" className="mt-6 block">
-                <Button size="lg" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Loading…" : "Take your first paper"}
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      <EmptyLedger loading={isLoading} failed={!isLoading && !signedOut} />
     );
-  }
 
-  const bestPercentage = Math.max(...completedSessions.map((s) => s.result?.percentage || 0), 0);
-  const avgPercentage =
-    completedSessions.length > 0
-      ? completedSessions.reduce((sum, s) => sum + (s.result?.percentage || 0), 0) / completedSessions.length
-      : 0;
-  const { level, streak, goal } = prog;
-  const firstName = student.name.trim().split(/\s+/)[0] || student.name;
-  const GoalIcon = goal ? BADGE_LOOK[goal.key].icon : Trophy;
+  const signOut = async () => {
+    await fetch("/api/session", { method: "DELETE" }).catch(() => null);
+    useExamStore.getState().resetExam();
+    setStudent(null);
+    setSignedOut(true);
+  };
 
   return (
-    <div className="min-h-screen">
-      <SiteHeader compact>
-        <Link href="/setup">
-          <Button size="sm" className="h-10 px-4">
-            <Plus className="hidden sm:block" aria-hidden />
-            New paper
-          </Button>
-        </Link>
-        {student.server && <Button
-          variant="ghost"
-          size="sm"
-          className="h-10"
-          onClick={async () => {
-            await fetch("/api/session", { method: "DELETE" }).catch(() => null);
-            useExamStore.getState().resetExam();
-            setStudent(null);
-            setSignedOut(true);
-          }}
+    <div className="min-h-screen overflow-x-clip">
+      <DashNav onSignOut={student.server ? signOut : undefined} />
+      <main>
+        <LedgerHero
+          student={student}
+          completed={completedSessions}
+          prog={prog}
+        />
+        <StatStrip completed={completedSessions} xp={prog.level.xp} />
+        {completedSessions.length > 0 && (
+          <TrendSection completed={completedSessions} />
+        )}
+        <section
+          className={cn(WRAP, "pb-20 pt-20 sm:pb-28 sm:pt-28")}
+          aria-labelledby="today-h"
         >
-          <LogOut className="hidden sm:block" aria-hidden />
-          Sign out
-        </Button>}
-      </SiteHeader>
-
-      <div className="container mx-auto max-w-6xl px-4 py-8">
-        {/* Player card: the tower on one side, level, XP, streak and next goal on the other. */}
-        <motion.section {...enter(0)} className="clay mb-6 grid overflow-hidden md:grid-cols-[0.95fr_1.05fr]">
-          <LevelTower
-            level={level.level}
-            progress={level.pct}
-            className="h-72 bg-[linear-gradient(160deg,hsl(var(--sky-soft)),hsl(var(--card))_50%,hsl(var(--pink-soft)))] md:h-auto md:min-h-[400px]"
-          />
-          <div className="flex flex-col justify-center gap-6 p-6 sm:p-8">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-14">
             <div>
-              <p className="font-semibold text-muted-foreground">Hey {firstName}, here&apos;s your climb</p>
-              <div className="mt-2 flex flex-wrap items-end gap-3">
-                <h1 className="text-5xl font-extrabold leading-none sm:text-6xl">Level {level.level}</h1>
-                <span className="mb-1 rounded-full bg-foreground px-3 py-1 text-sm font-bold text-background">{level.rank}</span>
-              </div>
+              <Eyebrow n="03">Today</Eyebrow>
+              <h2
+                id="today-h"
+                className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl"
+              >
+                Today&apos;s{" "}
+                <span className="font-serif-i font-normal">revision</span>
+              </h2>
             </div>
-
-            <div>
-              <div className="mb-2 flex items-baseline justify-between gap-3 text-sm font-semibold">
-                <span>
-                  <CountUp to={level.into} /> / {level.span} XP
-                </span>
-                <span className="text-muted-foreground">{level.toNext} XP to Level {level.level + 1}</span>
-              </div>
-              <XpBar pct={level.pct} label={`Level ${level.level} progress`} />
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
-              <div className={`flex items-center gap-3 rounded-2xl p-3.5 ${streak.current > 0 ? "bg-tone-amber-soft text-tone-amber-fg" : "clay-well"}`}>
-                <Flame className={`h-8 w-8 shrink-0 ${streak.current > 0 ? "flame text-tone-amber" : "text-muted-foreground"}`} aria-hidden />
-                <div className="min-w-0">
-                  <p className="font-display text-lg font-extrabold leading-tight">
-                    {streak.current > 0 ? `${streak.current}-day streak` : "No streak yet"}
-                  </p>
-                  <p className="text-xs font-semibold opacity-80">
-                    {streak.current === 0
-                      ? "Finish a paper today to start one"
-                      : streak.doneToday
-                        ? `Done for today · best ${streak.best}`
-                        : "Take a paper today to keep it"}
-                  </p>
-                </div>
-              </div>
-              <div className="clay-well flex items-center gap-3 rounded-2xl p-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card">
-                  <GoalIcon className="h-5 w-5 text-tone-pink" aria-hidden />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-display text-lg font-extrabold leading-tight">{goal ? `Next: ${goal.name}` : "Every badge earned"}</p>
-                  {goal ? (
-                    <>
-                      <p className="text-xs font-semibold text-muted-foreground">{goal.how} · {goal.progress}</p>
-                      <Progress value={goal.ratio * 100} className="mt-1.5 h-1.5" indicatorClassName="bg-tone-pink" />
-                    </>
-                  ) : (
-                    <p className="text-xs font-semibold text-muted-foreground">Keep climbing for levels</p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/setup">
-                <Button size="lg" className="w-full">
-                  {streak.current > 0 && !streak.doneToday ? "Keep the streak: start a paper" : "Start a paper"}
-                  <ArrowRight aria-hidden />
-                </Button>
-              </Link>
-              <Link href="/setup?quick=1">
-                <Button size="lg" variant="outline" className="w-full">
-                  <Zap className="text-tone-pink" aria-hidden />
-                  Quick 10
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </motion.section>
-
-        {/* Stats */}
-        <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {[
-            { label: "Papers done", value: completedSessions.length, decimals: 0, suffix: "", icon: ClipboardList, tile: "bg-tone-sky text-ink" },
-            { label: "Average score", value: avgPercentage, decimals: 1, suffix: "%", icon: Gauge, tile: "bg-tone-lemon text-ink", pct: avgPercentage },
-            { label: "Best score", value: bestPercentage, decimals: 0, suffix: "%", icon: Trophy, tile: "bg-tone-pink text-ink", pct: bestPercentage },
-            { label: "Total XP", value: level.xp, decimals: 0, suffix: "", icon: Star, tile: "bg-tone-amber text-ink" },
-          ].map((stat, i) => (
-            <motion.div key={stat.label} {...enter(0.08 + i * 0.05)} className="clay lift group p-4 sm:p-5">
-              <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-2xl shadow-[inset_0_2px_0_hsl(0_0%_100%/0.35)] ${stat.tile}`}>
-                <stat.icon className="wiggle h-5 w-5" strokeWidth={2.4} aria-hidden />
-              </span>
-              <div className="font-display text-3xl font-extrabold leading-tight">
-                <CountUp to={stat.value} decimals={stat.decimals} suffix={stat.suffix} delay={150 + i * 80} />
-              </div>
-              <p className="text-sm font-semibold text-muted-foreground">{stat.label}</p>
-              {completedSessions.length > 0 && stat.pct !== undefined && (
-                <p className={`text-xs font-bold ${scoreBand(stat.pct).text}`}>{scoreBand(stat.pct).word}</p>
-              )}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Badges */}
-        <motion.section {...enter(0.2)} className="clay mb-6 p-6">
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-extrabold">Badges</h2>
-            <p className="text-sm font-semibold text-muted-foreground">
-              {prog.badges.filter((b) => b.earned).length} of {prog.badges.length} earned
+            <p className="max-w-sm text-sm text-muted-foreground">
+              Cards from your mistakes come back when they are due. Weak
+              chapters turn into a short paper in one tap.
             </p>
           </div>
-          <BadgeShelf badges={prog.badges} />
-        </motion.section>
-
-        <StudyPanel />
-
-        {/* Subject Performance */}
-        {Object.keys(subjectStats).length > 0 && (
-          <section className="clay mb-6 p-6">
-            <h2 className="mb-5 text-xl font-extrabold">By subject</h2>
-            <div className="space-y-5">
-              {Object.entries(subjectStats).map(([key, data]) => {
-                const band = scoreBand(data.avgPercentage);
-                return (
-                  <div key={key}>
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
-                      <span className="flex items-center gap-2">
-                        <SubjectChip subject={data.subject} />
-                        <span className="font-semibold">{modeLabels[data.mode] || data.mode}</span>
-                      </span>
-                      <span className="text-muted-foreground">
-                        <span className={`font-bold ${band.text}`}>{data.avgPercentage.toFixed(1)}% · {band.word}</span> avg ({data.count} paper{data.count === 1 ? "" : "s"})
-                      </span>
-                    </div>
-                    <Progress value={data.avgPercentage} className="h-3" indicatorClassName={band.bar} />
-                  </div>
-                );
-              })}
+          <StudyPanel />
+        </section>
+        <PapersSection sessions={student.sessions.slice(0, 9)} />
+        <BadgesSection badges={prog.badges} />
+        <footer className={WRAP}>
+          <div className="flex flex-col gap-6 border-t border-border py-12 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+              Next paper?{" "}
+              <span className="font-serif-i font-normal text-primary">
+                Ten minutes is enough.
+              </span>
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <TransitionLink
+                href="/setup?quick=1"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                )}
+              >
+                <Zap aria-hidden />
+                Quick 10
+              </TransitionLink>
+              <TransitionLink
+                href="/"
+                className={cn(buttonVariants({ variant: "ghost", size: "lg" }))}
+              >
+                Back to home
+              </TransitionLink>
             </div>
-          </section>
-        )}
-
-        {/* Recent Exams */}
-        <h2 className="mb-4 text-xl font-extrabold">Recent papers</h2>
-        {recentExams.length === 0 ? (
-          <div className="clay p-8 text-center">
-            <p className="mb-4 text-muted-foreground">No papers yet. Your first one gets you off Level 1.</p>
-            <Link href="/setup">
-              <Button>Take your first paper</Button>
-            </Link>
           </div>
-        ) : (
-          <ul className="space-y-3">
-            {recentExams.map((session) => {
-              const st = subjectStyle(session.subject);
-              return (
-                <li key={session.id} className="clay lift flex flex-wrap items-center gap-3 p-4 sm:flex-nowrap">
-                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${st.tile}`}>
-                    <st.icon className="h-5 w-5" aria-hidden />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold">{modeLabels[session.mode] || session.mode}</span>
-                      <SubjectChip subject={session.subject} />
-                      {session.quick && <span className="rounded-full bg-tone-pink-soft px-2 py-0.5 text-xs font-bold text-tone-pink-fg">Quick 10</span>}
-                      {session.onDevice && (
-                        <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold text-muted-foreground" title="Saved in this browser">
-                          <Smartphone className="h-3 w-3" aria-hidden /> This device
-                        </span>
-                      )}
-                      {session.status !== "completed" && (
-                        <span className="rounded-full border px-2 py-0.5 text-xs capitalize text-muted-foreground">{session.status.replace(/_/g, " ")}</span>
-                      )}
-                    </div>
-                    <p className="mt-0.5 text-xs text-muted-foreground">
-                      {new Date(session.createdAt).toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </p>
-                  </div>
-                  <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap sm:justify-end">
-                    {session.result && (
-                      <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-tone-lemon-soft px-2.5 py-1 text-sm font-bold text-tone-lemon-fg">
-                        <Star className="h-3.5 w-3.5 fill-current" aria-hidden />+{xpForExam(session.result.percentage)} XP
-                      </span>
-                    )}
-                    {session.result && (
-                      <ScoreBadge percentage={session.result.percentage}>
-                        {session.result.marksObtained}/{session.totalMarks}
-                      </ScoreBadge>
-                    )}
-                    <Link href={`/results?sessionId=${session.id}`} className="ml-auto">
-                      <Button variant="outline" size="sm" className="h-10">
-                        Details
-                        <ArrowRight aria-hidden />
-                      </Button>
-                    </Link>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+        </footer>
+      </main>
     </div>
   );
 }
 
-function getSubjectStats(sessions: SessionData[]) {
-  const stats: Record<string, { mode: string; subject: string; totalPercentage: number; count: number; avgPercentage: number }> = {};
+/* ---------- 01 · The ledger: giant level, rank, XP, 14-day sheet, next goal ---------- */
 
-  for (const session of sessions) {
-    if (!session.result) continue;
-    const key = `${session.mode} - ${session.subject}`;
-    if (!stats[key]) {
-      stats[key] = { mode: session.mode, subject: session.subject, totalPercentage: 0, count: 0, avgPercentage: 0 };
+function LedgerHero({
+  student,
+  completed,
+  prog,
+}: {
+  student: StudentData;
+  completed: SessionData[];
+  prog: ReturnType<typeof progressionFor>;
+}) {
+  const [ref, seen] = useSeen<HTMLElement>(0.1);
+  const { level, streak, goal } = prog;
+  const firstName = student.name.trim().split(/\s+/)[0] || student.name;
+  const days = useMemo(() => lastDays(completed), [completed]);
+  const GoalIcon = goal ? BADGE_LOOK[goal.key].icon : Trophy;
+
+  return (
+    <section
+      ref={ref}
+      data-seen={seen}
+      className="db-band pb-16 pt-28 sm:pb-20 sm:pt-32"
+      aria-labelledby="lvl-h"
+    >
+      <div className={cn(WRAP, "grid gap-12 lg:grid-cols-12 lg:gap-10")}>
+        <div className="lg:col-span-7">
+          <div className="db-in">
+            <Eyebrow n="01">Progress · {firstName}</Eyebrow>
+          </div>
+          <h1 id="lvl-h" className="sr-only">
+            Level {level.level}, {level.rank}
+          </h1>
+          <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-4">
+            <LevelNumeral level={level.level} pct={level.pct} />
+            <div className="db-in pb-3" style={{ ["--d" as string]: 250 }}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+                Level {level.level} · rank
+              </p>
+              <p className="font-serif-i mt-1 text-5xl leading-none sm:text-6xl">
+                {level.rank}
+              </p>
+            </div>
+          </div>
+          <div
+            className="db-in mt-10 max-w-xl"
+            style={{ ["--d" as string]: 400 }}
+          >
+            <div className="mb-3 flex items-baseline justify-between gap-3 text-sm">
+              <span className="font-medium tabular-nums">
+                <CountUp to={level.into} delay={500} />{" "}
+                <span className="text-muted-foreground">/ {level.span} XP</span>
+              </span>
+              <span className="text-muted-foreground">
+                {level.toNext} XP to Level {level.level + 1}
+              </span>
+            </div>
+            <XpRule pct={level.pct} />
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 lg:pt-6">
+          <div
+            className="db-in rounded-[1.5rem] border border-border bg-card/70 p-6 backdrop-blur-sm sm:p-7"
+            style={{ ["--d" as string]: 300 }}
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <Eyebrow>Last 14 days</Eyebrow>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                Best {streak.best}
+              </span>
+            </div>
+            <p className="mt-3 text-3xl font-semibold tracking-[-0.02em]">
+              {streak.current > 0 ? (
+                <>
+                  {streak.current}-day{" "}
+                  <span className="font-serif-i font-normal text-primary">
+                    streak
+                  </span>
+                </>
+              ) : (
+                "No streak yet"
+              )}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {streak.current === 0
+                ? "Finish a paper today to start one."
+                : streak.doneToday
+                  ? "Done for today. Come back tomorrow to keep it."
+                  : "Take a paper today to keep it going."}
+            </p>
+            <div className="mt-6">
+              <StreakSheet days={days} />
+            </div>
+
+            <div className="mt-7 flex items-center gap-4 border-t border-border pt-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border">
+                <GoalIcon className="h-5 w-5 text-primary" aria-hidden />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">
+                  {goal ? `Next badge: ${goal.name}` : "Every badge earned"}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {goal
+                    ? `${goal.how} · ${goal.progress}`
+                    : "Keep going for levels."}
+                </p>
+                {goal && (
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-foreground/10">
+                    <div
+                      className="sub-bar h-full rounded-full bg-primary"
+                      style={{
+                        ["--w" as string]: goal.ratio,
+                        ["--d" as string]: 700,
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="db-in mt-5 flex flex-col gap-3 sm:flex-row"
+            style={{ ["--d" as string]: 450 }}
+          >
+            <Magnetic className="w-full sm:flex-1">
+              <TransitionLink
+                href="/setup"
+                className={cn(buttonVariants({ size: "lg" }), "w-full")}
+              >
+                {streak.current > 0 && !streak.doneToday
+                  ? "Keep the streak"
+                  : "Start a paper"}
+                <ArrowRight aria-hidden />
+              </TransitionLink>
+            </Magnetic>
+            <TransitionLink
+              href="/setup?quick=1"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "lg" }),
+                "w-full sm:w-auto",
+              )}
+            >
+              <Zap aria-hidden />
+              Quick 10
+            </TransitionLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 02 · Numbers with their sparklines ---------- */
+
+function StatStrip({
+  completed,
+  xp,
+}: {
+  completed: SessionData[];
+  xp: number;
+}) {
+  const [ref, seen] = useSeen<HTMLElement>(0.3);
+  const asc = useMemo(() => [...completed].reverse(), [completed]);
+  const scores = asc.map((s) => s.result!.percentage);
+  const running = scores.map(
+    (_, i) => scores.slice(0, i + 1).reduce((a, b) => a + b, 0) / (i + 1),
+  );
+  let acc = 0;
+  const xpLine = scores.map((p) => (acc += xpForExam(p)));
+  const perDay = lastDays(completed).map((d) => d.count);
+  const avg = scores.length ? running[running.length - 1] : 0;
+  const best = scores.length ? Math.max(...scores) : 0;
+
+  const stats = [
+    {
+      label: "Papers done",
+      value: completed.length,
+      decimals: 0,
+      suffix: "",
+      spark: <SparkBars values={perDay} />,
+      note: "per day, last 14",
+    },
+    {
+      label: "Average score",
+      value: avg,
+      decimals: 1,
+      suffix: "%",
+      spark: <SparkLine values={running} />,
+      note: "running average",
+    },
+    {
+      label: "Best score",
+      value: best,
+      decimals: 0,
+      suffix: "%",
+      spark: <SparkLine values={scores} mark="max" />,
+      note: "every paper",
+    },
+    {
+      label: "Total XP",
+      value: xp,
+      decimals: 0,
+      suffix: "",
+      spark: <SparkLine values={xpLine} max={Math.max(1, xp)} />,
+      note: "added up",
+    },
+  ];
+
+  return (
+    <section
+      ref={ref}
+      data-seen={seen}
+      className="border-y border-border"
+      aria-label="Your numbers"
+    >
+      <dl className={cn(WRAP, "grid grid-cols-2 lg:grid-cols-4")}>
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={cn(
+              "db-in flex flex-col gap-4 py-7 sm:py-9",
+              i % 2 === 1 && "border-l border-border pl-5 sm:pl-8",
+              i % 2 === 0 && i > 0 && "lg:border-l lg:border-border lg:pl-8",
+              i < 2 && "border-b border-border lg:border-b-0",
+              i % 2 === 0 && "pr-5 sm:pr-8",
+            )}
+            style={{ ["--d" as string]: i * 90 }}
+          >
+            <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              {s.label}
+            </dt>
+            <dd className="font-display text-4xl font-semibold tracking-[-0.03em] sm:text-5xl">
+              <CountUp
+                to={s.value}
+                decimals={s.decimals}
+                suffix={s.suffix}
+                delay={150 + i * 90}
+              />
+            </dd>
+            <div>
+              {s.spark}
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground/80">
+                {s.note}
+              </p>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/* ---------- 02 · Score trend + by subject ---------- */
+
+function TrendSection({ completed }: { completed: SessionData[] }) {
+  const [ref, seen] = useSeen<HTMLElement>(0.2);
+  const asc = useMemo(() => [...completed].reverse().slice(-12), [completed]);
+  const rows = useMemo(() => {
+    const m = new Map<
+      string,
+      { key: string; mode: string; subject: string; sum: number; count: number }
+    >();
+    for (const s of completed) {
+      const key = `${s.mode} - ${s.subject}`;
+      const r = m.get(key) || {
+        key,
+        mode: s.mode,
+        subject: s.subject,
+        sum: 0,
+        count: 0,
+      };
+      r.sum += s.result!.percentage;
+      r.count += 1;
+      m.set(key, r);
     }
-    stats[key].totalPercentage += session.result.percentage;
-    stats[key].count += 1;
-  }
+    return Array.from(m.values())
+      .map((r) => ({ ...r, avg: r.sum / r.count }))
+      .sort((a, b) => b.avg - a.avg);
+  }, [completed]);
 
-  for (const key of Object.keys(stats)) {
-    stats[key].avgPercentage = stats[key].totalPercentage / stats[key].count;
-  }
+  const first = asc[0]?.result!.percentage ?? 0;
+  const last = asc[asc.length - 1]?.result!.percentage ?? 0;
+  const delta = Math.round(last - first);
 
-  return stats;
+  return (
+    <section
+      ref={ref}
+      data-seen={seen}
+      className={cn(
+        WRAP,
+        "grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:gap-10",
+      )}
+      aria-labelledby="trend-h"
+    >
+      <div className="lg:col-span-8">
+        <div className="db-in mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Eyebrow n="02">Score trend</Eyebrow>
+            <h2
+              id="trend-h"
+              className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl"
+            >
+              Every paper,{" "}
+              <span className="font-serif-i font-normal">in order</span>
+            </h2>
+          </div>
+          {asc.length > 1 && (
+            <p className="text-sm text-muted-foreground">
+              <span
+                className={cn(
+                  "font-display text-2xl font-semibold tabular-nums",
+                  delta >= 0 ? "text-tone-green-fg" : "text-tone-coral-fg",
+                )}
+              >
+                {delta >= 0 ? "+" : ""}
+                {delta}
+              </span>{" "}
+              points, first to latest
+            </p>
+          )}
+        </div>
+        <div className="db-in" style={{ ["--d" as string]: 150 }}>
+          <ScoreChart sessions={asc} />
+        </div>
+      </div>
+      <div
+        className="db-in lg:col-span-4 lg:border-l lg:border-border lg:pl-10"
+        style={{ ["--d" as string]: 250 }}
+      >
+        <Eyebrow>By subject</Eyebrow>
+        <div className="mt-8">
+          <SubjectBars rows={rows} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 04 · Marked papers ---------- */
+
+function PapersSection({ sessions }: { sessions: SessionData[] }) {
+  const [ref, seen] = useSeen<HTMLElement>(0.15);
+  return (
+    <section
+      ref={ref}
+      data-seen={seen}
+      className="relative overflow-hidden bg-muted/40 py-16 sm:py-24"
+      aria-labelledby="papers-h"
+    >
+      <div className={WRAP}>
+        <div className="db-in mb-12 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Eyebrow n="04">Marked papers</Eyebrow>
+            <h2
+              id="papers-h"
+              className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl"
+            >
+              Back from the{" "}
+              <span className="font-serif-i font-normal text-[hsl(var(--pen))]">
+                red pen
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            Open any sheet for the full marking, chapter by chapter, with every
+            wrong answer explained.
+          </p>
+        </div>
+        <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
+          {sessions.map((s, i) => (
+            <li
+              key={s.id}
+              className={cn("db-in", paperSpan(i, sessions.length))}
+              style={{ ["--d" as string]: i * 80 }}
+            >
+              <PaperSheet s={s} i={i} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Rows that never leave a sheet on its own. Up to three sheets a row on large screens, rows as even as the count
+ * allows, the shorter (wider) rows first so the latest papers lead. Two a row on tablets, with the latest paper
+ * across the full width when the count is odd.
+ */
+function paperSpan(i: number, n: number) {
+  const rows = Math.ceil(n / 3);
+  const short = rows * 3 - n; // rows holding one sheet fewer than three
+  const sizes = Array.from({ length: rows }, (_, r) => (r < short ? 3 - 1 : 3)).map((c) => (n < 3 ? n : c));
+  let row = 0;
+  for (let k = i; k >= sizes[row]; row++) k -= sizes[row];
+  const lg = { 1: "lg:col-span-6", 2: "lg:col-span-3", 3: "lg:col-span-2" }[sizes[row] as 1 | 2 | 3];
+  const sm = n % 2 === 1 && i === 0 ? "sm:col-span-2" : "";
+  return cn(sm, lg);
+}
+
+/* ---------- 05 · Badges ---------- */
+
+function BadgesSection({
+  badges,
+}: {
+  badges: ReturnType<typeof progressionFor>["badges"];
+}) {
+  const [ref, seen] = useSeen<HTMLElement>(0.2);
+  const earned = badges.filter((b) => b.earned).length;
+  return (
+    <section
+      ref={ref}
+      data-seen={seen}
+      className={cn(WRAP, "py-16 sm:py-24")}
+      aria-labelledby="badges-h"
+    >
+      <div className="db-in mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <Eyebrow n="05">Badges</Eyebrow>
+          <h2
+            id="badges-h"
+            className="mt-3 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl"
+          >
+            {earned} of {badges.length}{" "}
+            <span className="font-serif-i font-normal">stamped</span>
+          </h2>
+        </div>
+      </div>
+      <BadgeStamps badges={badges} />
+    </section>
+  );
+}
+
+/* ---------- Nothing yet: a blank answer sheet ---------- */
+
+function EmptyLedger({
+  loading,
+  failed,
+}: {
+  loading: boolean;
+  failed: boolean;
+}) {
+  const [ref, seen] = useSeen<HTMLElement>(0.1);
+  return (
+    <div className="min-h-screen overflow-x-clip">
+      <DashNav />
+      <main>
+        <section
+          ref={ref}
+          data-seen={seen}
+          className="db-band flex min-h-[100svh] items-center pb-16 pt-28 sm:pt-32"
+          aria-live="polite"
+        >
+          <div className={cn(WRAP, "grid items-center gap-12 lg:grid-cols-12")}>
+            <div className="lg:col-span-6">
+              <div className="db-in">
+                <Eyebrow n="01">Progress</Eyebrow>
+              </div>
+              <div className="mt-6">
+                <LevelNumeral level={1} pct={0} />
+              </div>
+              <h1
+                className="db-in mt-8 text-4xl font-semibold tracking-[-0.03em] sm:text-5xl"
+                style={{ ["--d" as string]: 200 }}
+              >
+                {loading ? (
+                  "Opening your ledger…"
+                ) : failed ? (
+                  "We couldn't load your history"
+                ) : (
+                  <>
+                    Your level{" "}
+                    <span className="font-serif-i font-normal">lives here</span>
+                  </>
+                )}
+              </h1>
+              <p
+                className="db-in mt-4 max-w-md text-muted-foreground"
+                style={{ ["--d" as string]: 300 }}
+              >
+                {loading
+                  ? "Checking this device and your account for finished papers."
+                  : failed
+                    ? "Reload the page to try again. Papers saved on this device are not lost."
+                    : "No papers on this device yet. Finish one and it lands here, marked, with your level, streak and score trend."}
+              </p>
+              <div
+                className="db-in mt-8 flex flex-col gap-3 sm:flex-row"
+                style={{ ["--d" as string]: 400 }}
+              >
+                <Magnetic className="w-full sm:w-auto">
+                  <TransitionLink
+                    href="/setup"
+                    aria-disabled={loading}
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "w-full",
+                      loading && "pointer-events-none opacity-60",
+                    )}
+                  >
+                    {loading ? "Loading…" : "Take your first paper"}
+                    {!loading && <ArrowRight aria-hidden />}
+                  </TransitionLink>
+                </Magnetic>
+                <TransitionLink
+                  href="/setup?quick=1"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "w-full sm:w-auto",
+                  )}
+                >
+                  <Zap aria-hidden />
+                  Try Quick 10
+                </TransitionLink>
+              </div>
+            </div>
+            <div
+              className="db-in lg:col-span-5 lg:col-start-8"
+              style={{ ["--d" as string]: 300 }}
+            >
+              <div className="rotate-[1.5deg]">
+                <BlankSheet />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
 }

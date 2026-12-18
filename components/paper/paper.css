@@ -1,0 +1,465 @@
+/* App pages (setup, exam, results, review): the exam room in Ink & Paper.
+   Pen-blue ink, red-pen marking, OMR bubbles, ruled paper. Everything that moves has a still end state
+   under prefers-reduced-motion at the bottom of this file. */
+
+/* ---------- Page band: a soft ink glow over faint ruled lines ---------- */
+.pp-band {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(55% 70% at 88% 0%, hsl(var(--glow) / 0.14), transparent 70%),
+    radial-gradient(40% 55% at 0% 100%, hsl(var(--pen) / 0.06), transparent 70%);
+}
+.pp-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 39px, hsl(var(--foreground) / 0.045) 39px 40px);
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 90%);
+  pointer-events: none;
+}
+
+.pp-hair {
+  border-color: hsl(var(--foreground) / 0.1);
+}
+
+/* Entrance used with [data-seen] (useSeen), or on its own on first paint with .pp-rise */
+.pp-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+[data-seen="true"] .pp-in,
+.pp-in[data-seen="true"] {
+  opacity: 1;
+  transform: none;
+}
+.pp-rise {
+  animation: pp-rise 800ms var(--ease-out) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes pp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ---------- Ink progress line (replaces the old XP bar) ---------- */
+.ink-track {
+  position: relative;
+  height: 14px;
+}
+.ink-track::before {
+  /* baseline + a tick every 10% */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 6px;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.22);
+  background-image: repeating-linear-gradient(to right, hsl(var(--foreground) / 0.22) 0 1px, transparent 1px 10%);
+}
+.ink-track > i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 14px hsl(var(--glow) / 0.65);
+  transform-origin: left;
+  transform: scaleX(var(--w, 0));
+  transition: transform 1100ms var(--ease-out);
+}
+.ink-track > b {
+  /* the pen nib riding the end of the line */
+  position: absolute;
+  bottom: -3px;
+  left: calc(var(--w, 0) * 100%);
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 999px;
+  background: hsl(var(--background));
+  box-shadow: 0 0 0 2px hsl(var(--primary)), 0 0 12px hsl(var(--glow) / 0.9);
+  transition: left 1100ms var(--ease-out);
+}
+.ink-track[data-thin="true"] {
+  height: 3px;
+}
+.ink-track[data-thin="true"]::before {
+  height: 3px;
+  border: 0;
+  background: hsl(var(--foreground) / 0.08);
+}
+.ink-track[data-thin="true"] > i {
+  height: 3px;
+  border-radius: 0;
+}
+.ink-track[data-thin="true"] > b {
+  display: none;
+}
+
+/* ---------- Loader: a ring that fills, ten answer bubbles that shade in ---------- */
+.ld-ring .ld-arc {
+  transition: stroke-dashoffset 900ms var(--ease-out);
+}
+.ld-ring[data-spin="true"] {
+  animation: ld-spin 1.4s linear infinite;
+}
+@keyframes ld-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ld-bub {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.25);
+}
+.ld-bub::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 10px hsl(var(--glow) / 0.7);
+  transform: scale(0);
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ld-bub[data-on="true"]::before {
+  transform: scale(1);
+}
+.ld-bub[data-next="true"] {
+  box-shadow: inset 0 0 0 1.5px hsl(var(--primary));
+  animation: ld-pulse 1.2s ease-in-out infinite;
+}
+@keyframes ld-pulse {
+  50% {
+    box-shadow: inset 0 0 0 1.5px hsl(var(--primary)), 0 0 0 5px hsl(var(--primary) / 0.15);
+  }
+}
+
+/* ---------- OMR answer bubble (radio / checkbox on the exam and setup) ---------- */
+.omr-fill {
+  background-image: radial-gradient(circle, hsl(var(--primary)) 0 49%, transparent 50%);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0% 0%;
+  transition: background-size 380ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms;
+}
+.omr-fill[data-state="checked"],
+[data-on="true"] > .omr-fill {
+  background-size: 210% 210%;
+}
+
+/* ---------- Exam palette: one bubble per question ---------- */
+.pal-bub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 44px;
+  border-radius: 999px;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.16);
+  transition: transform 250ms var(--ease-out), box-shadow 250ms;
+}
+.pal-bub > span {
+  position: relative;
+  transition: color 250ms;
+}
+.pal-bub::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  background: hsl(var(--foreground));
+  transform: scale(0);
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 250ms;
+}
+.pal-bub:hover {
+  transform: translateY(-2px);
+}
+.pal-bub:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.3), 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+}
+.pal-bub[data-s="visited"] {
+  color: hsl(var(--foreground));
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.55);
+}
+.pal-bub[data-s="answered"]::before,
+.pal-bub[data-s="answered_and_marked"]::before {
+  transform: scale(1);
+}
+.pal-bub[data-s="answered"] > span,
+.pal-bub[data-s="answered_and_marked"] > span {
+  color: hsl(var(--background));
+  font-weight: 600;
+}
+.pal-bub[data-s="marked_for_review"] {
+  color: hsl(var(--marker));
+  box-shadow: inset 0 0 0 1.5px hsl(var(--marker));
+}
+.pal-bub[data-s="marked_for_review"]::after,
+.pal-bub[data-s="answered_and_marked"]::after {
+  /* a highlighter flag on the corner */
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: hsl(var(--marker));
+  box-shadow: 0 0 0 2px hsl(var(--card));
+}
+.pal-bub[aria-current="true"] {
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.55), 0 0 0 3px hsl(var(--card)), 0 0 0 5px hsl(var(--primary));
+}
+.pal-bub[aria-current="true"][data-s="not_visited"] > span {
+  color: hsl(var(--foreground));
+}
+.pal-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--foreground) / 0.3);
+}
+
+/* ---------- Exam: option rows, timer ---------- */
+.opt-row {
+  transition: background-color 250ms, box-shadow 250ms, transform 250ms var(--ease-out);
+  box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt-row:hover {
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.28);
+    transform: translateX(3px);
+  }
+}
+.opt-row:has([data-state="checked"]) {
+  background: hsl(var(--primary) / 0.08);
+  box-shadow: inset 0 0 0 1.5px hsl(var(--primary) / 0.7), 0 12px 30px -18px hsl(var(--glow) / 0.7);
+}
+.timer-low {
+  color: hsl(var(--pen));
+}
+.timer-low .timer-dot {
+  animation: timer-dot 1s steps(2, jump-none) infinite;
+}
+@keyframes timer-dot {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Hand-in overlay: the paper lifts away while the answers are sent */
+.handin {
+  animation: handin-in 500ms var(--ease-out) both;
+}
+@keyframes handin-in {
+  from {
+    opacity: 0;
+  }
+}
+.handin-sheet {
+  animation: handin-sheet 900ms var(--ease-out) both;
+}
+@keyframes handin-sheet {
+  from {
+    transform: translateY(40px) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- Red pen ---------- */
+.pen-ink {
+  color: hsl(var(--pen));
+}
+.pen-draw path,
+.pen-draw ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 650ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+.pen-draw path + path {
+  transition-delay: calc(var(--d, 0) * 1ms + 300ms);
+}
+[data-seen="true"] .pen-draw path,
+[data-seen="true"] .pen-draw ellipse,
+.pen-draw[data-seen="true"] path {
+  stroke-dashoffset: 0;
+}
+.pen-score {
+  opacity: 0;
+  transform: translateY(6px) rotate(-6deg);
+  transition: opacity 500ms var(--ease-out), transform 600ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  transition-delay: calc(var(--d, 0) * 1ms + 450ms);
+}
+[data-seen="true"] .pen-score {
+  opacity: 1;
+  transform: rotate(-6deg);
+}
+/* the red margin line down each marked answer */
+.margin-rule {
+  position: relative;
+}
+.margin-rule::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4.25rem;
+  width: 1px;
+  background: hsl(var(--pen) / 0.45);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 900ms var(--ease-out);
+}
+[data-seen="true"].margin-rule::before {
+  transform: scaleY(1);
+}
+@media (max-width: 639px) {
+  .margin-rule::before {
+    left: 3.25rem;
+  }
+}
+
+/* Highlighter stroke behind text */
+.hl {
+  background: linear-gradient(transparent 64%, hsl(var(--marker) / 0.7) 64% 90%, transparent 90%);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 900ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms);
+}
+[data-seen="true"] .hl,
+.hl[data-seen="true"] {
+  background-size: 100% 100%;
+}
+.dark .hl {
+  background-image: linear-gradient(transparent 66%, hsl(var(--marker) / 0.75) 66% 86%, transparent 86%);
+}
+
+/* Stamp that thumps down */
+.pp-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--pen));
+  box-shadow: inset 0 0 0 1.5px hsl(var(--pen)), inset 0 0 0 4px hsl(var(--background)), inset 0 0 0 5px hsl(var(--pen) / 0.5);
+  transform: rotate(-4deg);
+  animation: pp-thump 650ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+@keyframes pp-thump {
+  from {
+    opacity: 0;
+    transform: scale(1.7) rotate(-14deg);
+  }
+}
+
+/* Breakdown lines */
+.bk-line {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 150ms);
+}
+[data-seen="true"] .bk-line {
+  transform: scaleX(var(--w, 0));
+}
+
+/* ---------- Index card (review) ---------- */
+.index-card {
+  position: relative;
+  background: hsl(45 30% 97%);
+  color: hsl(225 30% 10%);
+  box-shadow: 0 0 0 1px hsl(45 12% 82%), 0 40px 80px -40px hsl(225 40% 4% / 0.75);
+  background-image:
+    linear-gradient(to bottom, transparent 4.5rem, hsl(4 74% 50% / 0.5) 4.5rem, hsl(4 74% 50% / 0.5) calc(4.5rem + 1px), transparent calc(4.5rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 31px, hsl(214 60% 50% / 0.15) 31px 32px);
+  background-position: 0 0, 0 4.5rem;
+}
+.index-card .muted {
+  color: hsl(222 10% 38%);
+}
+.index-under {
+  background: hsl(45 22% 90%);
+  box-shadow: 0 0 0 1px hsl(45 10% 78%);
+}
+.dark .index-under {
+  background: hsl(45 10% 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-in,
+  .pp-rise,
+  .ink-track > i,
+  .ink-track > b,
+  .ld-ring .ld-arc,
+  .ld-bub::before,
+  .omr-fill,
+  .pal-bub,
+  .pal-bub::before,
+  .pen-draw path,
+  .pen-draw ellipse,
+  .pen-score,
+  .margin-rule::before,
+  .hl,
+  .bk-line,
+  .handin,
+  .handin-sheet,
+  .pp-stamp {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pp-in,
+  .pp-rise {
+    opacity: 1;
+    transform: none;
+  }
+  .ld-ring[data-spin="true"],
+  .ld-bub[data-next="true"],
+  .timer-low .timer-dot {
+    animation: none;
+  }
+  .pen-draw path,
+  .pen-draw ellipse {
+    stroke-dashoffset: 0;
+  }
+  .pen-score {
+    opacity: 1;
+    transform: rotate(-6deg);
+  }
+  .margin-rule::before {
+    transform: scaleY(1);
+  }
+  .hl {
+    background-size: 100% 100%;
+  }
+  .bk-line {
+    transform: scaleX(var(--w, 0));
+  }
+}

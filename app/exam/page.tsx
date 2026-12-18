@@ -1,35 +1,41 @@
 "use client";
 
+import "@/components/paper/paper.css";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useExamStore, QuestionStatus } from "@/lib/store/exam-store";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { CameraCapture } from "@/components/exam/camera-capture";
 import { uploadAnswers, type AnswerUpload } from "@/lib/submit";
 import { deletePhoto, loadPhotos, savePhoto } from "@/lib/photo-store";
 import { clearPhotosKeepingHeldBack } from "@/lib/device/photos";
-import { AlertTriangle, ArrowLeft, ArrowRight, Bookmark, Clock, Eraser } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Bookmark, Eraser } from "lucide-react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { LogoMark } from "@/components/brand/site-header";
-import { Progress } from "@/components/ui/progress";
+import { InkLoader, InkProgress } from "@/components/paper/kit";
+import { cn } from "@/lib/utils";
 import { device, isDeviceId } from "@/lib/device/store";
 import { toExamQuestions } from "@/lib/device/paper";
 
-// Quiet palette for the exam room: soft tints from the shared tokens, nothing bright.
-const STATUS_COLORS: Record<QuestionStatus, string> = {
-  not_visited: "bg-muted text-muted-foreground border-border",
-  visited: "bg-tone-sky-soft text-tone-sky-fg border-tone-sky-border",
-  answered: "bg-tone-green-soft text-tone-green-fg border-tone-green-border",
-  marked_for_review: "bg-tone-amber-soft text-tone-amber-fg border-tone-amber-border",
-  answered_and_marked: "bg-tone-lemon-soft text-tone-lemon-fg border-tone-lemon-border",
+// Palette key: how each question status looks as an answer-sheet bubble (see .pal-bub in paper.css).
+const PALETTE_KEY: { s: QuestionStatus; label: string }[] = [
+  { s: "not_visited", label: "Not seen" },
+  { s: "visited", label: "Seen" },
+  { s: "answered", label: "Answered" },
+  { s: "marked_for_review", label: "Review" },
+];
+
+// Each question slides in from the side you are moving towards.
+const QUESTION_MOTION: Variants = {
+  enter: (d: number) => ({ opacity: 0, x: d * 48, filter: "blur(6px)" }),
+  center: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
+  exit: (d: number) => ({ opacity: 0, x: d * -32, filter: "blur(4px)", transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }),
 };
 
 export default function ExamPage() {
@@ -72,6 +78,12 @@ export default function ExamPage() {
   } = store;
 
   const currentQuestion = questions[currentQuestionIndex];
+  // Direction of travel for the question transition (presentation only).
+  const lastIndexRef = useRef(currentQuestionIndex);
+  const direction = currentQuestionIndex >= lastIndexRef.current ? 1 : -1;
+  useEffect(() => {
+    lastIndexRef.current = currentQuestionIndex;
+  }, [currentQuestionIndex]);
 
   const [restoring, setRestoring] = useState(false);
   // The saved exam is read from localStorage after the first render. Deciding before that
@@ -358,249 +370,283 @@ export default function ExamPage() {
 
   if (!currentQuestion) {
     return restoring ? (
-      <div className="min-h-screen flex items-center justify-center font-semibold text-muted-foreground">Restoring your exam…</div>
+      <InkLoader eyebrow="Exam" title={<>Restoring <span className="font-serif-i font-normal">your exam</span></>} message="Restoring your exam…" pct={null} label="Restoring the exam" />
     ) : null;
   }
 
   const counts = getAnswerCounts();
+  const meta = [
+    currentQuestion.section.replace(/_/g, " "),
+    `${currentQuestion.marks} mark${currentQuestion.marks > 1 ? "s" : ""}`,
+    currentQuestion.difficulty,
+    currentQuestion.chapterName,
+  ];
+  const bubbleClass =
+    "omr-fill peer h-8 w-8 border-[1.5px] border-foreground/35 bg-transparent data-[state=checked]:scale-100 data-[state=checked]:border-primary data-[state=checked]:bg-transparent [&_svg]:hidden";
+  const bubbleLetter =
+    "pointer-events-none absolute inset-0 grid place-items-center font-mono text-xs text-muted-foreground transition-colors duration-300 peer-data-[state=checked]:font-semibold peer-data-[state=checked]:text-primary-foreground";
 
   return (
-    <div className="min-h-screen flex flex-col select-none bg-background/60">
+    <div className="flex min-h-[100svh] select-none flex-col">
       {/* Warning Overlay */}
       {showWarning && (
-        <div role="alert" className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/50 p-4 backdrop-blur-sm">
-          <div className="clay max-w-md border-4 border-destructive p-8 text-center">
-            <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive text-destructive-foreground shadow-[0_4px_0_hsl(var(--destructive-edge))]">
-              <AlertTriangle className="h-8 w-8" aria-hidden />
+        <div role="alert" className="handin fixed inset-0 z-[100] flex items-center justify-center bg-background/80 p-4 backdrop-blur-md">
+          <div className="handin-sheet w-full max-w-md rounded-2xl border border-[hsl(var(--pen)/0.55)] bg-card p-8 text-center shadow-[0_40px_90px_-40px_hsl(var(--pen)/0.7)]">
+            <span className="pp-stamp">
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+              Warning
             </span>
-            <h2 className="mb-2 text-3xl font-extrabold">Stay on this page</h2>
-            <p className="text-lg">{warningMessage}</p>
+            <h2 className="mt-6 text-3xl font-semibold tracking-[-0.03em]">
+              Stay on <span className="font-serif-i font-normal pen-ink">this page</span>
+            </h2>
+            <p className="mt-3 text-muted-foreground">{warningMessage}</p>
           </div>
+        </div>
+      )}
+
+      {/* Handing in: the paper lifts away, then the results page picks up the same ring for the marking. */}
+      {isSubmitting && (
+        <div className="handin fixed inset-0 z-[90] bg-background/95 backdrop-blur-sm">
+          <InkLoader
+            eyebrow="Pens down"
+            title={
+              <>
+                Handing in <span className="font-serif-i font-normal">your paper</span>
+              </>
+            }
+            message={`${counts.answered} of ${counts.total} answered. Saving them now.`}
+            pct={null}
+            label="Handing in"
+          />
         </div>
       )}
 
       {/* Top Bar */}
-      <div className="sticky top-0 z-40 px-3 pt-3 no-print">
-      <div className="clay flex flex-wrap items-center justify-between gap-2 rounded-[1.4rem] px-3 py-2">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <LogoMark className="h-9 w-9 text-lg" />
-          <span className="hidden truncate text-sm font-bold sm:inline">{studentName}</span>
-        </div>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="rounded-full bg-muted px-3 py-1.5 text-sm font-bold tabular-nums">
-            Q {currentQuestionIndex + 1} / {questions.length}
-          </span>
-          <div
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-lg font-bold tabular-nums ${
-              timeRemaining < 600 ? "animate-pulse bg-tone-coral text-ink" : "bg-foreground text-background"
-            }`}
-          >
-            <Clock className="h-4 w-4" aria-hidden />
-            <span className="sr-only">Time left: </span>
-            {formatTime(timeRemaining)}
+      <header className="no-print sticky top-0 z-40 border-b pp-hair bg-background/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <LogoMark />
+            <div className="hidden min-w-0 sm:block">
+              <p className="truncate text-sm font-medium leading-tight">{studentName}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Exam in progress</p>
+            </div>
           </div>
-          <Button
-            variant="destructive"
-            size="sm"
-            className="h-10 px-4"
-            onClick={() => setShowSubmitDialog(true)}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Submitting…" : "Submit"}
-          </Button>
+          <div className="flex items-center gap-2.5 sm:gap-5">
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              <span className="text-foreground">Q {currentQuestionIndex + 1}</span> / {questions.length}
+            </span>
+            <div className={cn("flex items-center gap-2 font-mono text-[1.05rem] font-medium tabular-nums sm:text-xl", timeRemaining < 600 && "timer-low")}>
+              <span aria-hidden className="timer-dot hidden h-2 w-2 rounded-full bg-current min-[360px]:block" />
+              <span className="sr-only">Time left: </span>
+              {formatTime(timeRemaining)}
+            </div>
+            <Button variant="destructive" size="sm" className="h-10 px-4" onClick={() => setShowSubmitDialog(true)} disabled={isSubmitting}>
+              {isSubmitting ? "Submitting…" : "Submit"}
+            </Button>
+          </div>
         </div>
-      </div>
-      <div className="mx-auto mt-2 flex max-w-5xl items-center gap-3 px-1">
-        <Progress value={(counts.answered / Math.max(1, counts.total)) * 100} className="h-2.5" indicatorClassName="bg-tone-green" aria-label="Questions answered" />
-        <span className="shrink-0 text-xs font-bold text-muted-foreground tabular-nums">{counts.answered}/{counts.total} answered</span>
-      </div>
-      </div>
+        <InkProgress thin pct={(counts.answered / Math.max(1, counts.total)) * 100} label="Questions answered" />
+      </header>
 
       {showTimeWarning && (
-        <div role="status" className="mx-3 mt-2 rounded-full bg-tone-amber-soft py-1.5 text-center text-sm font-bold text-tone-amber-fg">
+        <div role="status" className="pp-rise mx-auto mt-3 rounded-full border border-[hsl(var(--marker)/0.6)] bg-[hsl(var(--marker)/0.12)] px-4 py-1.5 text-center font-mono text-xs uppercase tracking-[0.12em]">
           Time check: {formatTime(timeRemaining)} left.
         </div>
       )}
 
-      <div className="flex-1 flex flex-col lg:flex-row">
-        {/* Question Navigation - Side Panel */}
-        <div className="clay m-3 p-4 no-print lg:sticky lg:top-28 lg:mb-3 lg:w-72 lg:self-start">
-          <div className="mb-3">
-            <h3 className="mb-2 font-display text-lg font-extrabold">Questions</h3>
-            <div className="mb-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
-              <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded border bg-muted" /> Not seen</span>
-              <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded border border-tone-green-border bg-tone-green-soft" /> Answered</span>
-              <span className="flex items-center gap-1"><span className="inline-block h-3 w-3 rounded border border-tone-amber-border bg-tone-amber-soft" /> Review</span>
-            </div>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col lg:flex-row">
+        {/* Question navigation: the answer sheet */}
+        <aside className="no-print border-b pp-hair px-4 py-4 sm:px-6 lg:sticky lg:top-[67px] lg:h-[calc(100svh-67px)] lg:w-[300px] lg:shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-8">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Answer sheet</h3>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              <span className="text-foreground">{counts.answered}</span>/{counts.total} answered
+            </span>
           </div>
-          <ScrollArea className="lg:h-[calc(100vh-280px)]">
-            <div className="grid max-h-44 grid-cols-7 gap-2 overflow-y-auto p-1 sm:grid-cols-10 lg:max-h-none lg:grid-cols-5 lg:overflow-visible">
-              {questions.map((q, idx) => (
-                <button
-                  key={q.id}
-                  onClick={() => store.goToQuestion(idx)}
-                  aria-current={idx === currentQuestionIndex ? "true" : undefined}
-                  className={`h-10 w-10 rounded-xl border-2 text-sm font-bold transition-transform duration-200 hover:-translate-y-0.5 active:scale-90 ${
-                    idx === currentQuestionIndex
-                      ? "scale-110 ring-2 ring-primary ring-offset-2 ring-offset-card"
-                      : ""
-                  } ${STATUS_COLORS[questionStatuses[q.id] || "not_visited"]}`}
-                >
-                  {q.questionNumber}
-                </button>
-              ))}
-            </div>
-          </ScrollArea>
-        </div>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+            {PALETTE_KEY.map((k) => (
+              <span key={k.s} className="flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className={cn(
+                    "pal-key",
+                    k.s === "visited" && "shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.6)]",
+                    k.s === "answered" && "bg-foreground shadow-none",
+                    k.s === "marked_for_review" && "shadow-[inset_0_0_0_1.5px_hsl(var(--marker))]",
+                  )}
+                />
+                {k.label}
+              </span>
+            ))}
+          </div>
+          <div className="mt-4 grid max-h-[8.5rem] grid-cols-8 gap-2 overflow-y-auto p-1 sm:grid-cols-12 lg:max-h-none lg:grid-cols-6 lg:gap-2.5 lg:overflow-visible">
+            {questions.map((q, idx) => (
+              <button
+                key={q.id}
+                onClick={() => store.goToQuestion(idx)}
+                aria-current={idx === currentQuestionIndex ? "true" : undefined}
+                aria-label={`Question ${q.questionNumber}`}
+                data-s={questionStatuses[q.id] || "not_visited"}
+                className="pal-bub"
+              >
+                <span>{q.questionNumber}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-6 hidden font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground lg:block">
+            Shortcuts: 1–4 pick an option · ← → previous / next
+          </p>
+        </aside>
 
         {/* Main Question Area */}
-        <div className="flex-1 overflow-y-auto p-3 lg:p-6">
-          <div className="max-w-4xl mx-auto">
-            <div className="flex items-center gap-2 mb-4 flex-wrap">
-              <Badge className="px-3 py-1">{currentQuestion.section.replace(/_/g, " ").toUpperCase()}</Badge>
-              <Badge variant="outline">{currentQuestion.marks} mark{currentQuestion.marks > 1 ? "s" : ""}</Badge>
-              <Badge variant="secondary">{currentQuestion.difficulty}</Badge>
-              <Badge variant="outline" className="text-xs">{currentQuestion.chapterName}</Badge>
-              {currentQuestion.negativeMarks > 0 && (
-                <Badge variant="destructive" className="text-xs">
-                  -{currentQuestion.negativeMarks} for wrong
-                </Badge>
-              )}
-            </div>
+        <main className="flex-1 px-4 py-8 sm:px-8 lg:px-14 lg:py-14">
+          <div className="mx-auto max-w-3xl">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div key={currentQuestion.id} custom={direction} variants={QUESTION_MOTION} initial="enter" animate="center" exit="exit">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {meta.map((m, i) => (
+                    <span key={i} className="flex items-center gap-3">
+                      {i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-foreground/25" />}
+                      <span className={i === 0 ? "text-primary" : undefined}>{m}</span>
+                    </span>
+                  ))}
+                  {currentQuestion.negativeMarks > 0 && (
+                    <span className="rounded-full border border-[hsl(var(--pen)/0.5)] px-2 py-0.5 pen-ink">-{currentQuestion.negativeMarks} for wrong</span>
+                  )}
+                </div>
 
-            <Card key={currentQuestion.id} className="mb-5 animate-in fade-in slide-in-from-right-4 duration-300">
-              <CardContent className="flex gap-4 p-5 sm:p-7">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary font-display font-extrabold text-primary-foreground shadow-[0_3px_0_hsl(var(--primary-edge))]">
-                  Q{currentQuestion.questionNumber}
-                </span>
-                <p className="whitespace-pre-wrap pt-1.5 text-lg leading-relaxed">{currentQuestion.questionText}</p>
-              </CardContent>
-            </Card>
+                <div className="mt-7 flex gap-4 sm:gap-6">
+                  <span className="shrink-0 font-serif-i text-5xl leading-[0.9] text-primary sm:text-6xl">
+                    <span className="sr-only">Question </span>
+                    {currentQuestion.questionNumber}.
+                  </span>
+                  <p className="whitespace-pre-wrap pt-1 text-lg leading-relaxed sm:text-xl">{currentQuestion.questionText}</p>
+                </div>
 
-            {/* Sub-parts display */}
-            {currentQuestion.hasSubParts && currentQuestion.subParts && (
-              <Card className="mb-5">
-                <CardContent className="p-6 space-y-3">
-                  <h4 className="font-semibold text-sm text-muted-foreground">Sub-parts:</h4>
-                  {currentQuestion.subParts.map((sp, i) => (
-                    <div key={i} className="pl-4 border-l-2 border-primary/20">
-                      <p className="text-sm">
-                        <span className="font-medium">({String.fromCharCode(97 + i)})</span> {sp.questionText}{" "}
+                {/* Sub-parts display */}
+                {currentQuestion.hasSubParts && currentQuestion.subParts && (
+                  <div className="mt-6 space-y-3 border-l pp-hair pl-5 sm:ml-16">
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">Sub-parts</h4>
+                    {currentQuestion.subParts.map((sp, i) => (
+                      <p key={i} className="text-sm leading-relaxed">
+                        <span className="font-serif-i text-base">({String.fromCharCode(97 + i)})</span> {sp.questionText}{" "}
                         <span className="text-muted-foreground">({sp.marks} mark{sp.marks > 1 ? "s" : ""})</span>
                       </p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            )}
-
-            {/* Answer Section */}
-            <Card>
-              <CardContent className="p-6">
-                <h3 className="mb-4 font-display text-lg font-extrabold">Your answer</h3>
-
-                {isMCQType && currentQuestion.options && (
-                  <RadioGroup
-                    value={(answers[currentQuestion.id] as string) || ""}
-                    onValueChange={(val) => store.setAnswer(currentQuestion.id, val)}
-                  >
-                    <div className="space-y-3">
-                      {currentQuestion.options.map((opt, i) => (
-                        <label
-                          key={i}
-                          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 bg-background p-3.5 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-input active:scale-[0.98] has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary has-[[data-state=checked]]:shadow-[0_3px_0_hsl(var(--primary)/0.35)]"
-                        >
-                          <RadioGroupItem value={String.fromCharCode(65 + i)} id={`opt-${i}`} />
-                          <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-muted font-display font-extrabold">{String.fromCharCode(65 + i)}</span>
-                          <Label htmlFor={`opt-${i}`} className="flex-1 cursor-pointer text-base">
-                            {opt}
-                          </Label>
-                        </label>
-                      ))}
-                    </div>
-                  </RadioGroup>
-                )}
-
-                {isIntegerType && (
-                  <Input
-                    type="number"
-                    placeholder="Enter your numerical answer"
-                    value={(answers[currentQuestion.id] as string) || ""}
-                    onChange={(e) => store.setAnswer(currentQuestion.id, e.target.value)}
-                    className="h-14 max-w-xs text-xl font-bold"
-                  />
-                )}
-
-                {isMultipleCorrect && currentQuestion.options && (
-                  <div className="space-y-3">
-                    <p className="text-sm text-muted-foreground mb-2">Select all correct options:</p>
-                    {currentQuestion.options.map((opt, i) => {
-                      const letter = String.fromCharCode(65 + i);
-                      const selected = ((answers[currentQuestion.id] as string[]) || []).includes(letter);
-                      return (
-                        <label
-                          key={i}
-                          className="flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 bg-background p-3.5 transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-input active:scale-[0.98] has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary has-[[data-state=checked]]:shadow-[0_3px_0_hsl(var(--primary)/0.35)]"
-                        >
-                          <Checkbox
-                            checked={selected}
-                            onCheckedChange={(checked) => {
-                              const current = (answers[currentQuestion.id] as string[]) || [];
-                              if (checked) {
-                                store.setAnswer(currentQuestion.id, [...current, letter]);
-                              } else {
-                                store.setAnswer(currentQuestion.id, current.filter((c) => c !== letter));
-                              }
-                            }}
-                          />
-                          <span className="text-base">{opt}</span>
-                        </label>
-                      );
-                    })}
+                    ))}
                   </div>
                 )}
 
-                {isWrittenType && (
-                  <div>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Write your answer on paper and photograph it, or type it below.
-                    </p>
-                    <CameraCapture
-                      questionId={currentQuestion.id}
-                      existingImage={answerImages[currentQuestion.id]}
-                      onCapture={(imageData) => {
-                        store.setAnswerImage(currentQuestion.id, imageData);
-                        void savePhoto(sessionId!, currentQuestion.id, imageData);
-                      }}
+                {/* Answer Section */}
+                <section className="mt-10 sm:ml-16" aria-label="Your answer">
+                  <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Your answer</h3>
+
+                  {isMCQType && currentQuestion.options && (
+                    <RadioGroup value={(answers[currentQuestion.id] as string) || ""} onValueChange={(val) => store.setAnswer(currentQuestion.id, val)}>
+                      <div className="space-y-2.5">
+                        {currentQuestion.options.map((opt, i) => (
+                          <label key={i} className="opt-row flex min-h-14 cursor-pointer items-center gap-4 rounded-xl px-3.5 py-3 sm:px-4">
+                            <span className="relative shrink-0">
+                              <RadioGroupItem value={String.fromCharCode(65 + i)} id={`opt-${i}`} className={bubbleClass} />
+                              <span aria-hidden className={bubbleLetter}>
+                                {String.fromCharCode(65 + i)}
+                              </span>
+                            </span>
+                            <Label htmlFor={`opt-${i}`} className="flex-1 cursor-pointer text-base font-normal leading-relaxed">
+                              {opt}
+                            </Label>
+                          </label>
+                        ))}
+                      </div>
+                    </RadioGroup>
+                  )}
+
+                  {isIntegerType && (
+                    <Input
+                      type="number"
+                      placeholder="Your numerical answer"
+                      value={(answers[currentQuestion.id] as string) || ""}
+                      onChange={(e) => store.setAnswer(currentQuestion.id, e.target.value)}
+                      className="h-16 max-w-xs rounded-none border-0 border-b-2 border-foreground/25 bg-transparent px-1 font-mono text-3xl shadow-none focus-visible:border-primary focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
-                    <div className="mt-4">
-                      <Label className="text-sm text-muted-foreground">Or type your answer:</Label>
-                      <textarea
-                        className="mt-2 min-h-[140px] w-full resize-y rounded-2xl border-2 bg-background p-4 text-base focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
-                        placeholder="Type your answer here..."
-                        value={(answers[currentQuestion.id] as string) || ""}
-                        onChange={(e) => store.setAnswer(currentQuestion.id, e.target.value)}
-                      />
+                  )}
+
+                  {isMultipleCorrect && currentQuestion.options && (
+                    <div className="space-y-2.5">
+                      <p className="mb-2 text-sm text-muted-foreground">Select all correct options:</p>
+                      {currentQuestion.options.map((opt, i) => {
+                        const letter = String.fromCharCode(65 + i);
+                        const selected = ((answers[currentQuestion.id] as string[]) || []).includes(letter);
+                        return (
+                          <label key={i} className="opt-row flex min-h-14 cursor-pointer items-center gap-4 rounded-xl px-3.5 py-3 sm:px-4">
+                            <span className="relative shrink-0">
+                              <Checkbox
+                                checked={selected}
+                                className={cn(bubbleClass, "rounded-full")}
+                                onCheckedChange={(checked) => {
+                                  const current = (answers[currentQuestion.id] as string[]) || [];
+                                  if (checked) {
+                                    store.setAnswer(currentQuestion.id, [...current, letter]);
+                                  } else {
+                                    store.setAnswer(currentQuestion.id, current.filter((c) => c !== letter));
+                                  }
+                                }}
+                              />
+                              <span aria-hidden className={bubbleLetter}>
+                                {letter}
+                              </span>
+                            </span>
+                            <span className="text-base leading-relaxed">{opt}</span>
+                          </label>
+                        );
+                      })}
                     </div>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+                  )}
+
+                  {isWrittenType && (
+                    <div>
+                      <p className="mb-4 text-sm text-muted-foreground">Write your answer on paper and photograph it, or type it below.</p>
+                      <CameraCapture
+                        questionId={currentQuestion.id}
+                        existingImage={answerImages[currentQuestion.id]}
+                        onCapture={(imageData) => {
+                          store.setAnswerImage(currentQuestion.id, imageData);
+                          void savePhoto(sessionId!, currentQuestion.id, imageData);
+                        }}
+                      />
+                      <div className="mt-6">
+                        <Label className="font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-muted-foreground">Or type your answer</Label>
+                        <textarea
+                          className="mt-2 min-h-[160px] w-full resize-y rounded-xl border border-foreground/15 bg-[repeating-linear-gradient(to_bottom,transparent_0_31px,hsl(var(--foreground)/0.07)_31px_32px)] bg-[length:100%_32px] bg-local px-4 py-[6px] text-base leading-8 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
+                          placeholder="Type your answer here..."
+                          value={(answers[currentQuestion.id] as string) || ""}
+                          onChange={(e) => store.setAnswer(currentQuestion.id, e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </section>
+              </motion.div>
+            </AnimatePresence>
 
             {/* Navigation Buttons */}
-            <div className="mt-6 flex items-center justify-between flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pp-hair pt-6 sm:ml-16">
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="h-11" onClick={() => {
-                  store.clearAnswer(currentQuestion.id);
-                  void deletePhoto(sessionId!, currentQuestion.id);
-                }}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-11"
+                  onClick={() => {
+                    store.clearAnswer(currentQuestion.id);
+                    void deletePhoto(sessionId!, currentQuestion.id);
+                  }}
+                >
                   <Eraser aria-hidden />
                   Clear
                 </Button>
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-11 border-tone-amber-border text-tone-amber-fg hover:bg-tone-amber-soft hover:text-tone-amber-fg"
+                  className="h-11 border-[hsl(var(--marker)/0.55)] hover:border-[hsl(var(--marker))] hover:bg-[hsl(var(--marker)/0.1)]"
                   onClick={() => store.markForReview(currentQuestion.id)}
                 >
                   <Bookmark aria-hidden />
@@ -608,59 +654,45 @@ export default function ExamPage() {
                 </Button>
               </div>
               <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  onClick={() => store.prevQuestion()}
-                  disabled={currentQuestionIndex === 0}
-                >
+                <Button variant="outline" onClick={() => store.prevQuestion()} disabled={currentQuestionIndex === 0}>
                   <ArrowLeft aria-hidden />
                   Previous
                 </Button>
-                <Button
-                  className="px-7"
-                  onClick={() => store.nextQuestion()}
-                  disabled={currentQuestionIndex === questions.length - 1}
-                >
+                <Button className="px-7" onClick={() => store.nextQuestion()} disabled={currentQuestionIndex === questions.length - 1}>
                   Next
                   <ArrowRight aria-hidden />
                 </Button>
               </div>
             </div>
           </div>
-        </div>
+        </main>
       </div>
-
-      <p className="no-print hidden pb-6 text-center text-xs font-semibold text-muted-foreground lg:block">
-        Shortcuts: 1–4 pick an option · ← → previous / next
-      </p>
 
       {/* Submit Confirmation Dialog */}
       <Dialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-2xl">Hand in your paper?</DialogTitle>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Pens down?</p>
+            <DialogTitle className="text-3xl font-semibold tracking-[-0.03em]">
+              Hand in <span className="font-serif-i font-normal">your paper?</span>
+            </DialogTitle>
           </DialogHeader>
-          <div className="space-y-3 text-sm">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-tone-green-soft p-3 text-center">
-                <div className="font-display text-3xl font-extrabold text-tone-green-fg">{counts.answered}</div>
-                <div className="text-xs text-muted-foreground">Answered</div>
-              </div>
-              <div className="rounded-2xl bg-muted p-3 text-center">
-                <div className="font-display text-3xl font-extrabold text-foreground">{counts.unanswered}</div>
-                <div className="text-xs text-muted-foreground">Unanswered</div>
-              </div>
-              <div className="rounded-2xl bg-tone-amber-soft p-3 text-center">
-                <div className="font-display text-3xl font-extrabold text-tone-amber-fg">{counts.marked}</div>
-                <div className="text-xs text-muted-foreground">Marked for Review</div>
-              </div>
-              <div className="rounded-2xl bg-tone-sky-soft p-3 text-center">
-                <div className="font-display text-3xl font-extrabold text-tone-sky-fg">{counts.total}</div>
-                <div className="text-xs text-muted-foreground">Total</div>
-              </div>
-            </div>
+          <div className="space-y-4 text-sm">
+            <dl className="grid grid-cols-2 overflow-hidden rounded-xl border pp-hair">
+              {[
+                { n: counts.answered, l: "Answered", c: "text-foreground" },
+                { n: counts.unanswered, l: "Unanswered", c: counts.unanswered > 0 ? "pen-ink" : "text-foreground" },
+                { n: counts.marked, l: "Marked for Review", c: "text-foreground" },
+                { n: counts.total, l: "Total", c: "text-muted-foreground" },
+              ].map((x, i) => (
+                <div key={x.l} className={cn("flex flex-col-reverse gap-1 p-4", i % 2 === 0 && "border-r pp-hair", i < 2 && "border-b pp-hair")}>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{x.l}</dt>
+                  <dd className={cn("font-display text-4xl font-semibold tabular-nums tracking-[-0.04em]", x.c)}>{x.n}</dd>
+                </div>
+              ))}
+            </dl>
             {counts.unanswered > 0 && (
-              <p className="flex items-center gap-1.5 text-tone-amber-fg font-medium">
+              <p className="flex items-center gap-1.5 font-medium pen-ink">
                 <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
                 {counts.unanswered} question{counts.unanswered === 1 ? " is" : "s are"} still blank.
               </p>

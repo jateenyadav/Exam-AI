@@ -3,153 +3,165 @@
 @tailwind utilities;
 
 /*
- * "Clay Quest" theme.
- * Light: candy-coloured clay on warm cream, cobalt as the action colour.
- * Dark: the same clay after hours, on cocoa brown instead of black or navy.
- * Surfaces look pressed out of soft clay: a light top highlight, a thicker bottom edge and a soft drop shadow.
+ * "Ink & Paper" theme.
+ * Students write exams in blue ballpoint and get them back in red pen. The palette is that desk:
+ * graphite (dark, the default) or paper (light), ballpoint blue as the one action colour,
+ * red pen for wrong answers, a marker yellow for the one thing worth highlighting.
+ * Surfaces are flat panels with a hairline edge, not candy or clay.
+ * Token names are kept from the old theme so every page picks up the new look.
  */
 @layer base {
   :root {
-    --background: 33 100% 96%;
-    --foreground: 222 47% 15%;
+    /* Paper (light) */
+    --background: 45 20% 96%;
+    --foreground: 225 25% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 15%;
+    --card-foreground: 225 25% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 15%;
-    --primary: 228 100% 58%;
+    --popover-foreground: 225 25% 7%;
+    --primary: 214 78% 46%;
     --primary-foreground: 0 0% 100%;
-    --primary-edge: 228 85% 40%;
-    --secondary: 228 100% 95%;
-    --secondary-foreground: 228 75% 34%;
-    --muted: 33 65% 91%;
-    --muted-foreground: 222 16% 38%;
-    --accent: 33 80% 92%;
-    --accent-foreground: 222 47% 15%;
-    --destructive: 357 78% 48%;
+    --primary-edge: 214 70% 34%;
+    --secondary: 214 70% 95%;
+    --secondary-foreground: 216 75% 30%;
+    --muted: 45 14% 91%;
+    --muted-foreground: 222 9% 37%;
+    --accent: 45 14% 92%;
+    --accent-foreground: 225 25% 7%;
+    --destructive: 4 74% 48%;
     --destructive-foreground: 0 0% 100%;
-    --destructive-edge: 357 70% 38%;
-    --border: 30 40% 86%;
-    --input: 30 35% 80%;
-    --ring: 228 100% 58%;
-    --success: 152 62% 34%;
-    --chart-1: 228 100% 58%;
-    --chart-2: 150 65% 40%;
-    --chart-3: 25 100% 56%;
-    --chart-4: 196 90% 48%;
-    --chart-5: 333 100% 66%;
-    --radius: 1.1rem;
+    --destructive-edge: 4 70% 36%;
+    --border: 45 10% 86%;
+    --input: 45 8% 78%;
+    --ring: 214 78% 46%;
+    --success: 152 62% 32%;
+    --chart-1: 214 78% 50%;
+    --chart-2: 162 60% 38%;
+    --chart-3: 42 95% 50%;
+    --chart-4: 6 78% 56%;
+    --chart-5: 196 80% 46%;
+    --radius: 0.9rem;
 
-    /* Candy tones. Strong (bars, rings, icons), soft (chip and tile grounds), border, and a
+    /* Supporting tones. Strong (bars, rings, icons), soft (chip and tile grounds), border, and a
        foreground that reads at 4.5:1 or better on its soft ground. */
-    --sky: 196 90% 46%;
-    --sky-soft: 196 100% 92%;
-    --sky-border: 196 75% 76%;
-    --sky-fg: 200 90% 22%;
-    --teal: 172 70% 40%;
-    --teal-soft: 168 70% 90%;
-    --teal-border: 170 50% 70%;
-    --teal-fg: 175 85% 18%;
-    --lemon: 46 100% 52%;
-    --lemon-soft: 50 100% 87%;
-    --lemon-border: 45 90% 64%;
-    --lemon-fg: 32 95% 22%;
-    --pink: 333 100% 62%;
-    --pink-soft: 333 100% 94%;
-    --pink-border: 333 85% 80%;
-    --pink-fg: 333 80% 32%;
-    --green: 150 65% 38%;
-    --green-soft: 145 70% 89%;
-    --green-border: 148 50% 66%;
-    --green-fg: 155 80% 18%;
-    --amber: 25 100% 55%;
-    --amber-soft: 30 100% 90%;
-    --amber-border: 27 95% 72%;
-    --amber-fg: 20 90% 28%;
-    --coral: 357 85% 58%;
-    --coral-soft: 358 100% 94%;
-    --coral-border: 357 85% 81%;
-    --coral-fg: 357 75% 34%;
+    --sky: 214 80% 52%;
+    --sky-soft: 214 90% 95%;
+    --sky-border: 214 70% 82%;
+    --sky-fg: 216 75% 30%;
+    --teal: 168 60% 36%;
+    --teal-soft: 165 45% 92%;
+    --teal-border: 166 40% 76%;
+    --teal-fg: 170 70% 20%;
+    --lemon: 44 96% 52%;
+    --lemon-soft: 46 90% 90%;
+    --lemon-border: 44 80% 70%;
+    --lemon-fg: 32 90% 24%;
+    --pink: 352 78% 56%;
+    --pink-soft: 352 85% 95%;
+    --pink-border: 352 70% 84%;
+    --pink-fg: 350 65% 34%;
+    --green: 150 55% 38%;
+    --green-soft: 145 50% 92%;
+    --green-border: 148 40% 74%;
+    --green-fg: 155 70% 20%;
+    --amber: 24 92% 52%;
+    --amber-soft: 28 90% 93%;
+    --amber-border: 26 80% 78%;
+    --amber-fg: 20 85% 28%;
+    --coral: 6 80% 56%;
+    --coral-soft: 6 85% 95%;
+    --coral-border: 6 70% 84%;
+    --coral-fg: 4 70% 34%;
 
-    /* Fixed dark ink for text and icons on candy-coloured grounds (same in both modes). */
-    --ink: 222 47% 15%;
-    --clay-edge: 30 45% 82%;
+    /* Fixed dark ink for text and icons on strong tone grounds (same in both modes). */
+    --ink: 225 30% 8%;
+    --clay-edge: 45 10% 86%;
     --clay-hi: 0 0% 100%;
-    --clay-drop: 222 47% 15%;
-    --shadow-soft: 0 3px 0 hsl(var(--clay-edge)), 0 22px 40px -26px hsl(var(--clay-drop) / 0.45), inset 0 2px 0 hsl(var(--clay-hi) / 0.9);
-    --shadow-lift: 0 5px 0 hsl(var(--clay-edge)), 0 30px 50px -26px hsl(var(--clay-drop) / 0.5), inset 0 2px 0 hsl(var(--clay-hi) / 0.9);
+    --clay-drop: 225 30% 10%;
+    --shadow-soft: 0 0 0 1px hsl(var(--border)), 0 1px 2px hsl(var(--clay-drop) / 0.04), 0 16px 32px -22px hsl(var(--clay-drop) / 0.22);
+    --shadow-lift: 0 0 0 1px hsl(var(--input)), 0 2px 4px hsl(var(--clay-drop) / 0.05), 0 26px 44px -24px hsl(var(--clay-drop) / 0.3);
 
-    --blob-1: 333 100% 80%;
-    --blob-2: 196 100% 78%;
-    --blob-3: 46 100% 72%;
+    /* The red pen and the marker. */
+    --pen: 4 74% 50%;
+    --marker: 48 100% 62%;
+    --glow: 214 90% 60%;
+
+    --spot: 214 90% 55%;
+    --spot-alpha: 0.08;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark {
-    --background: 20 22% 8%;
-    --foreground: 33 60% 94%;
-    --card: 20 18% 13%;
-    --card-foreground: 33 60% 94%;
-    --popover: 20 18% 13%;
-    --popover-foreground: 33 60% 94%;
-    --primary: 226 100% 70%;
-    --primary-foreground: 222 55% 10%;
-    --primary-edge: 226 60% 42%;
-    --secondary: 226 35% 21%;
-    --secondary-foreground: 226 100% 86%;
-    --muted: 20 14% 18%;
-    --muted-foreground: 30 18% 70%;
-    --accent: 20 14% 19%;
-    --accent-foreground: 33 60% 94%;
-    --destructive: 357 85% 64%;
-    --destructive-foreground: 20 30% 8%;
-    --destructive-edge: 357 55% 38%;
-    --border: 20 12% 23%;
-    --input: 20 12% 28%;
-    --ring: 226 100% 70%;
-    --success: 150 55% 55%;
-    --chart-1: 226 100% 70%;
-    --chart-2: 150 55% 55%;
-    --chart-3: 25 100% 64%;
-    --chart-4: 196 90% 60%;
-    --chart-5: 333 100% 72%;
+    /* Graphite (dark, the default) */
+    --background: 228 18% 4%;
+    --foreground: 220 20% 94%;
+    --card: 228 14% 7.5%;
+    --card-foreground: 220 20% 94%;
+    --popover: 228 14% 9%;
+    --popover-foreground: 220 20% 94%;
+    --primary: 205 96% 67%;
+    --primary-foreground: 215 70% 8%;
+    --primary-edge: 205 60% 40%;
+    --secondary: 212 35% 13%;
+    --secondary-foreground: 205 90% 82%;
+    --muted: 228 12% 11.5%;
+    --muted-foreground: 220 10% 63%;
+    --accent: 228 12% 13%;
+    --accent-foreground: 220 20% 94%;
+    --destructive: 6 90% 66%;
+    --destructive-foreground: 228 30% 6%;
+    --destructive-edge: 6 55% 38%;
+    --border: 228 10% 15%;
+    --input: 228 9% 23%;
+    --ring: 205 96% 67%;
+    --success: 152 60% 56%;
+    --chart-1: 205 96% 67%;
+    --chart-2: 162 62% 54%;
+    --chart-3: 46 100% 64%;
+    --chart-4: 6 90% 68%;
+    --chart-5: 190 80% 62%;
 
-    --sky: 196 90% 60%;
-    --sky-soft: 198 45% 16%;
-    --sky-border: 198 40% 30%;
-    --sky-fg: 196 95% 80%;
-    --teal: 172 60% 50%;
-    --teal-soft: 174 40% 14%;
-    --teal-border: 174 35% 28%;
-    --teal-fg: 168 70% 76%;
-    --lemon: 46 100% 60%;
-    --lemon-soft: 42 45% 15%;
-    --lemon-border: 42 40% 30%;
-    --lemon-fg: 48 100% 76%;
-    --pink: 333 100% 72%;
-    --pink-soft: 333 35% 17%;
-    --pink-border: 333 30% 32%;
-    --pink-fg: 333 100% 86%;
-    --green: 150 55% 52%;
-    --green-soft: 150 35% 14%;
-    --green-border: 150 30% 28%;
+    --sky: 205 96% 67%;
+    --sky-soft: 210 40% 12%;
+    --sky-border: 210 35% 24%;
+    --sky-fg: 205 100% 82%;
+    --teal: 166 62% 52%;
+    --teal-soft: 168 35% 10%;
+    --teal-border: 168 30% 22%;
+    --teal-fg: 164 70% 76%;
+    --lemon: 46 100% 64%;
+    --lemon-soft: 44 40% 11%;
+    --lemon-border: 44 35% 24%;
+    --lemon-fg: 48 100% 78%;
+    --pink: 352 90% 70%;
+    --pink-soft: 352 30% 12%;
+    --pink-border: 352 28% 26%;
+    --pink-fg: 352 100% 86%;
+    --green: 150 58% 54%;
+    --green-soft: 150 32% 10%;
+    --green-border: 150 28% 22%;
     --green-fg: 145 60% 76%;
-    --amber: 25 100% 64%;
-    --amber-soft: 24 45% 15%;
-    --amber-border: 24 40% 30%;
+    --amber: 26 100% 64%;
+    --amber-soft: 24 40% 11%;
+    --amber-border: 24 35% 24%;
     --amber-fg: 30 100% 78%;
-    --coral: 357 85% 68%;
-    --coral-soft: 357 40% 17%;
-    --coral-border: 357 35% 32%;
-    --coral-fg: 358 100% 85%;
+    --coral: 6 90% 68%;
+    --coral-soft: 6 35% 12%;
+    --coral-border: 6 30% 26%;
+    --coral-fg: 6 100% 85%;
 
-    --clay-edge: 20 20% 5%;
-    --clay-hi: 33 60% 94%;
+    --clay-edge: 228 10% 15%;
+    --clay-hi: 220 20% 94%;
     --clay-drop: 0 0% 0%;
-    --shadow-soft: 0 3px 0 hsl(var(--clay-edge)), 0 22px 40px -24px hsl(0 0% 0% / 0.8), inset 0 1px 0 hsl(var(--clay-hi) / 0.08);
-    --shadow-lift: 0 5px 0 hsl(var(--clay-edge)), 0 30px 50px -24px hsl(0 0% 0% / 0.85), inset 0 1px 0 hsl(var(--clay-hi) / 0.1);
+    --shadow-soft: 0 0 0 1px hsl(var(--border)), inset 0 1px 0 hsl(0 0% 100% / 0.035), 0 24px 48px -30px hsl(0 0% 0% / 0.9);
+    --shadow-lift: 0 0 0 1px hsl(var(--input)), inset 0 1px 0 hsl(0 0% 100% / 0.05), 0 30px 60px -30px hsl(0 0% 0% / 0.95);
 
-    --blob-1: 333 70% 30%;
-    --blob-2: 226 70% 32%;
-    --blob-3: 30 80% 26%;
+    --pen: 6 90% 66%;
+    --marker: 48 100% 64%;
+    --glow: 205 96% 62%;
+
+    --spot: 205 96% 67%;
+    --spot-alpha: 0.09;
   }
 }
 
@@ -161,15 +173,17 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
+    --font-display: var(--font-sans);
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3 {
     font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-    @apply tracking-tight;
+    letter-spacing: -0.03em;
   }
   ::selection {
-    background: hsl(var(--lemon) / 0.55);
-    color: hsl(var(--foreground));
+    background: hsl(var(--marker) / 0.85);
+    color: hsl(var(--ink));
   }
 }
 
@@ -177,56 +191,101 @@
   .font-display {
     font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   }
+  .font-serif-i {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
   .text-balance {
     text-wrap: balance;
   }
+  /* The old pages set headings in 800; the new face reads better a step lighter. */
+  h1.font-extrabold, h2.font-extrabold, h3.font-extrabold {
+    font-weight: 650;
+  }
 
-  /* A clay surface. */
+  /* A panel: flat card with a hairline edge (the name is kept from the old theme). */
   .clay {
     background: hsl(var(--card));
-    border-radius: 1.75rem;
+    border-radius: 1.25rem;
     box-shadow: var(--shadow-soft);
   }
   /* A pressed-in well (tracks, inputs, quiet panels). */
   .clay-well {
     background: hsl(var(--muted));
-    box-shadow: inset 0 2px 4px hsl(var(--clay-drop) / 0.12), inset 0 -1px 0 hsl(var(--clay-hi) / 0.6);
-  }
-  .dark .clay-well {
-    box-shadow: inset 0 2px 6px hsl(0 0% 0% / 0.45), inset 0 -1px 0 hsl(var(--clay-hi) / 0.05);
+    box-shadow: inset 0 0 0 1px hsl(var(--border));
   }
 
-  /* Clickable clay: rises 2px on hover, squashes down on press. */
+  /* Clickable panel: rises 2px on hover, settles on press. */
   .lift {
-    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease-out, border-color 200ms ease-out, background-color 200ms;
+    transition: transform 180ms var(--ease-out), box-shadow 180ms ease-out, border-color 180ms ease-out, background-color 180ms;
   }
-  .lift:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lift);
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
   }
   .lift:active {
-    transform: translateY(2px) scale(0.99);
-    box-shadow: 0 1px 0 hsl(var(--clay-edge)), 0 10px 20px -16px hsl(var(--clay-drop) / 0.4);
+    transform: translateY(0) scale(0.995);
     transition-duration: 90ms;
   }
 
   .text-candy {
-    background-image: linear-gradient(95deg, hsl(var(--pink)), hsl(var(--amber)) 45%, hsl(var(--lemon)) 75%, hsl(var(--sky)));
+    background-image: linear-gradient(95deg, hsl(var(--primary)), hsl(var(--teal)));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .dark .text-candy {
-    background-image: linear-gradient(95deg, hsl(var(--pink)), hsl(var(--amber)) 45%, hsl(var(--lemon)) 75%, hsl(var(--sky)));
-  }
   /* Highlighter stroke behind a word. */
   .marker {
-    background: linear-gradient(transparent 58%, hsl(var(--lemon) / 0.75) 58%, hsl(var(--lemon) / 0.75) 90%, transparent 90%);
-    padding: 0 0.12em;
-    border-radius: 0.2em;
+    background: linear-gradient(transparent 60%, hsl(var(--marker) / 0.55) 60%, hsl(var(--marker) / 0.55) 92%, transparent 92%);
+    padding: 0 0.1em;
   }
-  .dark .marker {
-    background: linear-gradient(transparent 58%, hsl(var(--pink) / 0.45) 58%, hsl(var(--pink) / 0.45) 90%, transparent 90%);
+
+  /* Section label above a heading, e.g. "01 · How it works". */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 9999px;
+    background: hsl(var(--eyebrow-dot, var(--primary)));
+    box-shadow: 0 0 0 3px hsl(var(--eyebrow-dot, var(--primary)) / 0.18);
+  }
+
+  /* Cursor spotlight (position set by SpotlightCard). Only on devices with a fine pointer. */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--spot) / var(--spot-alpha)), transparent 65%);
+    transition: opacity 400ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .marker-sweep {
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .float-slow {
@@ -244,81 +303,66 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 20%, hsl(0 0% 100% / 0.55) 45%, transparent 70%);
+    background: linear-gradient(100deg, transparent 20%, hsl(0 0% 100% / 0.4) 45%, transparent 70%);
     transform: translateX(-120%);
-    animation: xp-shine 2.8s ease-in-out infinite;
+    animation: xp-shine 3.2s ease-in-out infinite;
   }
   .flame {
     animation: flame 1.6s ease-in-out infinite;
     transform-origin: 50% 90%;
   }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
 @keyframes clay-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
 }
 @keyframes clay-wiggle {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-12deg) scale(1.08); }
-  60% { transform: rotate(9deg) scale(1.08); }
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-2px); }
 }
 @keyframes xp-shine {
   0% { transform: translateX(-120%); }
   60%, 100% { transform: translateX(120%); }
 }
 @keyframes flame {
-  0%, 100% { transform: scale(1) rotate(-2deg); }
-  50% { transform: scale(1.12) rotate(3deg); }
-}
-@keyframes blob-a {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(6vw, 4vh) scale(1.12); }
-}
-@keyframes blob-b {
-  0%, 100% { transform: translate(0, 0) scale(1.05); }
-  50% { transform: translate(-5vw, 6vh) scale(0.92); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
 }
 
-/* Background: three slow candy blobs and a faint dot grid. Sits behind everything. */
+/* Page ground: a faint ballpoint haze at the top and a paper grain. Sits behind everything. */
 .clay-backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background:
+    radial-gradient(70% 50% at 50% -10%, hsl(var(--glow) / 0.1), transparent 70%),
+    hsl(var(--background));
 }
-.clay-backdrop::before {
+.clay-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 .clay-backdrop span {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.55;
+  display: none;
 }
-.dark .clay-backdrop span {
-  opacity: 0.5;
+
+/* Theme switch: the new theme grows in a circle from the button (ThemeToggle drives the clip-path). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
-.clay-backdrop span:nth-child(1) {
-  width: 42vw; height: 42vw; left: -12vw; top: -14vw;
-  background: hsl(var(--blob-1));
-  animation: blob-a 22s ease-in-out infinite;
-}
-.clay-backdrop span:nth-child(2) {
-  width: 38vw; height: 38vw; right: -10vw; top: 8vh;
-  background: hsl(var(--blob-2));
-  animation: blob-b 26s ease-in-out infinite;
-}
-.clay-backdrop span:nth-child(3) {
-  width: 30vw; height: 30vw; left: 30vw; top: 60vh;
-  background: hsl(var(--blob-3));
-  animation: blob-a 30s ease-in-out infinite reverse;
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 /* Students who prefer less motion get none. */
@@ -345,4 +389,50 @@
   body {
     background: #fff !important;
   }
+}
+
+/* Page transition curtain (RouteCurtain): closes from the bottom, lifts off the top. */
+.route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: hsl(228 18% 6%);
+  color: hsl(220 20% 94%);
+  clip-path: inset(100% 0 0 0);
+  visibility: hidden;
+}
+.route-curtain[data-state="cover"] {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 600ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.route-curtain[data-state="reveal"] {
+  visibility: visible;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 750ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.route-curtain-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 300ms, transform 500ms var(--ease-out);
+}
+.route-curtain[data-state="cover"] .route-curtain-inner {
+  opacity: 1;
+  transform: none;
+  transition-delay: 250ms;
+}
+.route-bubble {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  background: radial-gradient(circle, hsl(205 96% 67%) 0 45%, transparent 47%);
+  box-shadow: 0 0 24px hsl(205 96% 67% / 0.4);
 }

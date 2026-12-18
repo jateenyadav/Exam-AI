@@ -1,20 +1,19 @@
 "use client";
 
+import "@/components/paper/paper.css";
+import "@/components/dashboard/dashboard.css";
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Separator } from "@/components/ui/separator";
-import { SiteHeader } from "@/components/brand/site-header";
 import { ScoreRing } from "@/components/brand/score-ring";
 import { scoreBand } from "@/lib/score-band";
 import { MODE_LABELS, subjectStyle } from "@/lib/subject-colors";
-import { ArrowRight, Check, CheckCircle2, CircleDashed, CircleMinus, Flame, Lightbulb, Loader2, Mail, Plus, Printer, Share2, Smartphone, Sparkles, Star, TrendingUp, XCircle } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, CircleDashed, CircleMinus, Flame, Lightbulb, Loader2, Mail, Plus, Printer, Share2, Smartphone, TrendingUp, XCircle } from "lucide-react";
 import { progressionFor, xpForExam, type Badge as ProgressBadge, type FinishedExam, type Progression } from "@/lib/progress";
-import { XpBar } from "@/components/clay/xp-bar";
+import { AppBar, Eyebrow, InkLoader, InkProgress, PenMark, PenRing, WRAP, type MarkKind } from "@/components/paper/kit";
+import { useSeen } from "@/components/dashboard/use-seen";
+import { cn } from "@/lib/utils";
 import { CountUp } from "@/components/clay/count-up";
 import { BADGE_LOOK } from "@/components/clay/badges";
 import { confettiBurst } from "@/components/clay/confetti";
@@ -243,43 +242,36 @@ function ResultsContent() {
 
   if (isEvaluating) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full mx-4"
-        >
-          <Card>
-            <CardContent className="p-8 text-center" aria-live="polite">
-              <div aria-hidden className="mb-6 flex items-end justify-center gap-2">
-                {["bg-tone-pink", "bg-tone-lemon", "bg-tone-sky"].map((c, i) => (
-                  <span key={c} className={`h-5 w-5 animate-bounce rounded-full ${c} shadow-[inset_0_2px_0_hsl(0_0%_100%/0.4)]`} style={{ animationDelay: `${i * 0.15}s` }} />
-                ))}
-              </div>
-              <h2 className="mb-2 text-2xl font-extrabold">Marking your paper</h2>
-              <p className="mb-6 text-sm text-muted-foreground">
-                {evalProgress < 40 ? "Reading your answers and photos…" : evalProgress < 75 ? "Checking your working, step by step…" : "Adding up marks and XP…"}
-              </p>
-              <XpBar pct={evalProgress} label="Marking progress" />
-              <p className="mt-3 text-sm font-semibold text-muted-foreground">{evalProgress}%</p>
-            </CardContent>
-          </Card>
-        </motion.div>
-      </div>
+      <InkLoader
+        eyebrow="The red pen"
+        title={
+          <>
+            Marking <span className="font-serif-i font-normal">your paper</span>
+          </>
+        }
+        message={evalProgress < 40 ? "Reading your answers and photos…" : evalProgress < 75 ? "Checking your working, step by step…" : "Adding up marks and XP…"}
+        pct={evalProgress}
+        label="Marking progress"
+      />
     );
   }
 
   if (!result) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Card className="max-w-md mx-4">
-          <CardContent className="p-8 text-center">
-            <p className="text-xl mb-4">No results available</p>
-            <Link href="/setup">
-              <Button>Start a new paper</Button>
-            </Link>
-          </CardContent>
-        </Card>
+      <div className="flex min-h-[100svh] flex-col">
+        <AppBar />
+        <div className="pp-band flex flex-1 items-center justify-center px-5 py-20">
+          <div className="pp-rise max-w-md text-center">
+            <Eyebrow>Results</Eyebrow>
+            <p className="mt-4 text-4xl font-semibold tracking-[-0.04em]">
+              No results <span className="font-serif-i font-normal">available</span>
+            </p>
+            <p className="mt-3 text-muted-foreground">This paper isn&apos;t marked here. Write a new one and the red pen gets to work.</p>
+            <Button asChild size="lg" className="mt-8 px-7">
+              <Link href="/setup">Start a new paper</Link>
+            </Button>
+          </div>
+        </div>
       </div>
     );
   }
@@ -287,12 +279,19 @@ function ResultsContent() {
   const modeLabels = MODE_LABELS;
   const band = scoreBand(result.percentage);
   const subject = sessionInfo ? subjectStyle(sessionInfo.subject) : null;
+  const sections = Object.entries(result.sectionBreakdown);
+  const chaptersDone = Object.entries(result.chapterBreakdown);
+  const notes = [
+    { key: "s", title: "Strengths", icon: CheckCircle2, items: result.strengths, mark: Check, tone: "text-[hsl(var(--success))]" },
+    { key: "w", title: "To work on", icon: TrendingUp, items: result.weaknesses, mark: CircleMinus, tone: "pen-ink" },
+    { key: "r", title: "Next steps", icon: Lightbulb, items: result.recommendations, mark: ArrowRight, tone: "text-primary" },
+  ].filter((n) => n.items.length > 0);
 
   return (
-    <div className="min-h-screen">
-      <SiteHeader compact className="no-print">
+    <div className="min-h-[100svh]">
+      <AppBar className="no-print">
         <Button
-          variant="outline"
+          variant="ghost"
           size="sm"
           className="h-10"
           aria-label="Share my score"
@@ -308,80 +307,95 @@ function ResultsContent() {
           }}
         >
           <Share2 aria-hidden />
-          <span className="hidden sm:inline">Share</span>
+          <span className="hidden md:inline">Share</span>
         </Button>
-        <Button variant="outline" size="sm" className="h-10" onClick={() => window.print()} aria-label="Print / Save PDF">
+        <Button variant="ghost" size="sm" className="h-10" onClick={() => window.print()} aria-label="Print / Save PDF">
           <Printer aria-hidden />
-          <span className="hidden sm:inline">Print / Save PDF</span>
+          <span className="hidden md:inline">Print / Save PDF</span>
         </Button>
         {hasEmail && (
-          <Button variant="outline" size="sm" className="h-10" onClick={sendEmail}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-10"
+            onClick={sendEmail}
             disabled={isSendingEmail || emailSent}
             aria-label={emailSent ? "Email Sent" : isSendingEmail ? "Sending..." : "Resend Email"}
           >
             {emailSent ? <Check aria-hidden /> : isSendingEmail ? <Loader2 className="animate-spin" aria-hidden /> : <Mail aria-hidden />}
-            <span className="hidden sm:inline">{emailSent ? "Email Sent" : isSendingEmail ? "Sending..." : "Resend Email"}</span>
+            <span className="hidden md:inline">{emailSent ? "Email Sent" : isSendingEmail ? "Sending..." : "Resend Email"}</span>
           </Button>
         )}
-        <Link href="/setup">
-          <Button size="sm" className="h-10 px-4">
-            <Plus aria-hidden />
+        <Button asChild size="sm" className="h-10 px-4">
+          <Link href="/setup">
+            <Plus className="hidden min-[400px]:block" aria-hidden />
             New paper
-          </Button>
-        </Link>
-      </SiteHeader>
+          </Link>
+        </Button>
+      </AppBar>
 
-      <div className="container mx-auto max-w-5xl px-4 py-8">
-        {/* Score Card: a ring coloured by score band, with the marks and a word next to it. */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="relative mb-6 overflow-hidden bg-[linear-gradient(150deg,hsl(var(--card))_40%,hsl(var(--sky-soft)))]">
-            <CardContent className="relative flex flex-col items-center gap-6 p-6 text-center sm:flex-row sm:p-8 sm:text-left">
-              <ScoreRing
-                value={result.percentage}
-                size={152}
-                stroke={13}
-                label={<span className="text-[1.7rem]">{result.percentage.toFixed(1)}%</span>}
-                sublabel="score"
-              />
-              <div className="min-w-0 flex-1">
-                {sessionInfo && (
-                  <div className="mb-2 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground sm:justify-start">
-                    <span>{sessionInfo.studentName}</span>
-                    <span aria-hidden>·</span>
-                    <span>{modeLabels[sessionInfo.mode] || sessionInfo.mode}{sessionInfo.quick ? " · Quick 10" : ""}</span>
-                    {subject && (
-                      <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium ${subject.chip}`}>
-                        <subject.icon className="h-3.5 w-3.5" aria-hidden />
-                        {subject.label}
-                      </span>
-                    )}
-                    {sessionInfo.onDevice && (
-                      <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold" title="This paper is saved in this browser">
-                        <Smartphone className="h-3.5 w-3.5" aria-hidden />
-                        Saved on this device
-                      </span>
-                    )}
-                  </div>
-                )}
-                <div className="font-display text-6xl font-extrabold tabular-nums tracking-tight">
-                  {result.marksObtained}/{result.totalMarks}
-                </div>
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                  <span className={`inline-flex items-center rounded-full border px-3 py-1 text-sm font-semibold ${band.chip}`}>{band.word}</span>
-                  {result.estimatedGrade && (
-                    <Badge variant="outline" className="rounded-full bg-card px-3 py-1 text-sm">
-                      Grade: {result.estimatedGrade}
-                    </Badge>
-                  )}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </motion.div>
+      {/* Score: the marks circled in red pen, and the ring from the marking screen sweeping to the score. */}
+      <ScoreHero>
+        <div className="min-w-0">
+          <h1 className="sr-only">Your results</h1>
+          <Eyebrow n="01">Marked</Eyebrow>
+          {sessionInfo && (
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+              <span className="text-foreground">{sessionInfo.studentName}</span>
+              <span aria-hidden className="h-1 w-1 rounded-full bg-foreground/25" />
+              <span>
+                {modeLabels[sessionInfo.mode] || sessionInfo.mode}
+                {sessionInfo.quick ? " · Quick 10" : ""}
+              </span>
+              {subject && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border pp-hair px-2.5 py-0.5 text-xs">
+                  <subject.icon className={cn("h-3.5 w-3.5", subject.text)} aria-hidden />
+                  {subject.label}
+                </span>
+              )}
+              {sessionInfo.onDevice && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border pp-hair px-2.5 py-0.5 text-xs" title="This paper is saved in this browser">
+                  <Smartphone className="h-3.5 w-3.5" aria-hidden />
+                  Saved on this device
+                </span>
+              )}
+            </div>
+          )}
+          <p className="mt-8 sm:mt-10">
+            <span className="sr-only">Marks: </span>
+            <PenRing d={700} className="px-5 py-2 sm:px-7">
+              <span className="font-display text-[clamp(4.25rem,15vw,9.5rem)] font-semibold leading-[0.85] tracking-[-0.06em] tabular-nums">
+                <CountUp to={result.marksObtained} duration={1300} delay={200} />
+                <span className="text-[0.42em] tracking-[-0.03em] text-muted-foreground">/{result.totalMarks}</span>
+              </span>
+            </PenRing>
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <span className="pp-stamp" style={{ ["--d" as string]: 1500 }}>
+              {band.word}
+            </span>
+            {result.estimatedGrade && (
+              <span className="rounded-full border pp-hair px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                Grade: <span className="text-foreground">{result.estimatedGrade}</span>
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="justify-self-center lg:justify-self-end">
+          <ScoreRing
+            value={result.percentage}
+            size={208}
+            stroke={4}
+            label={<span className="text-5xl font-semibold tracking-[-0.05em]">{result.percentage.toFixed(1)}%</span>}
+            sublabel="score"
+          />
+        </div>
+      </ScoreHero>
 
+      <div className={cn(WRAP, "max-w-[1180px]")}>
         {deviceSession && heldBack(deviceSession).length > 0 && (
-          <div role="status" className="no-print mb-6 flex flex-col items-start gap-3 rounded-[1.4rem] border-2 border-tone-amber-border bg-tone-amber-soft p-4 text-tone-amber-fg sm:flex-row sm:items-center">
-            <p className="flex-1 text-sm font-semibold">
+          <div role="status" className="no-print mt-8 flex flex-col items-start gap-3 rounded-xl border border-[hsl(var(--marker)/0.55)] bg-[hsl(var(--marker)/0.08)] p-4 sm:flex-row sm:items-center">
+            <p className="flex-1 text-sm">
               {heldBack(deviceSession).length} written answer{heldBack(deviceSession).length === 1 ? " wasn't" : "s weren't"} marked yet (offline or the AI was busy). Their marks aren&apos;t in your score.
             </p>
             <Button size="sm" onClick={markHeldBack} disabled={regrading}>
@@ -393,322 +407,319 @@ function ResultsContent() {
 
         {reward && <RewardCard gained={xpForExam(result.percentage)} {...reward} />}
 
-        {/* Section Breakdown */}
-        <div className="grid gap-6 md:grid-cols-2 mb-6">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}>
-            <Card className="h-full">
-              <CardHeader>
-                <CardTitle className="text-xl">By section</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {Object.entries(result.sectionBreakdown).map(([section, data]) => {
+        {/* Section and chapter breakdown */}
+        <Seen as="section" className="border-t pp-hair py-14 sm:py-20">
+          <Eyebrow n="03">Where the marks came from</Eyebrow>
+          <div className="mt-8 grid gap-12 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+                By <span className="font-serif-i font-normal">section</span>
+              </h2>
+              <ul className="mt-6 space-y-5">
+                {sections.map(([section, data], i) => {
                   const pct = data.total > 0 ? (data.obtained / data.total) * 100 : 0;
-                  return (
-                    <div key={section}>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="capitalize">{section.replace(/_/g, " ")}</span>
-                        <span className={`font-medium ${scoreBand(pct).text}`}>{data.obtained}/{data.total}</span>
-                      </div>
-                      <Progress value={pct} className="h-3" indicatorClassName={scoreBand(pct).bar} />
-                    </div>
-                  );
+                  return <BreakdownRow key={section} label={section.replace(/_/g, " ")} obtained={data.obtained} total={data.total} pct={pct} d={i * 90} capital />;
                 })}
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
-            <Card className="h-full">
-              <CardHeader>
-                <CardTitle className="text-xl">By chapter</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3 max-h-80 overflow-y-auto">
-                  {Object.entries(result.chapterBreakdown).map(([chapter, data]) => {
-                    const pct = data.total > 0 ? (data.obtained / data.total) * 100 : 0;
-                    return (
-                      <div key={chapter}>
-                        <div className="flex justify-between text-sm mb-1">
-                          <span className="text-xs truncate mr-2">{chapter}</span>
-                          <span className={`font-medium text-xs whitespace-nowrap ${scoreBand(pct).text}`}>{data.obtained}/{data.total}</span>
-                        </div>
-                        <Progress value={pct} className="h-2" indicatorClassName={scoreBand(pct).bar} />
-                      </div>
-                    );
-                  })}
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-2xl font-semibold tracking-[-0.03em]">
+                By <span className="font-serif-i font-normal">chapter</span>
+              </h2>
+              <ul className="mt-6 max-h-80 space-y-4 overflow-y-auto pr-2">
+                {chaptersDone.map(([chapter, data], i) => {
+                  const pct = data.total > 0 ? (data.obtained / data.total) * 100 : 0;
+                  return <BreakdownRow key={chapter} label={chapter} obtained={data.obtained} total={data.total} pct={pct} d={i * 60} small />;
+                })}
+              </ul>
+            </div>
+          </div>
+        </Seen>
 
         {/* Strengths, Weaknesses, Recommendations */}
-        <div className="grid gap-6 md:grid-cols-3 mb-6">
-          {result.strengths.length > 0 && (
-            <Card className="border-2 border-tone-green-border bg-tone-green-soft/60">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base text-tone-green-fg">
-                  <CheckCircle2 className="h-[18px] w-[18px]" aria-hidden /> Strengths
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  {result.strengths.map((s, i) => (
-                    <li key={i} className="flex gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-tone-green-fg" aria-hidden />
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          )}
-          {result.weaknesses.length > 0 && (
-            <Card className="border-2 border-tone-coral-border bg-tone-coral-soft/60">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base text-tone-coral-fg">
-                  <TrendingUp className="h-[18px] w-[18px]" aria-hidden /> To work on
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  {result.weaknesses.map((w, i) => (
-                    <li key={i} className="flex gap-2">
-                      <CircleMinus className="mt-0.5 h-4 w-4 shrink-0 text-tone-coral-fg" aria-hidden />
-                      {w}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          )}
-          {result.recommendations.length > 0 && (
-            <Card className="border-2 border-tone-sky-border bg-tone-sky-soft/60">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-base text-tone-sky-fg">
-                  <Lightbulb className="h-[18px] w-[18px]" aria-hidden /> Next steps
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  {result.recommendations.map((r, i) => (
-                    <li key={i} className="flex gap-2">
-                      <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-tone-sky-fg" aria-hidden />
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          )}
-        </div>
-
-        <Separator className="my-8" />
+        {notes.length > 0 && (
+          <Seen as="section" className="border-t pp-hair py-14 sm:py-20">
+            <Eyebrow n="04">Notes in the margin</Eyebrow>
+            <div className={cn("mt-8 grid gap-10 md:gap-0", notes.length === 3 ? "md:grid-cols-3" : notes.length === 2 ? "md:grid-cols-2" : "")}>
+              {notes.map((n, i) => (
+                <div key={n.key} className={cn("pp-in md:px-8 md:first:pl-0 md:last:pr-0", i > 0 && "md:border-l md:pp-hair")} style={{ ["--d" as string]: i * 120 }}>
+                  <h3 className={cn("flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]", n.tone)}>
+                    <n.icon className="h-4 w-4" aria-hidden /> {n.title}
+                  </h3>
+                  <ul className="mt-5 space-y-3 text-[15px] leading-relaxed">
+                    {n.items.map((s, k) => (
+                      <li key={k} className="flex gap-2.5">
+                        <n.mark className={cn("mt-1 h-4 w-4 shrink-0", n.tone)} aria-hidden />
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </Seen>
+        )}
 
         {/* Question-wise Analysis */}
-        <h2 className="mb-4 text-2xl font-extrabold">Question by question</h2>
-        <div className="space-y-4">
-          {questions.map((q) => {
-            const answer = answers.find((a) => a.questionId === q.id);
-            const isCorrect = answer?.isCorrect;
-            const awarded = answer?.marksAwarded ?? 0;
-            const attempted = Boolean(answer?.answerText || answer?.answerImageUrl);
-            // Status chip: icon + word, never colour alone.
-            const status = isCorrect
-              ? { word: "Correct", icon: CheckCircle2, chip: "bg-tone-green-soft text-tone-green-fg border-tone-green-border", edge: "border-l-tone-green" }
-              : awarded > 0
-                ? { word: "Partly correct", icon: CircleDashed, chip: "bg-tone-amber-soft text-tone-amber-fg border-tone-amber-border", edge: "border-l-tone-amber" }
-                : attempted
-                  ? { word: "Wrong", icon: XCircle, chip: "bg-tone-coral-soft text-tone-coral-fg border-tone-coral-border", edge: "border-l-tone-coral" }
-                  : { word: "Not answered", icon: CircleMinus, chip: "bg-muted text-muted-foreground border-border", edge: "border-l-border" };
+        <section className="border-t pp-hair pt-14 sm:pt-20">
+          <Eyebrow n="05">The red pen</Eyebrow>
+          <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">
+            Question by <span className="font-serif-i font-normal">question</span>
+          </h2>
+          <div className="mt-10">
+            {questions.map((q) => {
+              const answer = answers.find((a) => a.questionId === q.id);
+              const isCorrect = answer?.isCorrect;
+              const awarded = answer?.marksAwarded ?? 0;
+              const attempted = Boolean(answer?.answerText || answer?.answerImageUrl);
+              // Status chip: icon + word, never colour alone.
+              const status = isCorrect
+                ? { word: "Correct", icon: CheckCircle2, chip: "text-[hsl(var(--success))] border-[hsl(var(--success)/0.45)]", mark: "right" as MarkKind }
+                : awarded > 0
+                  ? { word: "Partly correct", icon: CircleDashed, chip: "text-tone-amber-fg border-tone-amber-border", mark: "part" as MarkKind }
+                  : attempted
+                    ? { word: "Wrong", icon: XCircle, chip: "pen-ink border-[hsl(var(--pen)/0.45)]", mark: "wrong" as MarkKind }
+                    : { word: "Not answered", icon: CircleMinus, chip: "text-muted-foreground pp-hair", mark: "blank" as MarkKind };
 
-            return (
-              <motion.div key={q.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <Card className={`border-l-[6px] ${status.edge}`}>
-                  <CardContent className="p-4 sm:p-5">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-sm font-bold">Q{q.questionNumber}</span>
-                        <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold ${status.chip}`}>
-                          <status.icon className="h-3.5 w-3.5" aria-hidden />
-                          {status.word}
-                        </span>
-                        <Badge variant="outline" className="rounded-full text-xs font-medium">
-                          {awarded}/{q.marks} marks
-                        </Badge>
-                        <Badge variant="secondary" className="rounded-full text-xs font-medium">{q.chapterName}</Badge>
-                      </div>
+              return (
+                <MarkedQuestion key={q.id} kind={status.mark} score={`${awarded}/${q.marks}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs text-muted-foreground">Q{q.questionNumber}</span>
+                    <span className={cn("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]", status.chip)}>
+                      <status.icon className="h-3 w-3" aria-hidden />
+                      {status.word}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                      {awarded}/{q.marks} marks · {q.chapterName}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed sm:text-base">{q.questionText}</p>
+
+                  {(() => {
+                    const opts = Array.isArray(q.options) ? q.options : typeof q.options === "string" ? (() => { try { return JSON.parse(q.options as string) as string[]; } catch { return null; } })() : null;
+                    if (!opts?.length) return null;
+                    const correct = new Set(q.correctAnswer.toUpperCase().split(",").map((x) => x.trim().replace(/[^A-D]/g, "")));
+                    const picked = new Set((answer?.answerText ?? "").toUpperCase().replace(/[^A-D]/g, "").split(""));
+                    return (
+                      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                        {opts.map((o, i) => {
+                          const L = String.fromCharCode(65 + i);
+                          const isRight = correct.has(L);
+                          const isPicked = picked.has(L);
+                          return (
+                            <li
+                              key={i}
+                              className={cn(
+                                "flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm",
+                                isRight ? "border-[hsl(var(--success)/0.5)] bg-[hsl(var(--success)/0.07)]" : isPicked ? "border-[hsl(var(--pen)/0.5)] bg-[hsl(var(--pen)/0.06)]" : "pp-hair",
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "grid h-6 w-6 shrink-0 place-items-center rounded-full font-mono text-[11px]",
+                                  isPicked ? "bg-foreground text-background" : "shadow-[inset_0_0_0_1.5px_hsl(var(--foreground)/0.3)]",
+                                )}
+                              >
+                                {L}
+                              </span>
+                              <span className="min-w-0 flex-1">{o.replace(/^[A-D][).:]\s*/, "")}</span>
+                              {isRight ? <CheckCircle2 className="h-4 w-4 shrink-0 text-[hsl(var(--success))]" aria-label="Correct option" /> : isPicked ? <XCircle className="h-4 w-4 shrink-0 pen-ink" aria-label="Your pick" /> : null}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    );
+                  })()}
+
+                  {answer?.answerText && (
+                    <div className="mt-4 rounded-xl bg-muted/70 p-3.5">
+                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Your answer</p>
+                      <p className="text-sm">{answer.answerText}</p>
                     </div>
+                  )}
 
-                    <p className="text-sm mb-3 whitespace-pre-wrap">{q.questionText}</p>
+                  {!isCorrect && (
+                    <div className="mt-3 rounded-xl border border-[hsl(var(--success)/0.4)] bg-[hsl(var(--success)/0.06)] p-3.5">
+                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[hsl(var(--success))]">Correct answer</p>
+                      <p className="text-sm">{q.correctAnswer}</p>
+                    </div>
+                  )}
 
-                    {(() => {
-                      const opts = Array.isArray(q.options) ? q.options : typeof q.options === "string" ? (() => { try { return JSON.parse(q.options as string) as string[]; } catch { return null; } })() : null;
-                      if (!opts?.length) return null;
-                      const correct = new Set(q.correctAnswer.toUpperCase().split(",").map((x) => x.trim().replace(/[^A-D]/g, "")));
-                      const picked = new Set((answer?.answerText ?? "").toUpperCase().replace(/[^A-D]/g, "").split(""));
-                      return (
-                        <ul className="mb-3 grid gap-2 sm:grid-cols-2">
-                          {opts.map((o, i) => {
-                            const L = String.fromCharCode(65 + i);
-                            const isRight = correct.has(L);
-                            const isPicked = picked.has(L);
-                            return (
-                              <li key={i} className={`flex items-center gap-2 rounded-2xl border-2 px-3 py-2 text-sm ${isRight ? "border-tone-green-border bg-tone-green-soft text-tone-green-fg" : isPicked ? "border-tone-coral-border bg-tone-coral-soft text-tone-coral-fg" : "border-border"}`}>
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-card font-display text-xs font-extrabold text-foreground">{L}</span>
-                                <span className="min-w-0 flex-1">{o.replace(/^[A-D][).:]\s*/, "")}</span>
-                                {isRight ? <CheckCircle2 className="h-4 w-4 shrink-0" aria-label="Correct option" /> : isPicked ? <XCircle className="h-4 w-4 shrink-0" aria-label="Your pick" /> : null}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      );
-                    })()}
+                  {answer?.aiFeedback && (
+                    <div className="mt-3 border-l-2 border-[hsl(var(--pen)/0.6)] py-1 pl-4">
+                      <p className="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] pen-ink">Feedback</p>
+                      <p className="font-serif-i text-lg leading-snug">{answer.aiFeedback}</p>
+                    </div>
+                  )}
 
-                    {answer?.answerText && (
-                      <div className="mb-2 rounded-2xl bg-muted p-3">
-                        <p className="text-xs text-muted-foreground mb-1">Your answer</p>
-                        <p className="text-sm">{answer.answerText}</p>
+                  {!isCorrect && answer && sessionId && (
+                    <ExplainMistake
+                      sessionId={sessionId}
+                      questionId={q.id}
+                      attempted={Boolean(answer.answerText || answer.answerImageUrl)}
+                      devicePayload={
+                        deviceSession
+                          ? {
+                              question: { questionText: q.questionText, options: Array.isArray(q.options) ? q.options : null, correctAnswer: q.correctAnswer, solution: q.solution, marks: q.marks, type: q.type, chapterName: q.chapterName },
+                              answer: { answerText: answer.answerText, hasImage: Boolean(answer.answerImageUrl), marksAwarded: answer.marksAwarded, aiFeedback: answer.aiFeedback },
+                            }
+                          : undefined
+                      }
+                    />
+                  )}
+
+                  {!isCorrect && q.solution && (
+                    <details className="group mt-3">
+                      <summary className="inline-flex min-h-8 cursor-pointer list-none items-center gap-1.5 rounded font-mono text-[11px] uppercase tracking-[0.14em] text-primary hover:underline">
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-open:rotate-90" aria-hidden />
+                        See the full solution
+                      </summary>
+                      <div className="mt-2 rounded-xl bg-muted/70 p-3.5">
+                        <p className="whitespace-pre-wrap text-sm">{q.solution}</p>
                       </div>
-                    )}
+                    </details>
+                  )}
+                </MarkedQuestion>
+              );
+            })}
+          </div>
+        </section>
 
-                    {!isCorrect && (
-                      <div className="rounded-2xl border border-tone-green-border bg-tone-green-soft p-3 mb-2">
-                        <p className="text-xs text-tone-green-fg font-semibold mb-1">Correct answer</p>
-                        <p className="text-sm">{q.correctAnswer}</p>
-                      </div>
-                    )}
-
-                    {answer?.aiFeedback && (
-                      <div className="rounded-2xl border border-tone-sky-border bg-tone-sky-soft p-3 mb-2">
-                        <p className="text-xs text-tone-sky-fg font-semibold mb-1">Feedback</p>
-                        <p className="text-sm">{answer.aiFeedback}</p>
-                      </div>
-                    )}
-
-                    {!isCorrect && answer && sessionId && (
-                      <ExplainMistake
-                        sessionId={sessionId}
-                        questionId={q.id}
-                        attempted={Boolean(answer.answerText || answer.answerImageUrl)}
-                        devicePayload={
-                          deviceSession
-                            ? {
-                                question: { questionText: q.questionText, options: Array.isArray(q.options) ? q.options : null, correctAnswer: q.correctAnswer, solution: q.solution, marks: q.marks, type: q.type, chapterName: q.chapterName },
-                                answer: { answerText: answer.answerText, hasImage: Boolean(answer.answerImageUrl), marksAwarded: answer.marksAwarded, aiFeedback: answer.aiFeedback },
-                              }
-                            : undefined
-                        }
-                      />
-                    )}
-
-                    {!isCorrect && q.solution && (
-                      <details className="mt-2">
-                        <summary className="inline-flex min-h-8 cursor-pointer items-center rounded text-xs font-medium text-primary hover:underline">
-                          See the full solution
-                        </summary>
-                        <div className="mt-2 rounded-2xl bg-muted p-3">
-                          <p className="text-sm whitespace-pre-wrap">{q.solution}</p>
-                        </div>
-                      </details>
-                    )}
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 text-center no-print">
-          <Link href="/setup">
-            <Button size="lg" className="h-14 px-8 text-base">Go again: start another paper</Button>
-          </Link>
+        <div className="no-print border-t pp-hair py-20 text-center sm:py-28">
+          <p className="text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
+            Go <span className="font-serif-i font-normal">again?</span>
+          </p>
+          <p className="mt-3 text-muted-foreground">The next paper picks up where this one left off.</p>
+          <Button asChild size="lg" className="mt-8 h-14 px-8 text-base">
+            <Link href="/setup">
+              Start another paper
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
         </div>
       </div>
     </div>
   );
 }
 
-/** XP gained for this paper, the level bar moving from before to after, a level-up banner and new badges. */
+/** Wrapper that sets data-seen once it scrolls into view, so the ink and pen inside it play. */
+function Seen({ as = "div", className, children }: { as?: "div" | "section"; className?: string; children: React.ReactNode }) {
+  const [ref, seen] = useSeen<HTMLElement>(0.15);
+  const Tag = as as "div";
+  return (
+    <Tag ref={ref as React.Ref<HTMLDivElement>} data-seen={seen ? "true" : "false"} className={className}>
+      {children}
+    </Tag>
+  );
+}
+
+function ScoreHero({ children }: { children: React.ReactNode }) {
+  const [ref, seen] = useSeen<HTMLElement>(0.1);
+  return (
+    <section ref={ref} data-seen={seen ? "true" : "false"} className="pp-band border-b pp-hair">
+      <div className={cn(WRAP, "grid max-w-[1180px] items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:gap-16 lg:py-24")}>{children}</div>
+    </section>
+  );
+}
+
+function BreakdownRow({ label, obtained, total, pct, d, small, capital }: { label: string; obtained: number; total: number; pct: number; d: number; small?: boolean; capital?: boolean }) {
+  const b = scoreBand(pct);
+  return (
+    <li>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className={cn("min-w-0 truncate", small ? "text-sm text-foreground/85" : "text-base", capital && "capitalize")}>{label}</span>
+        <span className={cn("shrink-0 font-mono text-xs tabular-nums", b.text)}>
+          {obtained}/{total}
+        </span>
+      </div>
+      <div className="relative mt-2 h-[3px] w-full overflow-hidden rounded-full bg-foreground/[0.08]">
+        <span className={cn("bk-line absolute inset-0 rounded-full", b.bar)} style={{ ["--w" as string]: Math.max(0.01, pct / 100), ["--d" as string]: d }} />
+      </div>
+    </li>
+  );
+}
+
+/** One marked answer: a red-pen tick or cross and the marks in the margin, drawn as it scrolls in. */
+function MarkedQuestion({ kind, score, children }: { kind: MarkKind; score: string; children: React.ReactNode }) {
+  const [ref, seen] = useSeen<HTMLElement>(0.25);
+  return (
+    <article ref={ref} data-seen={seen ? "true" : "false"} className="margin-rule grid grid-cols-[3.25rem_1fr] gap-x-4 border-t pp-hair py-8 sm:grid-cols-[4.25rem_1fr] sm:gap-x-7 sm:py-10">
+      <div className="flex flex-col items-center gap-1 pr-2 pt-0.5" aria-hidden>
+        <PenMark kind={kind} d={150} className="h-9 w-9 sm:h-11 sm:w-11" />
+        <span className="pen-score font-serif-i text-lg leading-none pen-ink sm:text-xl" style={{ ["--d" as string]: 150 }}>
+          {score}
+        </span>
+      </div>
+      <div className="min-w-0">{children}</div>
+    </article>
+  );
+}
+
+/** XP gained for this paper, the level line moving from before to after, a level-up stamp and new badges. */
 function RewardCard({ gained, before, after, newBadges }: { gained: number; before: Progression; after: Progression; newBadges: ProgressBadge[] }) {
   const levelledUp = after.level.level > before.level.level;
+  const [ref, seen] = useSeen<HTMLElement>(0.2);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ type: "spring", stiffness: 140, damping: 16, delay: 0.25 }}
-      className="no-print mb-6"
-    >
-      <Card className="overflow-hidden">
-        {levelledUp && (
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14, delay: 0.9 }}
-            className="flex items-center justify-center gap-2 bg-[linear-gradient(90deg,hsl(var(--pink)),hsl(var(--amber)),hsl(var(--lemon)))] px-4 py-3 font-display text-lg font-extrabold text-ink"
-          >
-            <Sparkles className="h-5 w-5" aria-hidden />
-            Level up! You&apos;re now Level {after.level.level}: {after.level.rank}
-          </motion.div>
-        )}
-        <CardContent className="grid gap-6 p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:p-8">
-          <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 items-center justify-center rounded-[1.25rem] bg-tone-lemon text-ink shadow-[0_4px_0_hsl(var(--lemon-fg)/0.5),inset_0_2px_0_hsl(0_0%_100%/0.5)]">
-              <Star className="h-8 w-8 fill-current" aria-hidden />
+    <section ref={ref} data-seen={seen ? "true" : "false"} className="no-print py-14 sm:py-20">
+      <Eyebrow n="02">This paper</Eyebrow>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[auto_1fr] lg:items-end lg:gap-20">
+        <div>
+          <p className="font-display text-[clamp(3.5rem,11vw,7rem)] font-semibold leading-[0.9] tracking-[-0.06em] tabular-nums">
+            <span className="hl" style={{ ["--d" as string]: 900 }}>
+              +<CountUp to={gained} delay={400} />
             </span>
-            <div>
-              <p className="font-display text-4xl font-extrabold leading-none">
-                +<CountUp to={gained} delay={400} /> XP
-              </p>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">for this paper</p>
-            </div>
+            <span className="ml-2 font-serif-i text-[0.5em] font-normal tracking-[-0.02em]">XP</span>
+          </p>
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">for this paper</p>
+        </div>
+        <div>
+          {levelledUp && (
+            <motion.p
+              initial={{ opacity: 0, scale: 1.6, rotate: -14 }}
+              animate={seen ? { opacity: 1, scale: 1, rotate: -4 } : undefined}
+              transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.9 }}
+              className="mb-6 inline-flex items-center gap-2 rounded-md px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] pen-ink shadow-[inset_0_0_0_1.5px_hsl(var(--pen)),inset_0_0_0_4px_hsl(var(--background)),inset_0_0_0_5px_hsl(var(--pen)/0.5)]"
+            >
+              Level up! You&apos;re now Level {after.level.level}: {after.level.rank}
+            </motion.p>
+          )}
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-lg font-medium">
+              Level {after.level.level} <span className="text-muted-foreground">·</span> <span className="font-serif-i text-xl">{after.level.rank}</span>
+            </span>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              {after.level.toNext} XP to Level {after.level.level + 1}
+            </span>
           </div>
-          <div>
-            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2 text-sm font-semibold">
-              <span>Level {after.level.level} · {after.level.rank}</span>
-              <span className="text-muted-foreground">{after.level.toNext} XP to Level {after.level.level + 1}</span>
-            </div>
-            <XpBar from={levelledUp ? 0 : before.level.pct} pct={after.level.pct} label={`Level ${after.level.level} progress`} />
-            <div className="mt-4 flex flex-wrap gap-2">
-              {after.streak.current > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-tone-amber-soft px-3 py-1.5 text-sm font-bold text-tone-amber-fg">
-                  <Flame className="flame h-4 w-4" aria-hidden />
-                  {after.streak.current}-day streak
+          {seen && <InkProgress from={levelledUp ? 0 : before.level.pct} pct={after.level.pct} label={`Level ${after.level.level} progress`} />}
+          {!seen && <div className="h-[14px]" />}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {after.streak.current > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border pp-hair px-3 py-1.5 text-sm">
+                <Flame className="flame h-4 w-4 text-tone-amber" aria-hidden />
+                {after.streak.current}-day streak
+              </span>
+            )}
+            {newBadges.map((b, i) => {
+              const look = BADGE_LOOK[b.key];
+              return (
+                <span key={b.key} className="pp-stamp" style={{ ["--d" as string]: 1100 + i * 150 }}>
+                  <look.icon className="h-3.5 w-3.5" aria-hidden />
+                  New badge: {b.name}
                 </span>
-              )}
-              {newBadges.map((b) => {
-                const look = BADGE_LOOK[b.key];
-                return (
-                  <motion.span
-                    key={b.key}
-                    initial={{ scale: 0, rotate: -20 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 12, delay: 1.1 }}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${look.tile}`}
-                  >
-                    <look.icon className="h-4 w-4" aria-hidden />
-                    New badge: {b.name}
-                  </motion.span>
-                );
-              })}
-            </div>
+              );
+            })}
           </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+        </div>
+      </div>
+    </section>
   );
 }
 
 export default function ResultsPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center" aria-live="polite">
-          <Loader2 className="mx-auto mb-4 h-8 w-8 animate-spin text-primary" aria-hidden />
-          <p>Loading results...</p>
-        </div>
-      </div>
-    }>
+    <Suspense fallback={<InkLoader eyebrow="Results" title="Loading results..." message="" pct={null} label="Loading results" />}>
       <ResultsContent />
     </Suspense>
   );
